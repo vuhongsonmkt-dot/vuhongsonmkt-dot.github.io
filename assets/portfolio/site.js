@@ -1,89 +1,147 @@
 (() => {
-  const block = document.querySelector("#du-an"),
-    filters = Array.from(block.querySelectorAll("[data-filter]")),
-    cards = Array.from(block.querySelectorAll("[data-skills]")),
-    more = document.querySelector("#xem-them"),
-    feedback = document.querySelector("#activity"),
-    dialog = document.querySelector("#thong-tin"),
-    content = dialog.querySelector(".modal-body");
-  const max = 7;
+  const root = document.documentElement;
+  const work = document.getElementById("du-an");
+  const filters = [...work.querySelectorAll("[data-filter]")];
+  const cards = [...work.querySelectorAll("[data-skills]")];
+  const more = document.getElementById("xem-them");
+  const feedback = document.getElementById("activity");
+  const dialog = document.getElementById("thong-tin");
+  const content = dialog.querySelector(".modal-body");
+  const initial = 6;
   let active = "all",
     expanded = false;
-  function render() {
-    const items = cards.filter((c) => active === "all" || c.dataset.skills.split(" ").includes(active));
-    block.classList.toggle("filtered", active !== "all");
-    const focusKey = { off: "yola", web: "clc", seo: "asoft" }[active];
-    if (focusKey) items.sort((a, b) => Number(b.id === "pr-" + focusKey) - Number(a.id === "pr-" + focusKey));
-    const grid = block.querySelector(".catalog");
-    (focusKey ? items : cards).forEach((c) => grid.appendChild(c));
-    const take = active === "all" && !expanded ? max : items.length;
-    cards.forEach((c) => (c.hidden = true));
-    items.slice(0, take).forEach((c) => (c.hidden = false));
-    filters.forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.filter === active)));
-    more.hidden = active !== "all" || items.length <= max;
+  function showProjects() {
+    const matches = cards.filter((c) => active === "all" || c.dataset.skills.split(" ").includes(active));
+    work.dataset.view = active;
+    const featured = { off: "yola", seo: "asoft", social: "kgs", web: "clc" }[active];
+    const ordered = featured
+      ? [...cards].sort((a, b) => Number(b.id === "pr-" + featured) - Number(a.id === "pr-" + featured))
+      : cards;
+    const catalog = work.querySelector(".catalog");
+    if (catalog.firstElementChild !== ordered[0]) catalog.append(...ordered);
+    const visible = active === "all" && !expanded ? matches.slice(0, initial) : matches;
+    cards.forEach((c) => {
+      c.hidden = !visible.includes(c);
+    });
+    filters.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === active)));
+    more.hidden = active !== "all" || cards.length <= initial;
     more.setAttribute("aria-expanded", String(expanded));
-    feedback.textContent =
-      "Đang hiển thị " + Math.min(take, items.length) + " trong " + items.length + " dự án.";
+    more.querySelector("span").textContent = expanded
+      ? "Thu gọn danh sách"
+      : "Xem tất cả " + cards.length + " dự án";
+    feedback.textContent = "Hiển thị " + visible.length + " trong " + matches.length + " dự án.";
   }
-  filters.forEach((x) =>
-    x.addEventListener("click", () => {
-      active = x.dataset.filter;
+  filters.forEach((b) =>
+    b.addEventListener("click", () => {
+      active = b.dataset.filter;
       expanded = false;
-      render();
+      showProjects();
     }),
   );
   more.addEventListener("click", () => {
     expanded = !expanded;
-    render();
-    if (!expanded) {
-      filters[0].focus({ preventScroll: true });
-      block.scrollIntoView({ block: "start" });
+    showProjects();
+    if (expanded) {
+      const next = cards[initial];
+      next.querySelector("button").focus({ preventScroll: true });
+      next.scrollIntoView({ block: "start" });
     } else {
-      const c = cards[max];
-      c.querySelector("button").focus({ preventScroll: true });
-      c.scrollIntoView({ block: "start" });
+      filters[0].focus({ preventScroll: true });
+      work.scrollIntoView({ block: "start" });
     }
   });
-  function openCard(key) {
-    const tpl = document.getElementById("tpl-" + key);
-    content.replaceChildren(tpl.content.cloneNode(true));
-    const img = document.getElementById("pr-" + key).querySelector(".stamp");
-    const stamp = img.cloneNode(true);
-    const logo = stamp.querySelector("img");
-    if (logo) logo.loading = "eager";
-    content.prepend(stamp);
+  document.addEventListener("click", (event) => {
+    const trigger = event.target.closest("[data-open]");
+    if (!trigger) return;
+    const template = document.getElementById("tpl-" + trigger.dataset.open);
+    content.replaceChildren(template.content.cloneNode(true));
+    content.querySelectorAll("img").forEach((img) => (img.loading = "eager"));
     dialog.showModal();
     dialog.scrollTop = 0;
-  }
-  block
-    .querySelectorAll("[data-open]")
-    .forEach((b) => b.addEventListener("click", () => openCard(b.dataset.open)));
+  });
   dialog.querySelector(".modal-close").addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", (e) => {
-    if (e.target === dialog) {
-      let r = dialog.getBoundingClientRect();
-      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
-        dialog.close();
+    if (e.target !== dialog) return;
+    const r = dialog.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+  });
+  // The second copy keeps the moving row seamless. Keyboard users navigate the original list.
+  const brands = document.querySelector(".brands"),
+    belt = brands.querySelector(".belt"),
+    motion = brands.querySelector(".motion");
+  const marquee = brands.querySelector(".marquee");
+  const row = belt.firstElementChild;
+  const copy = row.cloneNode(true);
+  copy.setAttribute("aria-hidden", "true");
+  copy.querySelectorAll("button").forEach((b) => (b.tabIndex = -1));
+  belt.append(copy);
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  function setPaused(paused) {
+    brands.classList.toggle("paused", paused);
+    if (!paused) marquee.scrollLeft = 0;
+    const label = paused ? "Chạy dải thương hiệu" : "Tạm dừng dải thương hiệu";
+    motion.setAttribute("aria-label", label);
+    motion.title = label;
+  }
+  setPaused(reduced.matches);
+  motion.addEventListener("click", () => {
+    const paused = !brands.classList.contains("paused");
+    if (!paused && reduced.matches) brands.classList.add("opt-in");
+    setPaused(paused);
+  });
+  reduced.addEventListener("change", () => {
+    brands.classList.remove("opt-in");
+    setPaused(reduced.matches);
+  });
+  row.addEventListener("focusin", (e) => {
+    if (e.target.matches(":focus-visible")) {
+      brands.classList.add("keyboard");
+      e.target.scrollIntoView({ block: "nearest", inline: "center", behavior: "instant" });
     }
   });
-  const menu = document.querySelector(".menu-toggle");
-  const nav = menu.closest("nav");
-  const isOpen = () => menu.getAttribute("aria-expanded") === "true";
-  const closeMenu = () => menu.setAttribute("aria-expanded", "false");
-  menu.addEventListener("click", () => menu.setAttribute("aria-expanded", String(!isOpen())));
+  row.addEventListener("focusout", (e) => {
+    if (!row.contains(e.relatedTarget) && brands.classList.contains("keyboard")) {
+      brands.classList.remove("keyboard");
+      if (!brands.classList.contains("paused")) marquee.scrollLeft = 0;
+    }
+  });
+  const menu = document.querySelector(".menu-toggle"),
+    nav = menu.closest("nav");
+  const close = () => menu.setAttribute("aria-expanded", "false");
+  const menuOpen = () => menu.getAttribute("aria-expanded") === "true";
+  menu.addEventListener("click", () => menu.setAttribute("aria-expanded", String(!menuOpen())));
   document.addEventListener("click", (e) => {
-    if (!menu.contains(e.target)) closeMenu();
+    if (!menu.contains(e.target)) close();
   });
   nav.addEventListener("focusout", (e) => {
-    if (!nav.contains(e.relatedTarget)) closeMenu();
+    if (!nav.contains(e.relatedTarget)) close();
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && isOpen()) {
-      closeMenu();
+    if (e.key === "Escape" && menuOpen()) {
+      close();
       menu.focus();
     }
   });
-  window.matchMedia("(max-width:810px)").addEventListener("change", closeMenu);
-  document.documentElement.classList.add("ready");
-  render();
+  matchMedia("(max-width:850px)").addEventListener("change", close);
+  const sections = [...document.querySelectorAll(".links a")].map((el) => [
+    el,
+    document.querySelector(el.hash),
+  ]);
+  const contact = document.querySelector("#lien-he");
+  function updateNav() {
+    const limit = innerHeight * 0.32;
+    const current =
+      sections.filter(([el, section]) => section.getBoundingClientRect().top <= limit).pop() || sections[0];
+    const inContact = contact.getBoundingClientRect().top < innerHeight * 0.6;
+    sections.forEach(([el]) => {
+      if (el === current[0] && !inContact) {
+        if (!el.hasAttribute("aria-current")) el.setAttribute("aria-current", "location");
+      } else el.removeAttribute("aria-current");
+    });
+  }
+  window.addEventListener("scroll", updateNav, { passive: true });
+  window.addEventListener("resize", updateNav);
+  showProjects();
+  root.classList.add("ready");
+  updateNav();
 })();

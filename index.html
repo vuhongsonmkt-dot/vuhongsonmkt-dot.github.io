@@ -3,1159 +3,1657 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#070f1e" />
+    <title>Vũ Hồng Sơn | Full Stack Digital Marketer</title>
+    <meta
+      name="description"
+      content="Vũ Hồng Sơn, Full Stack Digital Marketer tại TP.HCM. Xem các dự án về website, SEO, quảng cáo, mạng xã hội và vận hành sàn thương mại điện tử."
+    />
+    <meta name="theme-color" content="#0e0e0e" />
     <link rel="canonical" href="https://www.vuhongsonmkt.site/" />
     <meta property="og:locale" content="vi_VN" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.vuhongsonmkt.site/" />
     <meta property="og:site_name" content="Vũ Hồng Sơn" />
-    <meta property="og:title" content="Vũ Hồng Sơn | Website, SEO và quảng cáo cho doanh nghiệp" />
+    <meta property="og:title" content="Vũ Hồng Sơn | Full Stack Digital Marketer" />
     <meta
       property="og:description"
-      content="Xem các dự án website, SEO, backlink và quảng cáo của Vũ Hồng Sơn. Liên hệ để trao đổi về dự án của bạn."
+      content="Xem các dự án website, SEO, quảng cáo, nội dung mạng xã hội và vận hành gian hàng thương mại điện tử. Liên hệ trực tiếp với Sơn để trao đổi dự án."
     />
     <meta property="og:image" content="https://www.vuhongsonmkt.site/assets/vu-hong-son-portrait.png" />
     <meta property="og:image:alt" content="Vũ Hồng Sơn" />
-    <link rel="preload" as="image" href="assets/vu-hong-son-portrait.png" />
-    <title>Vũ Hồng Sơn | Website, SEO và quảng cáo cho doanh nghiệp</title>
-    <meta
-      name="description"
-      content="Xem cách Vũ Hồng Sơn xây website, triển khai SEO, chạy quảng cáo và phối hợp với đội bán hàng để tiếp nhận yêu cầu tư vấn."
+    <link rel="icon" href="assets/sudan-vu-logo.png" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/ttf"
+      crossorigin
+      href="assets/portfolio/fonts/instrumentserif/font.ttf"
     />
-    <link rel="stylesheet" href="assets/portfolio/site.css" />
-    <script src="assets/portfolio/site.js" defer></script>
+    <link rel="preload" as="image" href="assets/vu-hong-son-portrait.png" />
+    <link rel="stylesheet" href="assets/portfolio/site.css?v=studio1" />
+    <script src="assets/portfolio/site.js?v=studio1" defer></script>
   </head>
   <body id="dau-trang">
     <a class="skip" href="#main">Đi đến nội dung chính</a>
+    <svg class="defs" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <clipPath id="portrait-shape" clipPathUnits="objectBoundingBox">
+          <path
+            transform="scale(.001400560224 .000936329588)"
+            d="M 193 990 L 193 789 C 193 753 183 705 183 670 Q 184 643 190 621 C 174 567 170 495 177 451 C 181 429 193 413 211 396 C 232 378 246 368 266 355 L 266 350 C 245 345 223 314 217 294 Q 207 250 207 220 L 204 201 L 202 205 L 201 194 L 199 198 L 198 189 L 196 191 Q 194 179 199 163 Q 192 149 199 134 L 199 137 C 200 123 209 110 216 106 C 226 82 255 68 283 69 Q 322 69 340 95 Q 360 88 376 94 L 370 93 Q 400 98 417 124 L 412 120 Q 422 128 426 163 L 430 167 L 425 166 L 428 174 L 424 173 Q 425 198 416 200 L 417 205 L 413 208 Q 419 213 412 229 L 400 258 Q 394 276 383 275 L 381 293 L 379 310 Q 387 308 415 316 L 421 315 Q 435 346 439 363 C 458 375 481 383 515 409 Q 567 440 587 483 C 609 520 616 548 615 590 L 644 677 Q 674 753 656 780 L 570 952 L 520 976 L 196 995 Z"
+          />
+        </clipPath>
+      </defs>
+    </svg>
     <header id="header">
       <nav class="wrap" aria-label="Điều hướng chính">
         <a class="brand" href="#dau-trang"
-          ><img src="assets/sudan-vu-logo.png" width="40" height="40" alt="" />Vũ Hồng Sơn</a
+          ><span class="lion"><img src="assets/sudan-vu-logo.png" width="52" height="52" alt="" /></span>Vũ Hồng
+          Sơn<span class="period">.</span></a
         >
         <button
-          class="menu-toggle"
           type="button"
-          aria-expanded="false"
-          aria-controls="nav-links"
+          class="menu-toggle"
           aria-label="Menu chính"
+          aria-controls="nav-links"
+          aria-expanded="false"
         >
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+          <svg class="icon i-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h20M2 17h20" /></svg>
         </button>
         <div class="links" id="nav-links">
-          <a href="#du-an">Dự án</a><a href="#dich-vu">Dịch vụ</a><a href="#gioi-thieu">Về tôi</a
-          ><a href="#lien-he">Liên hệ</a>
+          <a aria-current="location" href="#top">Trang chủ</a><a href="#du-an">Dự án</a
+          ><a href="#dich-vu">Dịch vụ</a><a href="#gioi-thieu">Về tôi</a>
         </div>
-        <a class="phone" aria-label="Gọi 08 66 39 79 78" href="tel:+84866397978"
-          ><svg aria-hidden="true" viewBox="0 0 24 24">
-            <path
-              d="M4 3h4l2 5-2.5 2a16 16 0 0 0 6.5 6.5l2-2.5 5 2v4c0 1-1 2-2.6 1.8C10.2 20.9 3.1 13.8 2.2 5.6 2 4 3 3 4 3z"
-            /></svg
-          ><span>08 66 39 79 78</span></a
-        >
+        <a class="contact-nav" href="#lien-he"
+          >Liên hệ
+          <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
+        ></a>
       </nav>
     </header>
-    <main class="wrap" id="main">
-      <section id="top" class="hero" aria-label="Giới thiệu dịch vụ">
-        <div class="intro">
-          <div class="identity">
-            <span class="smallpic" aria-hidden="true"></span>
-            <div class="kicker"><b>Vũ Hồng Sơn</b>Website · SEO · Quảng cáo</div>
+    <main id="main">
+      <section class="hero" id="top" aria-label="Giới thiệu Vũ Hồng Sơn">
+        <div class="wrap stage">
+          <div class="hero-art">
+            <div class="light"></div>
+            <div class="filaments"></div>
+            <div class="ring"><i></i><i></i></div>
+            <div class="portrait">
+              <img
+                fetchpriority="high"
+                width="1428"
+                height="2136"
+                src="assets/vu-hong-son-portrait.png"
+                alt="Vũ Hồng Sơn"
+              />
+            </div>
+            <div class="silk-front"></div>
+            <div class="sign" aria-hidden="true">
+              Vũ Hồng Sơn<svg viewBox="0 0 255 32"><path d="M6 25Q70 4 194 4 T178 14" /></svg>
+            </div>
           </div>
-          <h1>Từ lượt tìm kiếm<br /><span>đến cuộc hẹn tư vấn.</span></h1>
-          <p>
-            Tôi xây website, làm SEO và chạy quảng cáo Facebook, Google để khách tìm thấy bạn và
-            <b>chủ động liên hệ</b> đặt lịch, hỏi giá hoặc nhận tư vấn.
-          </p>
-          <div class="actions">
-            <a class="btn primary" href="#lien-he"
-              >Trao đổi dự án <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
-            ></a>
-            <a class="btn outline" href="#du-an"
-              >Xem dự án <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7" /></svg
-            ></a>
+          <div class="intro">
+            <div class="eyeline"><i></i>Đang nhận dự án<span></span>TP. Hồ Chí Minh</div>
+            <h1>Full Stack <em>Digital Marketer</em></h1>
+            <p>
+              Tôi giúp doanh nghiệp tìm khách hàng và bán hàng qua website, SEO, quảng cáo, mạng xã hội và sàn
+              thương mại điện tử.
+            </p>
+            <div class="actions">
+              <a class="btn primary" href="#lien-he"
+                >Trao đổi dự án
+                <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 19 19 5M6 5h13v13" /></svg
+              ></a>
+              <a class="btn outline" href="#du-an"
+                >Xem dự án
+                <svg class="icon i-down" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3v17m-7-7 7 7 7-7" /></svg
+              ></a>
+            </div>
           </div>
         </div>
-        <figure>
-          <div class="portrait"><div role="img" aria-label="Chân dung Vũ Hồng Sơn"></div></div>
-          <figcaption class="name">
-            <strong>Vũ Hồng Sơn</strong><small>Marketing Team Leader · TP.HCM</small>
-          </figcaption>
-        </figure>
       </section>
-      <section class="work" id="du-an">
-        <span aria-hidden="true" class="anchor" id="case-study"></span>
-        <div class="sectiontop">
-          <h2>Dự án đã triển khai</h2>
-          <a class="textlink" href="#dich-vu"
-            >Xem dịch vụ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7" /></svg
-          ></a>
-        </div>
-        <div class="portfolio-controls" role="group" aria-label="Lọc dự án theo dịch vụ">
-          <button type="button" aria-pressed="false" aria-controls="catalog" data-filter="all">
-            Tất cả <span>19</span></button
-          ><button type="button" aria-pressed="false" aria-controls="catalog" data-filter="ads">
-            Quảng cáo <span>16</span></button
-          ><button type="button" aria-pressed="false" aria-controls="catalog" data-filter="web">
-            Xây website <span>3</span></button
-          ><button type="button" aria-pressed="false" aria-controls="catalog" data-filter="seo">
-            SEO &amp; chăm sóc web <span>4</span></button
-          ><button type="button" aria-pressed="false" aria-controls="catalog" data-filter="off">
-            SEO Off-Page / Backlink <span>4</span>
+      <section class="brands" aria-labelledby="brand-title">
+        <div class="wrap rail-head">
+          <h2 id="brand-title">Thương hiệu đã đồng hành</h2>
+          <button type="button" class="motion" aria-label="Tạm dừng dải thương hiệu">
+            <svg class="icon i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg
+            ><svg class="icon i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l13-8z" /></svg>
           </button>
         </div>
-        <div id="activity" class="sr" role="status"></div>
-        <div class="catalog" id="catalog">
-          <article class="feature" id="pr-core" data-skills="web seo off ads">
-            <div class="feature-compact">
-              <div class="project-top">
-                <div class="stamp light" aria-hidden="true">
-                  <img loading="lazy" decoding="async" src="assets/portfolio/projects/3d-coretech.png" alt="" />
-                </div>
-                <div>
-                  <h3>3D CORETECH</h3>
-                  <p>In và quét 3D</p>
-                </div>
-              </div>
-              <div class="tags">
-                <span>Website</span><span>SEO &amp; chăm sóc web</span><span>Backlink</span
-                ><span>Facebook &amp; Google Ads</span>
-              </div>
+        <div class="marquee">
+          <div class="belt">
+            <div class="lineup">
               <button
-                class="project-button"
-                aria-label="Xem dự án 3D CORETECH"
-                aria-haspopup="dialog"
+                type="button"
                 data-open="core"
+                aria-haspopup="dialog"
+                aria-label="Xem dự án 3D CORETECH"
+                class="mark mark-core"
               >
-                Xem dự án <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg>
+                <span class="emblem"
+                  ><span class="core-mark"
+                    ><img src="assets/3d-coretech-logo-final.png" alt="3D CORETECH" /><img
+                      src="assets/3d-coretech-logo-final.png"
+                      alt="" /></span
+                ></span></button
+              ><button
+                type="button"
+                data-open="yola"
+                aria-haspopup="dialog"
+                aria-label="Xem dự án YOLA"
+                class="mark mark-yola"
+              >
+                <span class="emblem"
+                  ><img src="assets/portfolio/projects/yola.webp" alt="YOLA" decoding="async" loading="lazy"
+                /></span></button
+              ><button
+                type="button"
+                data-open="clc"
+                aria-haspopup="dialog"
+                aria-label="Xem dự án Thép Nhật CLC"
+                class="mark mark-clc"
+              >
+                <span class="emblem"
+                  ><img
+                    src="assets/portfolio/projects/thep-nhat-clc.png"
+                    alt="Thép Nhật CLC"
+                    decoding="async"
+                    loading="lazy"
+                /></span></button
+              ><button
+                type="button"
+                data-open="asoft"
+                aria-haspopup="dialog"
+                aria-label="Xem dự án ASOFT"
+                class="mark mark-asoft"
+              >
+                <span class="emblem"
+                  ><img
+                    src="assets/portfolio/projects/asoft.png"
+                    alt="ASOFT"
+                    decoding="async"
+                    loading="lazy" /></span
+                ><span>asoft</span></button
+              ><button
+                type="button"
+                data-open="pynt"
+                aria-haspopup="dialog"
+                aria-label="Xem dự án PYNT Hotel"
+                class="mark mark-pynt"
+              >
+                <span class="emblem"
+                  ><img
+                    src="assets/portfolio/projects/pynt-hotel.jpg"
+                    alt="PYNT Hotel"
+                    decoding="async"
+                    loading="lazy" /></span
+                ><span>PYNT HOTEL</span></button
+              ><button
+                type="button"
+                data-open="hino"
+                aria-haspopup="dialog"
+                aria-label="Xem dự án Hino Gold Việt Nam"
+                class="mark mark-hino"
+              >
+                <span class="emblem"
+                  ><img
+                    src="assets/portfolio/projects/hino-gold.png"
+                    alt="Hino Gold Việt Nam"
+                    decoding="async"
+                    loading="lazy"
+                /></span></button
+              ><button
+                type="button"
+                data-open="vuitet"
+                aria-haspopup="dialog"
+                aria-label="Xem dự án VuiTet · Cửa hàng số 28"
+                class="mark mark-vuitet"
+              >
+                <span class="emblem"
+                  ><img
+                    src="assets/portfolio/projects/vuitet.jpg"
+                    alt="VuiTet · Cửa hàng số 28"
+                    decoding="async"
+                    loading="lazy"
+                /></span></button
+              ><button
+                type="button"
+                data-open="kgs"
+                aria-haspopup="dialog"
+                aria-label="Xem dự án Thiên An Phát · KGS"
+                class="mark mark-kgs"
+              >
+                <span class="emblem"
+                  ><img
+                    src="assets/portfolio/projects/thien-an-phat.png"
+                    alt="Thiên An Phát · KGS"
+                    decoding="async"
+                    loading="lazy"
+                /></span></button
+              ><button
+                type="button"
+                data-open="gskin"
+                aria-haspopup="dialog"
+                aria-label="Xem dự án G Skin Spa"
+                class="mark mark-gskin"
+              >
+                <span class="emblem"
+                  ><img
+                    src="assets/portfolio/projects/gskin.jpg"
+                    alt="G Skin Spa"
+                    decoding="async"
+                    loading="lazy"
+                /></span></button
+              ><button
+                type="button"
+                data-open="galaxy"
+                aria-haspopup="dialog"
+                aria-label="Xem dự án Galaxy Hotel"
+                class="mark mark-galaxy"
+              >
+                <span class="emblem"
+                  ><img
+                    src="assets/portfolio/projects/galaxy-hotel.png"
+                    alt="Galaxy Hotel"
+                    decoding="async"
+                    loading="lazy"
+                /></span>
               </button>
             </div>
-            <div class="art" aria-hidden="true">
-              <svg viewBox="0 0 440 360" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <pattern id="grid" width="52" height="30" patternUnits="userSpaceOnUse">
-                    <path
-                      d="M0 0 52 30M0 30 52 0"
-                      fill="none"
-                      stroke="#8aa9d4"
-                      stroke-width=".55"
-                      opacity=".36"
-                    />
-                  </pattern>
-                  <linearGradient id="art-top" x1="0" x2="1" y1="0" y2="1">
-                    <stop stop-color="#fff9db" />
-                    <stop offset=".3" stop-color="#ffdc69" />
-                    <stop offset="1" stop-color="#faa917" />
-                  </linearGradient>
-                  <linearGradient id="side" x1="0" x2="0" y1="0" y2="1">
-                    <stop stop-color="#f4ab1e" />
-                    <stop offset="1" stop-color="#b66306" />
-                  </linearGradient>
-                </defs>
-                <rect x="-1200" y="-600" width="3000" height="1600" fill="url(#grid)" />
-                <g stroke="#9bbada" stroke-width="1" stroke-dasharray="4 6" opacity=".7">
-                  <path d="M220 4v326M80 76v177m280-177v177M0 91l440 254M0 345 440 91" />
-                </g>
-                <path
-                  d="M80 236l140 -80 140 80-140 80z"
-                  fill="#112034"
-                  fill-opacity=".65"
-                  stroke="#8fc1ec"
-                  opacity="0.43"
-                  stroke-width="1.5"
-                />
-                <path d="M80 236l140 80 140-80v4L220 320 80 240z" fill="#6e9ece" opacity=".32" />
-                <path
-                  d="M80 217l140 -80 140 80-140 80z"
-                  fill="#112034"
-                  fill-opacity=".65"
-                  stroke="#8fc1ec"
-                  opacity="0.505"
-                  stroke-width="1.5"
-                />
-                <path d="M80 217l140 80 140-80v4L220 301 80 221z" fill="#6e9ece" opacity=".32" />
-                <path
-                  d="M80 198l140 -80 140 80-140 80z"
-                  fill="#112034"
-                  fill-opacity=".65"
-                  stroke="#8fc1ec"
-                  opacity="0.58"
-                  stroke-width="1.5"
-                />
-                <path d="M80 198l140 80 140-80v4L220 282 80 202z" fill="#6e9ece" opacity=".32" />
-                <path
-                  d="M80 179l140 -80 140 80-140 80z"
-                  fill="#112034"
-                  fill-opacity=".65"
-                  stroke="#8fc1ec"
-                  opacity="0.655"
-                  stroke-width="1.5"
-                />
-                <path d="M80 179l140 80 140-80v4L220 263 80 183z" fill="#6e9ece" opacity=".32" />
-                <path
-                  d="M80 160l140 -80 140 80-140 80z"
-                  fill="#112034"
-                  fill-opacity=".65"
-                  stroke="#8fc1ec"
-                  opacity="0.73"
-                  stroke-width="1.5"
-                />
-                <path d="M80 160l140 80 140-80v4L220 244 80 164z" fill="#6e9ece" opacity=".32" />
-                <path
-                  d="M80 141l140 -80 140 80-140 80z"
-                  fill="#112034"
-                  fill-opacity=".65"
-                  stroke="#8fc1ec"
-                  opacity="0.8049999999999999"
-                  stroke-width="1.5"
-                />
-                <path d="M80 141l140 80 140-80v4L220 225 80 145z" fill="#6e9ece" opacity=".32" />
-                <path
-                  d="M80 122l140 -80 140 80-140 80z"
-                  fill="#112034"
-                  fill-opacity=".65"
-                  stroke="#8fc1ec"
-                  opacity="0.8799999999999999"
-                  stroke-width="1.5"
-                />
-                <path d="M80 122l140 80 140-80v4L220 206 80 126z" fill="#6e9ece" opacity=".32" />
-                <path d="M80 105l140 80 140-80v16l-140 80-140-80z" fill="url(#side)" />
-                <path d="M80 105l140 80v16L80 121Z" fill="#ffc642" />
-                <path
-                  d="M80 105l140-80 140 80-140 80zM155 105l65 37 65-37-65-37z"
-                  fill-rule="evenodd"
-                  fill="url(#art-top)"
-                  stroke="#ffe48b"
-                  stroke-width="1"
-                />
-                <path d="M155 105l65-37 65 37-14 8-51-29-51 29Z" fill="#814510" />
-                <path d="M220 68l65 37-14 8-51-29Z" fill="#bd720c" />
-                <g fill="#e1f3ff">
-                  <circle cx="80" cy="236" r="3" />
-                  <circle cx="360" cy="236" r="3" />
-                  <circle cx="220" cy="316" r="3" />
-                </g></svg
-              ><img class="mini" src="assets/portfolio/projects/3d-coretech.png" alt="" />
+          </div>
+        </div>
+      </section>
+      <section id="du-an" class="wrap work space">
+        <span class="anchor" id="case-study"></span>
+        <div class="eyebrow">Hồ sơ dự án</div>
+        <div class="heading">
+          <h2>Dự án đã triển khai<span class="period">.</span></h2>
+          <a class="textlink" href="#dich-vu"
+            >Xem dịch vụ
+            <svg class="icon i-down" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v17m-7-7 7 7 7-7" /></svg
+          ></a>
+        </div>
+        <div class="filters" role="group" aria-label="Lọc dự án theo dịch vụ">
+          <button type="button" data-filter="all" aria-pressed="true" aria-controls="catalog">Tất cả</button
+          ><button type="button" data-filter="ads" aria-pressed="false" aria-controls="catalog">
+            Quảng cáo</button
+          ><button type="button" data-filter="web" aria-pressed="false" aria-controls="catalog">Website</button
+          ><button type="button" data-filter="seo" aria-pressed="false" aria-controls="catalog">SEO</button
+          ><button type="button" data-filter="off" aria-pressed="false" aria-controls="catalog">Backlink</button
+          ><button type="button" data-filter="social" aria-pressed="false" aria-controls="catalog">
+            Mạng xã hội</button
+          ><button type="button" data-filter="shop" aria-pressed="false" aria-controls="catalog">
+            Sàn TMĐT
+          </button>
+        </div>
+        <p class="sr" id="activity" role="status"></p>
+        <div id="catalog" class="catalog">
+          <article class="project selected" id="pr-core" data-skills="web seo off ads social shop">
+            <div class="cover">
+              <img
+                loading="lazy"
+                decoding="async"
+                src="assets/portfolio/covers/in-3d.jpg"
+                alt="Kỹ thuật viên tại máy in 3D của 3D CORETECH"
+              />
             </div>
-            <div class="casecopy">
-              <div class="sector">3D CORETECH &nbsp; · &nbsp; Công nghệ 3D</div>
-              <h3>Tìm khách cho dịch vụ in và quét 3D</h3>
-              <p>
-                Khi 3D CORETECH tách thành thương hiệu riêng, tôi xây website từ đầu, làm SEO và chạy quảng cáo
-                cho dịch vụ in và quét 3D. Tôi cùng đội bán hàng xây dựng quy trình tiếp nhận yêu cầu tư vấn.
-              </p>
-              <div class="tags">
-                <span>Website</span><span>SEO &amp; chăm sóc web</span><span>Backlink</span
-                ><span>Facebook &amp; Google Ads</span>
-              </div>
-              <div class="caselead">
-                <button class="textlink open-info" data-open="core" aria-haspopup="dialog">
-                  Cách triển khai
-                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg></button
-                ><a class="textlink" target="_blank" rel="noopener noreferrer" href="https://3dcoretech.com.vn/"
-                  >Xem website
-                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
+            <div class="cardbody">
+              <div class="project-top">
+                <span class="stamp core" aria-hidden="true"
+                  ><span class="core-mark"
+                    ><img src="assets/3d-coretech-logo-final.png" alt="3D CORETECH" /><img
+                      src="assets/3d-coretech-logo-final.png"
+                      alt="" /></span
+                ></span>
+                <div>
+                  <p>In &amp; quét 3D</p>
+                  <h3>3D CORETECH</h3>
+                </div>
+                <button
+                  type="button"
+                  class="project-button"
+                  aria-label="Xem dự án 3D CORETECH"
+                  aria-haspopup="dialog"
+                  data-open="core"
+                >
+                  <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" />
+                  </svg>
+                </button>
+                <a
+                  class="fallback"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://3dcoretech.com.vn/"
+                  aria-label="Mở trang 3D CORETECH"
+                  ><svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" /></svg
                 ></a>
               </div>
+              <p class="focus-note for-shop">
+                Tôi xây dựng gian hàng Shopee cho dòng nhựa in 3D, sắp xếp danh mục, chăm sóc trang sản phẩm và
+                phối hợp triển khai các chương trình bán hàng.
+              </p>
+              <p class="focus-note for-social">
+                Điều phối nội dung, hình ảnh và video cho Facebook, TikTok, YouTube và Zalo OA.
+              </p>
+              <p class="focus-note for-seo">
+                Xây cấu trúc website, tối ưu các trang dịch vụ và chăm sóc nội dung về công nghệ 3D.
+              </p>
+              <p class="focus-note for-off">
+                Xây dựng backlink cho website cung cấp sản phẩm và dịch vụ in, quét 3D.
+              </p>
+              <p class="focus-note for-web">
+                Xây dựng website từ đầu, từ danh mục sản phẩm đến trang đích cho từng dịch vụ.
+              </p>
+              <div class="tags">
+                <span>Website</span><span>SEO</span><span>Backlink</span><span>Quảng cáo</span
+                ><span>Mạng xã hội</span><span>Sàn TMĐT</span>
+              </div>
             </div>
           </article>
-          <article class="project" id="pr-clc" data-skills="web seo off ads">
-            <div class="project-top">
-              <div class="stamp light" aria-hidden="true">
-                <img loading="lazy" decoding="async" src="assets/portfolio/projects/thep-nhat-clc.png" alt="" />
+          <article class="project selected" id="pr-pynt" data-skills="ads">
+            <div class="cover">
+              <img
+                loading="lazy"
+                decoding="async"
+                src="assets/portfolio/covers/pynt.jpg"
+                alt="Phòng nghỉ tại PYNT Hotel"
+              />
+            </div>
+            <div class="cardbody">
+              <div class="project-top">
+                <span class="stamp pynt" aria-hidden="true"
+                  ><img
+                    src="assets/portfolio/projects/pynt-hotel.jpg"
+                    alt="PYNT Hotel"
+                    decoding="async"
+                    loading="lazy"
+                /></span>
+                <div>
+                  <p>Khách sạn</p>
+                  <h3>PYNT Hotel</h3>
+                </div>
+                <button
+                  type="button"
+                  class="project-button"
+                  aria-label="Xem dự án PYNT Hotel"
+                  aria-haspopup="dialog"
+                  data-open="pynt"
+                >
+                  <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" />
+                  </svg>
+                </button>
+                <a
+                  class="fallback"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://pynthotel.vn/"
+                  aria-label="Mở trang PYNT Hotel"
+                  ><svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" /></svg
+                ></a>
               </div>
-              <div>
-                <h3>Thép Nhật CLC</h3>
-                <p>Sắt thép</p>
+              <div class="tags"><span>Quảng cáo</span></div>
+            </div>
+          </article>
+          <article class="project selected" id="pr-clc" data-skills="web seo off ads">
+            <div class="cover">
+              <img
+                loading="lazy"
+                decoding="async"
+                src="assets/portfolio/covers/thep-cuon.jpg"
+                alt="Kho thép cuộn của Thép Nhật CLC"
+              />
+            </div>
+            <div class="cardbody">
+              <div class="project-top">
+                <span class="stamp clc" aria-hidden="true"
+                  ><img
+                    src="assets/portfolio/projects/thep-nhat-clc.png"
+                    alt="Thép Nhật CLC"
+                    decoding="async"
+                    loading="lazy"
+                /></span>
+                <div>
+                  <p>Sắt thép</p>
+                  <h3>Thép Nhật CLC</h3>
+                </div>
+                <button
+                  type="button"
+                  class="project-button"
+                  aria-label="Xem dự án Thép Nhật CLC"
+                  aria-haspopup="dialog"
+                  data-open="clc"
+                >
+                  <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" />
+                  </svg>
+                </button>
+                <a
+                  class="fallback"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://thepnhatclc.com/"
+                  aria-label="Mở trang Thép Nhật CLC"
+                  ><svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" /></svg
+                ></a>
+              </div>
+              <p class="focus-note for-web">Xây dựng website giới thiệu sản phẩm thép của Thép Nhật CLC.</p>
+              <p class="focus-note for-seo">
+                Chăm sóc nội dung website và triển khai SEO cho các sản phẩm sắt thép.
+              </p>
+              <p class="focus-note for-off">
+                Triển khai backlink cho thepnhatclc.com cùng với hoạt động SEO trên website.
+              </p>
+              <div class="tags">
+                <span>Website</span><span>SEO</span><span>Backlink</span><span>Quảng cáo</span>
               </div>
             </div>
-            <div class="tags">
-              <span>Website</span><span>SEO &amp; chăm sóc web</span><span>Backlink</span
-              ><span>Facebook &amp; Google Ads</span>
-            </div>
-            <button
-              type="button"
-              class="project-button"
-              data-open="clc"
-              aria-label="Xem dự án Thép Nhật CLC"
-              aria-haspopup="dialog"
-            >
-              Xem dự án <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg>
-            </button>
-            <a class="fallback" href="https://thepnhatclc.com/" target="_blank" rel="noopener noreferrer"
-              >Xem liên kết <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
-            ></a>
           </article>
           <article class="project" id="pr-yola" data-skills="off">
-            <div class="project-top">
-              <div class="stamp light" aria-hidden="true">
-                <img loading="lazy" decoding="async" src="assets/portfolio/projects/yola.webp" alt="" />
+            <div class="cardbody">
+              <div class="project-top">
+                <span class="stamp yola" aria-hidden="true"
+                  ><img src="assets/portfolio/projects/yola.webp" alt="YOLA" decoding="async" loading="lazy"
+                /></span>
+                <div>
+                  <p>Giáo dục tiếng Anh</p>
+                  <h3>YOLA</h3>
+                </div>
+                <button
+                  type="button"
+                  class="project-button"
+                  aria-label="Xem dự án YOLA"
+                  aria-haspopup="dialog"
+                  data-open="yola"
+                >
+                  <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" />
+                  </svg>
+                </button>
+                <a
+                  class="fallback"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://yola.vn/"
+                  aria-label="Mở trang YOLA"
+                  ><svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" /></svg
+                ></a>
               </div>
-              <div>
-                <h3>YOLA</h3>
-                <p>Giáo dục tiếng Anh</p>
-              </div>
+              <p class="focus-note for-off">
+                Xây dựng liên kết từ các website khác về yola.vn cho hệ thống đào tạo tiếng Anh.
+              </p>
+              <div class="tags"><span>Backlink</span></div>
             </div>
-            <div class="tags"><span>Backlink</span></div>
-            <button
-              type="button"
-              class="project-button"
-              data-open="yola"
-              aria-label="Xem dự án YOLA"
-              aria-haspopup="dialog"
-            >
-              Xem dự án <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg>
-            </button>
-            <a class="fallback" href="https://yola.vn/" target="_blank" rel="noopener noreferrer"
-              >Xem liên kết <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
-            ></a>
-          </article>
-          <article class="project" id="pr-pynt" data-skills="ads">
-            <div class="project-top">
-              <div class="stamp photo" aria-hidden="true">
-                <img
-                  loading="lazy"
-                  decoding="async"
-                  src="assets/portfolio/projects/pynt-hotel.jpg"
-                  alt="Logo PYNT Hotel trên nền gỗ nâu"
-                />
-              </div>
-              <div>
-                <h3>PYNT Hotel</h3>
-                <p>Khách sạn</p>
-              </div>
-            </div>
-            <div class="tags"><span>Quảng cáo</span></div>
-            <button
-              type="button"
-              class="project-button"
-              data-open="pynt"
-              aria-label="Xem dự án PYNT Hotel"
-              aria-haspopup="dialog"
-            >
-              Xem dự án <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg>
-            </button>
-            <a class="fallback" href="https://pynthotel.vn/" target="_blank" rel="noopener noreferrer"
-              >Xem liên kết <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
-            ></a>
           </article>
           <article class="project" id="pr-hino" data-skills="web off ads">
-            <div class="project-top">
-              <div class="stamp light" aria-hidden="true">
-                <img loading="lazy" decoding="async" src="assets/portfolio/projects/hino-gold.png" alt="" />
+            <div class="cardbody">
+              <div class="project-top">
+                <span class="stamp hino" aria-hidden="true"
+                  ><img
+                    src="assets/portfolio/projects/hino-gold.png"
+                    alt="Hino Gold Việt Nam"
+                    decoding="async"
+                    loading="lazy"
+                /></span>
+                <div>
+                  <p>Dầu nhớt và phụ gia</p>
+                  <h3>Hino Gold Việt Nam</h3>
+                </div>
+                <button
+                  type="button"
+                  class="project-button"
+                  aria-label="Xem dự án Hino Gold Việt Nam"
+                  aria-haspopup="dialog"
+                  data-open="hino"
+                >
+                  <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" />
+                  </svg>
+                </button>
+                <a
+                  class="fallback"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://hinolube.vn/"
+                  aria-label="Mở trang Hino Gold Việt Nam"
+                  ><svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" /></svg
+                ></a>
               </div>
-              <div>
-                <h3>Hino Gold Việt Nam</h3>
-                <p>Dầu nhớt và phụ gia</p>
-              </div>
+              <p class="focus-note for-web">
+                Xây dựng website hinolube.vn để giới thiệu các dòng dầu nhớt và phụ gia.
+              </p>
+              <p class="focus-note for-off">Xây dựng liên kết về website hinolube.vn của Hino Gold Việt Nam.</p>
+              <div class="tags"><span>Website</span><span>Backlink</span><span>Quảng cáo</span></div>
             </div>
-            <div class="tags">
-              <span>Website</span><span>Backlink</span><span>Facebook &amp; Google Ads</span>
-            </div>
-            <button
-              type="button"
-              class="project-button"
-              data-open="hino"
-              aria-label="Xem dự án Hino Gold Việt Nam"
-              aria-haspopup="dialog"
-            >
-              Xem dự án <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg>
-            </button>
-            <a class="fallback" href="https://hinolube.vn/" target="_blank" rel="noopener noreferrer"
-              >Xem liên kết <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
-            ></a>
           </article>
-          <article class="project" id="pr-asoft" data-skills="seo">
-            <div class="project-top">
-              <div class="stamp light" aria-hidden="true">
-                <img loading="lazy" decoding="async" src="assets/portfolio/projects/asoft.png" alt="" />
+          <article class="project" id="pr-asoft" data-skills="seo social">
+            <div class="cardbody">
+              <div class="project-top">
+                <span class="stamp asoft" aria-hidden="true"
+                  ><img src="assets/portfolio/projects/asoft.png" alt="ASOFT" decoding="async" loading="lazy"
+                /></span>
+                <div>
+                  <p>Phần mềm doanh nghiệp</p>
+                  <h3>ASOFT</h3>
+                </div>
+                <button
+                  type="button"
+                  class="project-button"
+                  aria-label="Xem dự án ASOFT"
+                  aria-haspopup="dialog"
+                  data-open="asoft"
+                >
+                  <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" />
+                  </svg>
+                </button>
+                <a
+                  class="fallback"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://asoft.com.vn/"
+                  aria-label="Mở trang ASOFT"
+                  ><svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" /></svg
+                ></a>
               </div>
-              <div>
-                <h3>ASOFT</h3>
-                <p>Phần mềm doanh nghiệp</p>
-              </div>
+              <p class="focus-note for-social">
+                Phát triển ý tưởng, lập dàn ý và lên kế hoạch nội dung TikTok về phần mềm doanh nghiệp.
+              </p>
+              <p class="focus-note for-seo">
+                Nghiên cứu cách khách hàng tìm kiếm phần mềm và tối ưu bài viết trên website.
+              </p>
+              <div class="tags"><span>SEO</span><span>Mạng xã hội</span></div>
             </div>
-            <div class="tags"><span>SEO &amp; chăm sóc web</span></div>
-            <button
-              type="button"
-              class="project-button"
-              data-open="asoft"
-              aria-label="Xem dự án ASOFT"
-              aria-haspopup="dialog"
-            >
-              Xem dự án <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg>
-            </button>
-            <a class="fallback" href="https://asoft.com.vn/" target="_blank" rel="noopener noreferrer"
-              >Xem liên kết <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
-            ></a>
           </article>
           <article class="project" id="pr-gskin" data-skills="ads">
-            <div class="project-top">
-              <div class="stamp photo" aria-hidden="true">
-                <img loading="lazy" decoding="async" src="assets/portfolio/projects/gskin.jpg" alt="" />
+            <div class="cardbody">
+              <div class="project-top">
+                <span class="stamp gskin" aria-hidden="true"
+                  ><img
+                    src="assets/portfolio/projects/gskin.jpg"
+                    alt="G Skin Spa"
+                    decoding="async"
+                    loading="lazy"
+                /></span>
+                <div>
+                  <p>Chăm sóc da</p>
+                  <h3>G Skin Spa</h3>
+                </div>
+                <button
+                  type="button"
+                  class="project-button"
+                  aria-label="Xem dự án G Skin Spa"
+                  aria-haspopup="dialog"
+                  data-open="gskin"
+                >
+                  <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" />
+                  </svg>
+                </button>
+                <a
+                  class="fallback"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://www.facebook.com/gskinspavn"
+                  aria-label="Mở trang G Skin Spa"
+                  ><svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" /></svg
+                ></a>
               </div>
-              <div>
-                <h3>G Skin Spa</h3>
-                <p>Chăm sóc da</p>
-              </div>
+              <div class="tags"><span>Quảng cáo</span></div>
             </div>
-            <div class="tags"><span>Facebook &amp; Google Ads</span></div>
-            <button
-              type="button"
-              class="project-button"
-              data-open="gskin"
-              aria-label="Xem dự án G Skin Spa"
-              aria-haspopup="dialog"
-            >
-              Xem dự án <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg>
-            </button>
-            <a
-              class="fallback"
-              href="https://www.facebook.com/gskinspavn"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Xem liên kết <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
-            ></a>
           </article>
           <article class="project" id="pr-galaxy" data-skills="ads">
-            <div class="project-top">
-              <div class="stamp photo" aria-hidden="true">
-                <img loading="lazy" decoding="async" src="assets/portfolio/projects/galaxy-hotel.png" alt="" />
+            <div class="cardbody">
+              <div class="project-top">
+                <span class="stamp galaxy" aria-hidden="true"
+                  ><img
+                    src="assets/portfolio/projects/galaxy-hotel.png"
+                    alt="Galaxy Hotel"
+                    decoding="async"
+                    loading="lazy"
+                /></span>
+                <div>
+                  <p>Khách sạn</p>
+                  <h3>Galaxy Hotel</h3>
+                </div>
+                <button
+                  type="button"
+                  class="project-button"
+                  aria-label="Xem dự án Galaxy Hotel"
+                  aria-haspopup="dialog"
+                  data-open="galaxy"
+                >
+                  <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" />
+                  </svg>
+                </button>
+                <a
+                  class="fallback"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://galaxyhotelsg.com/"
+                  aria-label="Mở trang Galaxy Hotel"
+                  ><svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" /></svg
+                ></a>
               </div>
-              <div>
-                <h3>Galaxy Hotel</h3>
-                <p>Khách sạn</p>
-              </div>
+              <div class="tags"><span>Quảng cáo</span></div>
             </div>
-            <div class="tags"><span>Quảng cáo</span></div>
-            <button
-              type="button"
-              class="project-button"
-              data-open="galaxy"
-              aria-label="Xem dự án Galaxy Hotel"
-              aria-haspopup="dialog"
-            >
-              Xem dự án <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg>
-            </button>
-            <a class="fallback" href="https://galaxyhotelsg.com/" target="_blank" rel="noopener noreferrer"
-              >Xem liên kết <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
-            ></a>
           </article>
-          <article class="project" id="pr-kgs" data-skills="seo">
-            <div class="project-top">
-              <div class="stamp light" aria-hidden="true">
-                <img loading="lazy" decoding="async" src="assets/portfolio/projects/thien-an-phat.png" alt="" />
+          <article class="project" id="pr-kgs" data-skills="seo social">
+            <div class="cardbody">
+              <div class="project-top">
+                <span class="stamp kgs" aria-hidden="true"
+                  ><img
+                    src="assets/portfolio/projects/thien-an-phat.png"
+                    alt="Thiên An Phát · KGS"
+                    decoding="async"
+                    loading="lazy"
+                /></span>
+                <div>
+                  <p>Hồng sâm và linh chi</p>
+                  <h3>Thiên An Phát · KGS</h3>
+                </div>
+                <button
+                  type="button"
+                  class="project-button"
+                  aria-label="Xem dự án Thiên An Phát · KGS"
+                  aria-haspopup="dialog"
+                  data-open="kgs"
+                >
+                  <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" />
+                  </svg>
+                </button>
+                <a
+                  class="fallback"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="http://hongsamlinhchi.com.vn/"
+                  aria-label="Mở trang Thiên An Phát · KGS"
+                  ><svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" /></svg
+                ></a>
               </div>
-              <div>
-                <h3>Thiên An Phát · KGS</h3>
-                <p>Hồng sâm và linh chi</p>
-              </div>
+              <p class="focus-note for-social">
+                Lên ý tưởng, quay dựng video ngắn và thiết kế hình ảnh cho Facebook và TikTok.
+              </p>
+              <p class="focus-note for-seo">
+                Nghiên cứu từ khóa, viết bài và cập nhật thông tin sản phẩm hồng sâm, linh chi.
+              </p>
+              <div class="tags"><span>SEO</span><span>Mạng xã hội</span></div>
             </div>
-            <div class="tags"><span>SEO &amp; chăm sóc web</span></div>
-            <button
-              type="button"
-              class="project-button"
-              data-open="kgs"
-              aria-label="Xem dự án Thiên An Phát · KGS"
-              aria-haspopup="dialog"
-            >
-              Xem dự án <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg>
-            </button>
-            <a class="fallback" href="http://hongsamlinhchi.com.vn/" target="_blank" rel="noopener noreferrer"
-              >Xem liên kết <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
-            ></a>
           </article>
           <article class="project" id="pr-pyntspa" data-skills="ads">
-            <div class="project-top">
-              <div class="stamp photo" aria-hidden="true">
-                <img loading="lazy" decoding="async" src="assets/portfolio/projects/pynt-spa.jpg" alt="" />
+            <div class="cardbody">
+              <div class="project-top">
+                <span class="stamp pyntspa" aria-hidden="true"
+                  ><img
+                    src="assets/portfolio/projects/pynt-spa.jpg"
+                    alt="Ngọc Anh Pynt Spa"
+                    decoding="async"
+                    loading="lazy"
+                /></span>
+                <div>
+                  <p>Spa và làm đẹp</p>
+                  <h3>Ngọc Anh Pynt Spa</h3>
+                </div>
+                <button
+                  type="button"
+                  class="project-button"
+                  aria-label="Xem dự án Ngọc Anh Pynt Spa"
+                  aria-haspopup="dialog"
+                  data-open="pyntspa"
+                >
+                  <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" />
+                  </svg>
+                </button>
+                <a
+                  class="fallback"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://www.facebook.com/ngocanhpyntspa/?locale=vi_VN"
+                  aria-label="Mở trang Ngọc Anh Pynt Spa"
+                  ><svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" /></svg
+                ></a>
               </div>
-              <div>
-                <h3>Ngọc Anh Pynt Spa</h3>
-                <p>Spa và làm đẹp</p>
-              </div>
+              <div class="tags"><span>Quảng cáo</span></div>
             </div>
-            <div class="tags"><span>Quảng cáo</span></div>
-            <button
-              type="button"
-              class="project-button"
-              data-open="pyntspa"
-              aria-label="Xem dự án Ngọc Anh Pynt Spa"
-              aria-haspopup="dialog"
-            >
-              Xem dự án <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg>
-            </button>
-            <a
-              class="fallback"
-              href="https://www.facebook.com/ngocanhpyntspa/?locale=vi_VN"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Xem liên kết <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
-            ></a>
           </article>
           <article class="project" id="pr-torliko" data-skills="ads">
-            <div class="project-top">
-              <div class="stamp photo" aria-hidden="true">
-                <img loading="lazy" decoding="async" src="assets/portfolio/projects/torliko.jpg" alt="" />
+            <div class="cardbody">
+              <div class="project-top">
+                <span class="stamp torliko" aria-hidden="true"
+                  ><img
+                    src="assets/portfolio/projects/torliko.jpg"
+                    alt="Torliko"
+                    decoding="async"
+                    loading="lazy"
+                /></span>
+                <div>
+                  <p>Dầu nhớt và phụ gia</p>
+                  <h3>Torliko</h3>
+                </div>
+                <button
+                  type="button"
+                  class="project-button"
+                  aria-label="Xem dự án Torliko"
+                  aria-haspopup="dialog"
+                  data-open="torliko"
+                >
+                  <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" />
+                  </svg>
+                </button>
+                <a
+                  class="fallback"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://www.facebook.com/profile.php?id=61576409188176"
+                  aria-label="Mở trang Torliko"
+                  ><svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" /></svg
+                ></a>
               </div>
-              <div>
-                <h3>Torliko</h3>
-                <p>Dầu nhớt và phụ gia</p>
-              </div>
+              <div class="tags"><span>Quảng cáo</span></div>
             </div>
-            <div class="tags"><span>Facebook &amp; Google Ads</span></div>
-            <button
-              type="button"
-              class="project-button"
-              data-open="torliko"
-              aria-label="Xem dự án Torliko"
-              aria-haspopup="dialog"
-            >
-              Xem dự án <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg>
-            </button>
-            <a
-              class="fallback"
-              href="https://www.facebook.com/profile.php?id=61576409188176"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Xem liên kết <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
-            ></a>
           </article>
           <article class="project" id="pr-thanh-loc" data-skills="ads">
-            <div class="project-top">
-              <div class="stamp thanh" aria-hidden="true">
-                <span>TORLIKO<small>THÀNH LỘC</small></span>
+            <div class="cardbody">
+              <div class="project-top">
+                <span class="stamp thanh-loc" aria-hidden="true"
+                  ><span class="torliko-type">TORLIKO<small>THÀNH LỘC</small></span></span
+                >
+                <div>
+                  <p>Dầu nhớt và phụ gia</p>
+                  <h3>Torliko Thành Lộc</h3>
+                </div>
+                <button
+                  type="button"
+                  class="project-button"
+                  aria-label="Xem dự án Torliko Thành Lộc"
+                  aria-haspopup="dialog"
+                  data-open="thanh-loc"
+                >
+                  <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" />
+                  </svg>
+                </button>
+                <a
+                  class="fallback"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://www.facebook.com/profile.php?id=61576449937368"
+                  aria-label="Mở trang Torliko Thành Lộc"
+                  ><svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" /></svg
+                ></a>
               </div>
-              <div>
-                <h3>Torliko Thành Lộc</h3>
-                <p>Dầu nhớt và phụ gia</p>
-              </div>
+              <div class="tags"><span>Quảng cáo</span></div>
             </div>
-            <div class="tags"><span>Facebook &amp; Google Ads</span></div>
-            <button
-              type="button"
-              class="project-button"
-              data-open="thanh-loc"
-              aria-label="Xem dự án Torliko Thành Lộc"
-              aria-haspopup="dialog"
-            >
-              Xem dự án <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg>
-            </button>
-            <a
-              class="fallback"
-              href="https://www.facebook.com/profile.php?id=61576449937368"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Xem liên kết <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
-            ></a>
           </article>
           <article class="project" id="pr-ngoc-huyen" data-skills="ads">
-            <div class="project-top">
-              <div class="stamp photo" aria-hidden="true">
-                <img
-                  loading="lazy"
-                  decoding="async"
-                  src="assets/portfolio/projects/torliko-ngoc-huyen.jpg"
-                  alt=""
-                />
+            <div class="cardbody">
+              <div class="project-top">
+                <span class="stamp ngoc-huyen" aria-hidden="true"
+                  ><img
+                    src="assets/portfolio/projects/torliko-ngoc-huyen.jpg"
+                    alt="Torliko Ngọc Huyền"
+                    decoding="async"
+                    loading="lazy"
+                /></span>
+                <div>
+                  <p>Dầu nhớt và phụ gia</p>
+                  <h3>Torliko Ngọc Huyền</h3>
+                </div>
+                <button
+                  type="button"
+                  class="project-button"
+                  aria-label="Xem dự án Torliko Ngọc Huyền"
+                  aria-haspopup="dialog"
+                  data-open="ngoc-huyen"
+                >
+                  <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" />
+                  </svg>
+                </button>
+                <a
+                  class="fallback"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://www.facebook.com/share/1EPXQdSKKz/"
+                  aria-label="Mở trang Torliko Ngọc Huyền"
+                  ><svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" /></svg
+                ></a>
               </div>
-              <div>
-                <h3>Torliko Ngọc Huyền</h3>
-                <p>Dầu nhớt và phụ gia</p>
-              </div>
+              <div class="tags"><span>Quảng cáo</span></div>
             </div>
-            <div class="tags"><span>Facebook &amp; Google Ads</span></div>
-            <button
-              type="button"
-              class="project-button"
-              data-open="ngoc-huyen"
-              aria-label="Xem dự án Torliko Ngọc Huyền"
-              aria-haspopup="dialog"
-            >
-              Xem dự án <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg>
-            </button>
-            <a
-              class="fallback"
-              href="https://www.facebook.com/share/1EPXQdSKKz/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Xem liên kết <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
-            ></a>
           </article>
           <article class="project" id="pr-namduc" data-skills="ads">
-            <div class="project-top">
-              <div class="stamp zoom" aria-hidden="true">
-                <img loading="lazy" decoding="async" src="assets/portfolio/projects/namduc.jpg" alt="" />
+            <div class="cardbody">
+              <div class="project-top">
+                <span class="stamp namduc" aria-hidden="true"
+                  ><img
+                    src="assets/portfolio/projects/namduc.jpg"
+                    alt="Cơ khí Nam Đức"
+                    decoding="async"
+                    loading="lazy"
+                /></span>
+                <div>
+                  <p>Gia công kim loại tấm</p>
+                  <h3>Cơ khí Nam Đức</h3>
+                </div>
+                <button
+                  type="button"
+                  class="project-button"
+                  aria-label="Xem dự án Cơ khí Nam Đức"
+                  aria-haspopup="dialog"
+                  data-open="namduc"
+                >
+                  <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" />
+                  </svg>
+                </button>
+                <a
+                  class="fallback"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://www.facebook.com/cokhinamduc"
+                  aria-label="Mở trang Cơ khí Nam Đức"
+                  ><svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" /></svg
+                ></a>
               </div>
-              <div>
-                <h3>Cơ khí Nam Đức</h3>
-                <p>Gia công kim loại tấm</p>
-              </div>
+              <div class="tags"><span>Quảng cáo</span></div>
             </div>
-            <div class="tags"><span>Facebook &amp; Google Ads</span></div>
-            <button
-              type="button"
-              class="project-button"
-              data-open="namduc"
-              aria-label="Xem dự án Cơ khí Nam Đức"
-              aria-haspopup="dialog"
-            >
-              Xem dự án <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg>
-            </button>
-            <a
-              class="fallback"
-              href="https://www.facebook.com/cokhinamduc"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Xem liên kết <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
-            ></a>
           </article>
           <article class="project" id="pr-artify" data-skills="ads">
-            <div class="project-top">
-              <div class="stamp photo" aria-hidden="true">
-                <img loading="lazy" decoding="async" src="assets/portfolio/projects/artify.jpg" alt="" />
+            <div class="cardbody">
+              <div class="project-top">
+                <span class="stamp artify" aria-hidden="true"
+                  ><img src="assets/portfolio/projects/artify.jpg" alt="Artify" decoding="async" loading="lazy"
+                /></span>
+                <div>
+                  <p>Tranh trang trí</p>
+                  <h3>Artify</h3>
+                </div>
+                <button
+                  type="button"
+                  class="project-button"
+                  aria-label="Xem dự án Artify"
+                  aria-haspopup="dialog"
+                  data-open="artify"
+                >
+                  <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" />
+                  </svg>
+                </button>
+                <a
+                  class="fallback"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://www.facebook.com/profile.php?id=61556776372934"
+                  aria-label="Mở trang Artify"
+                  ><svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" /></svg
+                ></a>
               </div>
-              <div>
-                <h3>Artify</h3>
-                <p>Tranh trang trí</p>
-              </div>
+              <div class="tags"><span>Quảng cáo</span></div>
             </div>
-            <div class="tags"><span>Facebook &amp; Google Ads</span></div>
-            <button
-              type="button"
-              class="project-button"
-              data-open="artify"
-              aria-label="Xem dự án Artify"
-              aria-haspopup="dialog"
-            >
-              Xem dự án <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg>
-            </button>
-            <a
-              class="fallback"
-              href="https://www.facebook.com/profile.php?id=61556776372934"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Xem liên kết <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
-            ></a>
           </article>
           <article class="project" id="pr-anloc" data-skills="ads">
-            <div class="project-top">
-              <div class="stamp photo" aria-hidden="true">
-                <img loading="lazy" decoding="async" src="assets/portfolio/projects/anloc.jpg" alt="" />
+            <div class="cardbody">
+              <div class="project-top">
+                <span class="stamp anloc" aria-hidden="true"
+                  ><img
+                    src="assets/portfolio/projects/anloc.jpg"
+                    alt="An Lộc Phát"
+                    decoding="async"
+                    loading="lazy"
+                /></span>
+                <div>
+                  <p>Nguyên liệu làm bánh</p>
+                  <h3>An Lộc Phát</h3>
+                </div>
+                <button
+                  type="button"
+                  class="project-button"
+                  aria-label="Xem dự án An Lộc Phát"
+                  aria-haspopup="dialog"
+                  data-open="anloc"
+                >
+                  <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" />
+                  </svg>
+                </button>
+                <a
+                  class="fallback"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://www.facebook.com/profile.php?id=61596683841810"
+                  aria-label="Mở trang An Lộc Phát"
+                  ><svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" /></svg
+                ></a>
               </div>
-              <div>
-                <h3>An Lộc Phát</h3>
-                <p>Nguyên liệu làm bánh</p>
-              </div>
+              <div class="tags"><span>Quảng cáo</span></div>
             </div>
-            <div class="tags"><span>Facebook &amp; Google Ads</span></div>
-            <button
-              type="button"
-              class="project-button"
-              data-open="anloc"
-              aria-label="Xem dự án An Lộc Phát"
-              aria-haspopup="dialog"
-            >
-              Xem dự án <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg>
-            </button>
-            <a
-              class="fallback"
-              href="https://www.facebook.com/profile.php?id=61596683841810"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Xem liên kết <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
-            ></a>
           </article>
           <article class="project" id="pr-sunny" data-skills="ads">
-            <div class="project-top">
-              <div class="stamp photo" aria-hidden="true">
-                <img loading="lazy" decoding="async" src="assets/portfolio/projects/sunny.jpg" alt="" />
+            <div class="cardbody">
+              <div class="project-top">
+                <span class="stamp sunny" aria-hidden="true"
+                  ><img
+                    src="assets/portfolio/projects/sunny.jpg"
+                    alt="Sunny Tarot"
+                    decoding="async"
+                    loading="lazy"
+                /></span>
+                <div>
+                  <p>Dịch vụ tarot</p>
+                  <h3>Sunny Tarot</h3>
+                </div>
+                <button
+                  type="button"
+                  class="project-button"
+                  aria-label="Xem dự án Sunny Tarot"
+                  aria-haspopup="dialog"
+                  data-open="sunny"
+                >
+                  <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" />
+                  </svg>
+                </button>
+                <a
+                  class="fallback"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://www.facebook.com/profile.php?id=100064005222097"
+                  aria-label="Mở trang Sunny Tarot"
+                  ><svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" /></svg
+                ></a>
               </div>
-              <div>
-                <h3>Sunny Tarot</h3>
-                <p>Dịch vụ tarot</p>
-              </div>
+              <div class="tags"><span>Quảng cáo</span></div>
             </div>
-            <div class="tags"><span>Facebook &amp; Google Ads</span></div>
-            <button
-              type="button"
-              class="project-button"
-              data-open="sunny"
-              aria-label="Xem dự án Sunny Tarot"
-              aria-haspopup="dialog"
-            >
-              Xem dự án <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg>
-            </button>
-            <a
-              class="fallback"
-              href="https://www.facebook.com/profile.php?id=100064005222097"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Xem liên kết <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
-            ></a>
           </article>
           <article class="project" id="pr-vuitet" data-skills="ads">
-            <div class="project-top">
-              <div class="stamp photo" aria-hidden="true">
-                <img loading="lazy" decoding="async" src="assets/portfolio/projects/vuitet.jpg" alt="" />
+            <div class="cardbody">
+              <div class="project-top">
+                <span class="stamp vuitet" aria-hidden="true"
+                  ><img
+                    src="assets/portfolio/projects/vuitet.jpg"
+                    alt="VuiTet · Cửa hàng số 28"
+                    decoding="async"
+                    loading="lazy"
+                /></span>
+                <div>
+                  <p>Bán lẻ theo mùa</p>
+                  <h3>VuiTet · Cửa hàng số 28</h3>
+                </div>
+                <button
+                  type="button"
+                  class="project-button"
+                  aria-label="Xem dự án VuiTet · Cửa hàng số 28"
+                  aria-haspopup="dialog"
+                  data-open="vuitet"
+                >
+                  <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" />
+                  </svg>
+                </button>
+                <a
+                  class="fallback"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://www.facebook.com/cuahangphaohoaso28"
+                  aria-label="Mở trang VuiTet · Cửa hàng số 28"
+                  ><svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" /></svg
+                ></a>
               </div>
-              <div>
-                <h3>VuiTet · Cửa hàng số 28</h3>
-                <p>Bán lẻ theo mùa</p>
-              </div>
+              <div class="tags"><span>Quảng cáo</span></div>
             </div>
-            <div class="tags"><span>Facebook &amp; Google Ads</span></div>
-            <button
-              type="button"
-              class="project-button"
-              data-open="vuitet"
-              aria-label="Xem dự án VuiTet · Cửa hàng số 28"
-              aria-haspopup="dialog"
-            >
-              Xem dự án <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg>
-            </button>
-            <a
-              class="fallback"
-              href="https://www.facebook.com/cuahangphaohoaso28"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Xem liên kết <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
-            ></a>
           </article>
           <article class="project" id="pr-tet" data-skills="ads">
-            <div class="project-top">
-              <div class="stamp photo" aria-hidden="true">
-                <img loading="lazy" decoding="async" src="assets/portfolio/projects/tet.jpg" alt="" />
+            <div class="cardbody">
+              <div class="project-top">
+                <span class="stamp tet" aria-hidden="true"
+                  ><img
+                    src="assets/portfolio/projects/tet.jpg"
+                    alt="Tết Pháo Hoa"
+                    decoding="async"
+                    loading="lazy"
+                /></span>
+                <div>
+                  <p>Bán lẻ theo mùa</p>
+                  <h3>Tết Pháo Hoa</h3>
+                </div>
+                <button
+                  type="button"
+                  class="project-button"
+                  aria-label="Xem dự án Tết Pháo Hoa"
+                  aria-haspopup="dialog"
+                  data-open="tet"
+                >
+                  <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" />
+                  </svg>
+                </button>
+                <a
+                  class="fallback"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://www.facebook.com/tetphaohoabqp"
+                  aria-label="Mở trang Tết Pháo Hoa"
+                  ><svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" /></svg
+                ></a>
               </div>
-              <div>
-                <h3>Tết Pháo Hoa</h3>
-                <p>Bán lẻ theo mùa</p>
-              </div>
+              <div class="tags"><span>Quảng cáo</span></div>
             </div>
-            <div class="tags"><span>Facebook &amp; Google Ads</span></div>
-            <button
-              type="button"
-              class="project-button"
-              data-open="tet"
-              aria-label="Xem dự án Tết Pháo Hoa"
-              aria-haspopup="dialog"
-            >
-              Xem dự án <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg>
-            </button>
-            <a
-              class="fallback"
-              href="https://www.facebook.com/tetphaohoabqp"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Xem liên kết <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
-            ></a>
           </article>
         </div>
-        <button class="btn" id="xem-them" type="button" aria-controls="catalog" aria-expanded="false" hidden>
-          <span class="expand">Xem tất cả 19 dự án</span><span class="collapse">Thu gọn danh sách</span>
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+        <button
+          class="btn outline"
+          type="button"
+          id="xem-them"
+          aria-controls="catalog"
+          aria-expanded="false"
+          hidden
+        >
+          <span>Xem tất cả 19 dự án</span>
+          <svg class="icon i-down" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v17m-7-7 7 7 7-7" />
+          </svg>
         </button>
       </section>
-      <dialog class="modal" id="thong-tin" aria-labelledby="modal-title">
+      <dialog id="thong-tin" class="modal" aria-labelledby="modal-title">
         <button type="button" autofocus class="modal-close" aria-label="Đóng chi tiết">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" /></svg>
+          <svg class="icon i-close" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 5l14 14M5 19 19 5" />
+          </svg>
         </button>
         <div class="modal-body"></div>
       </dialog>
       <template id="tpl-core"
-        ><h2 id="modal-title">3D CORETECH</h2>
-        <p class="industry">In và quét 3D</p>
-        <h4>Giúp khách tìm đúng dịch vụ</h4>
+        ><div class="detail-top">
+          <span class="stamp core" aria-hidden="true"
+            ><span class="core-mark"
+              ><img src="assets/3d-coretech-logo-final.png" alt="3D CORETECH" /><img
+                src="assets/3d-coretech-logo-final.png"
+                alt="" /></span
+          ></span>
+          <div>
+            <p>In &amp; quét 3D</p>
+            <h2 id="modal-title">3D CORETECH</h2>
+          </div>
+        </div>
+        <h4>Phần việc tôi phụ trách</h4>
         <p>
-          Tôi sắp xếp danh mục sản phẩm và xây các trang giới thiệu dịch vụ in, quét 3D. Tôi phụ trách
-          nội dung SEO, xây dựng backlink và chạy quảng cáo trên Facebook và Google.
+          Tôi xây website từ đầu, tổ chức danh mục sản phẩm và các trang dịch vụ in, quét 3D. Tôi phụ trách SEO,
+          backlink, quảng cáo Facebook và Google, đồng thời điều phối nội dung cho các kênh mạng xã hội.
         </p>
-        <h4>Từ lúc khách liên hệ đến khi được tư vấn</h4>
+        <h4>Gian hàng Shopee</h4>
         <p>
-          Tôi điều phối việc viết bài, sản xuất hình ảnh và video. Khi khách liên hệ, tôi phân công người
-          tiếp nhận từng yêu cầu và theo dõi phản hồi của nhóm tư vấn.
+          Với dòng nhựa in 3D, tôi xây dựng danh mục, chăm sóc nội dung sản phẩm và phối hợp triển khai các
+          chương trình bán hàng trên Shopee.
+        </p>
+        <h4>Tiếp nhận yêu cầu tư vấn</h4>
+        <p>
+          Tôi phân công người tiếp nhận từng yêu cầu và theo dõi phản hồi của đội bán hàng để khách được tư vấn
+          đúng dịch vụ.
         </p>
         <div class="linkrow">
-          <a class="textlink" target="_blank" rel="noopener noreferrer" href="https://3dcoretech.com.vn/"
-            >Xem website <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg></a
+          <a class="textlink" href="https://3dcoretech.com.vn/" rel="noopener noreferrer" target="_blank"
+            >Website
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
           ><a
             class="textlink"
-            target="_blank"
-            rel="noopener noreferrer"
             href="https://www.facebook.com/3DCoreTech"
-            >Xem trang Facebook
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg></a
+            rel="noopener noreferrer"
+            target="_blank"
+            >Facebook
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a class="textlink" href="https://shopee.vn/3dcoretech" rel="noopener noreferrer" target="_blank"
+            >Shopee
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
           ><a
             class="textlink"
-            target="_blank"
-            rel="noopener noreferrer"
             href="https://www.tiktok.com/@3d_coretech"
-            >TikTok <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg></a
+            rel="noopener noreferrer"
+            target="_blank"
+            >TikTok
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
           ><a
             class="textlink"
-            target="_blank"
-            rel="noopener noreferrer"
             href="https://www.youtube.com/@3d-coretech"
-            >YouTube <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg></a
-          ><a class="textlink" target="_blank" rel="noopener noreferrer" href="https://shopee.vn/3dcoretech"
-            >Shopee <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
+            rel="noopener noreferrer"
+            target="_blank"
+            >YouTube
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
         <a
           class="btn primary"
           href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%203D%20CORETECH&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%203D%20CORETECH%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
           >Trao đổi dự án tương tự
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <rect x="2" y="4.5" width="20" height="15" rx="3" />
-            <path d="m3 6 9 7 9-7" /></svg></a></template
-      ><template id="tpl-clc"
-        ><h2 id="modal-title">Thép Nhật CLC</h2>
-        <p class="industry">Sắt thép</p>
-        <h4>Phần việc tôi phụ trách</h4>
-        <p>
-          Tôi xây dựng website Thép Nhật CLC, chăm sóc nội dung, triển khai SEO và backlink. Phần quảng cáo gồm
-          hai kênh Facebook và Google.
-        </p>
-        <div class="linkrow">
-          <a class="textlink" target="_blank" rel="noopener noreferrer" href="https://thepnhatclc.com/"
-            >Xem website <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg></a
-          ><a
-            class="textlink"
-            target="_blank"
-            rel="noopener noreferrer"
-            href="https://www.facebook.com/thepnhatclcVN"
-            >Xem trang Facebook
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
-          ></a>
-        </div>
-        <a
-          class="btn primary"
-          href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20Th%C3%A9p%20Nh%E1%BA%ADt%20CLC&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20Th%C3%A9p%20Nh%E1%BA%ADt%20CLC%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
-          >Trao đổi dự án tương tự
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <rect x="2" y="4.5" width="20" height="15" rx="3" />
-            <path d="m3 6 9 7 9-7" /></svg></a></template
-      ><template id="tpl-yola"
-        ><h2 id="modal-title">YOLA</h2>
-        <p class="industry">Giáo dục tiếng Anh</p>
-        <h4>Phần việc tôi phụ trách</h4>
-        <p>
-          Với hệ thống đào tạo tiếng Anh YOLA, tôi phụ trách xây dựng liên kết từ các website khác trỏ về
-          yola.vn. Đây là phần việc thuộc SEO Off-Page.
-        </p>
-        <div class="linkrow">
-          <a class="textlink" target="_blank" rel="noopener noreferrer" href="https://yola.vn/"
-            >Xem website <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
-          ></a>
-        </div>
-        <a
-          class="btn primary"
-          href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20YOLA&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20YOLA%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
-          >Trao đổi dự án tương tự
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <rect x="2" y="4.5" width="20" height="15" rx="3" />
-            <path d="m3 6 9 7 9-7" /></svg></a></template
+          <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a></template
       ><template id="tpl-pynt"
-        ><h2 id="modal-title">PYNT Hotel</h2>
-        <p class="industry">Khách sạn</p>
+        ><div class="detail-top">
+          <span class="stamp pynt" aria-hidden="true"
+            ><img
+              src="assets/portfolio/projects/pynt-hotel.jpg"
+              alt="PYNT Hotel"
+              decoding="async"
+              loading="lazy"
+          /></span>
+          <div>
+            <p>Khách sạn</p>
+            <h2 id="modal-title">PYNT Hotel</h2>
+          </div>
+        </div>
         <h4>Phần việc tôi phụ trách</h4>
         <p>Tôi triển khai quảng cáo cho dịch vụ lưu trú của PYNT Hotel.</p>
         <div class="linkrow">
-          <a class="textlink" target="_blank" rel="noopener noreferrer" href="https://pynthotel.vn/"
-            >Xem website <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
+          <a class="textlink" href="https://pynthotel.vn/" rel="noopener noreferrer" target="_blank"
+            >Website
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
         <a
           class="btn primary"
           href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20PYNT%20Hotel&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20PYNT%20Hotel%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
           >Trao đổi dự án tương tự
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <rect x="2" y="4.5" width="20" height="15" rx="3" />
-            <path d="m3 6 9 7 9-7" /></svg></a></template
+          <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a></template
+      ><template id="tpl-clc"
+        ><div class="detail-top">
+          <span class="stamp clc" aria-hidden="true"
+            ><img
+              src="assets/portfolio/projects/thep-nhat-clc.png"
+              alt="Thép Nhật CLC"
+              decoding="async"
+              loading="lazy"
+          /></span>
+          <div>
+            <p>Sắt thép</p>
+            <h2 id="modal-title">Thép Nhật CLC</h2>
+          </div>
+        </div>
+        <h4>Phần việc tôi phụ trách</h4>
+        <p>
+          Tôi xây dựng website Thép Nhật CLC, chăm sóc nội dung, triển khai SEO và backlink. Phần quảng cáo gồm
+          hai kênh Facebook và Google.
+        </p>
+        <div class="linkrow">
+          <a class="textlink" href="https://thepnhatclc.com/" rel="noopener noreferrer" target="_blank"
+            >Website
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="textlink"
+            href="https://www.facebook.com/thepnhatclcVN"
+            rel="noopener noreferrer"
+            target="_blank"
+            >Facebook
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+        <a
+          class="btn primary"
+          href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20Th%C3%A9p%20Nh%E1%BA%ADt%20CLC&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20Th%C3%A9p%20Nh%E1%BA%ADt%20CLC%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
+          >Trao đổi dự án tương tự
+          <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a></template
+      ><template id="tpl-yola"
+        ><div class="detail-top">
+          <span class="stamp yola" aria-hidden="true"
+            ><img src="assets/portfolio/projects/yola.webp" alt="YOLA" decoding="async" loading="lazy"
+          /></span>
+          <div>
+            <p>Giáo dục tiếng Anh</p>
+            <h2 id="modal-title">YOLA</h2>
+          </div>
+        </div>
+        <h4>Phần việc tôi phụ trách</h4>
+        <p>
+          Với hệ thống đào tạo tiếng Anh YOLA, tôi phụ trách xây dựng liên kết từ các website khác trỏ về
+          yola.vn. Đây là phần việc thuộc SEO Off-Page.
+        </p>
+        <div class="linkrow">
+          <a class="textlink" href="https://yola.vn/" rel="noopener noreferrer" target="_blank"
+            >Website
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+        <a
+          class="btn primary"
+          href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20YOLA&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20YOLA%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
+          >Trao đổi dự án tương tự
+          <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a></template
       ><template id="tpl-hino"
-        ><h2 id="modal-title">Hino Gold Việt Nam</h2>
-        <p class="industry">Dầu nhớt và phụ gia</p>
+        ><div class="detail-top">
+          <span class="stamp hino" aria-hidden="true"
+            ><img
+              src="assets/portfolio/projects/hino-gold.png"
+              alt="Hino Gold Việt Nam"
+              decoding="async"
+              loading="lazy"
+          /></span>
+          <div>
+            <p>Dầu nhớt và phụ gia</p>
+            <h2 id="modal-title">Hino Gold Việt Nam</h2>
+          </div>
+        </div>
         <h4>Phần việc tôi phụ trách</h4>
         <p>
           Tôi xây dựng website hinolube.vn và triển khai backlink cho Hino Gold Việt Nam. Tôi cũng phụ trách
           quảng cáo Facebook và Google cho thương hiệu dầu nhớt này.
         </p>
         <div class="linkrow">
-          <a class="textlink" target="_blank" rel="noopener noreferrer" href="https://hinolube.vn/"
-            >Xem website <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg></a
+          <a class="textlink" href="https://hinolube.vn/" rel="noopener noreferrer" target="_blank"
+            >Website
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
           ><a
             class="textlink"
-            target="_blank"
-            rel="noopener noreferrer"
             href="https://www.facebook.com/hinogold.vietnam"
-            >Xem trang Facebook
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
+            rel="noopener noreferrer"
+            target="_blank"
+            >Facebook
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
         <a
           class="btn primary"
           href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20Hino%20Gold%20Vi%E1%BB%87t%20Nam&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20Hino%20Gold%20Vi%E1%BB%87t%20Nam%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
           >Trao đổi dự án tương tự
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <rect x="2" y="4.5" width="20" height="15" rx="3" />
-            <path d="m3 6 9 7 9-7" /></svg></a></template
+          <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a></template
       ><template id="tpl-asoft"
-        ><h2 id="modal-title">ASOFT</h2>
-        <p class="industry">Phần mềm doanh nghiệp</p>
+        ><div class="detail-top">
+          <span class="stamp asoft" aria-hidden="true"
+            ><img src="assets/portfolio/projects/asoft.png" alt="ASOFT" decoding="async" loading="lazy"
+          /></span>
+          <div>
+            <p>Phần mềm doanh nghiệp</p>
+            <h2 id="modal-title">ASOFT</h2>
+          </div>
+        </div>
         <h4>Phần việc tôi phụ trách</h4>
         <p>
-          Tôi nghiên cứu từ khóa về phần mềm doanh nghiệp, lập kế hoạch nội dung, viết bài và tối ưu các trang
-          trên website ASOFT.
+          Tôi nghiên cứu cách doanh nghiệp tìm kiếm phần mềm, lập kế hoạch SEO, viết và tối ưu bài trên website.
+          Tôi cũng phát triển ý tưởng và dàn ý cho nội dung TikTok của ASOFT.
         </p>
         <div class="linkrow">
-          <a class="textlink" target="_blank" rel="noopener noreferrer" href="https://asoft.com.vn/"
-            >Xem website <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
+          <a class="textlink" href="https://asoft.com.vn/" rel="noopener noreferrer" target="_blank"
+            >Website
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
         <a
           class="btn primary"
           href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20ASOFT&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20ASOFT%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
           >Trao đổi dự án tương tự
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <rect x="2" y="4.5" width="20" height="15" rx="3" />
-            <path d="m3 6 9 7 9-7" /></svg></a></template
+          <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a></template
       ><template id="tpl-gskin"
-        ><h2 id="modal-title">G Skin Spa</h2>
-        <p class="industry">Chăm sóc da</p>
+        ><div class="detail-top">
+          <span class="stamp gskin" aria-hidden="true"
+            ><img src="assets/portfolio/projects/gskin.jpg" alt="G Skin Spa" decoding="async" loading="lazy"
+          /></span>
+          <div>
+            <p>Chăm sóc da</p>
+            <h2 id="modal-title">G Skin Spa</h2>
+          </div>
+        </div>
         <h4>Phần việc tôi phụ trách</h4>
         <p>Tôi chạy quảng cáo trên Facebook và Google cho các dịch vụ chăm sóc da của G Skin Spa.</p>
         <div class="linkrow">
           <a
             class="textlink"
-            target="_blank"
-            rel="noopener noreferrer"
             href="https://www.facebook.com/gskinspavn"
-            >Xem trang Facebook
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
+            rel="noopener noreferrer"
+            target="_blank"
+            >Facebook
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
         <a
           class="btn primary"
           href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20G%20Skin%20Spa&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20G%20Skin%20Spa%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
           >Trao đổi dự án tương tự
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <rect x="2" y="4.5" width="20" height="15" rx="3" />
-            <path d="m3 6 9 7 9-7" /></svg></a></template
+          <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a></template
       ><template id="tpl-galaxy"
-        ><h2 id="modal-title">Galaxy Hotel</h2>
-        <p class="industry">Khách sạn</p>
+        ><div class="detail-top">
+          <span class="stamp galaxy" aria-hidden="true"
+            ><img
+              src="assets/portfolio/projects/galaxy-hotel.png"
+              alt="Galaxy Hotel"
+              decoding="async"
+              loading="lazy"
+          /></span>
+          <div>
+            <p>Khách sạn</p>
+            <h2 id="modal-title">Galaxy Hotel</h2>
+          </div>
+        </div>
         <h4>Phần việc tôi phụ trách</h4>
         <p>Tôi phụ trách quảng cáo trực tuyến cho Galaxy Hotel trong lĩnh vực lưu trú.</p>
         <div class="linkrow">
-          <a class="textlink" target="_blank" rel="noopener noreferrer" href="https://galaxyhotelsg.com/"
-            >Xem website <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
+          <a class="textlink" href="https://galaxyhotelsg.com/" rel="noopener noreferrer" target="_blank"
+            >Website
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
         <a
           class="btn primary"
           href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20Galaxy%20Hotel&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20Galaxy%20Hotel%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
           >Trao đổi dự án tương tự
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <rect x="2" y="4.5" width="20" height="15" rx="3" />
-            <path d="m3 6 9 7 9-7" /></svg></a></template
+          <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a></template
       ><template id="tpl-kgs"
-        ><h2 id="modal-title">Thiên An Phát · KGS</h2>
-        <p class="industry">Hồng sâm và linh chi</p>
+        ><div class="detail-top">
+          <span class="stamp kgs" aria-hidden="true"
+            ><img
+              src="assets/portfolio/projects/thien-an-phat.png"
+              alt="Thiên An Phát · KGS"
+              decoding="async"
+              loading="lazy"
+          /></span>
+          <div>
+            <p>Hồng sâm và linh chi</p>
+            <h2 id="modal-title">Thiên An Phát · KGS</h2>
+          </div>
+        </div>
         <h4>Phần việc tôi phụ trách</h4>
         <p>
-          Tôi nghiên cứu từ khóa, viết bài, cập nhật hình ảnh và tối ưu nội dung sản phẩm cho website
-          hongsamlinhchi.com.vn.
+          Tôi viết bài SEO và cập nhật thông tin sản phẩm trên website. Với Facebook và TikTok, tôi lên ý tưởng,
+          quay dựng video ngắn và thiết kế hình ảnh giới thiệu sản phẩm.
         </p>
         <div class="linkrow">
-          <a class="textlink" target="_blank" rel="noopener noreferrer" href="http://hongsamlinhchi.com.vn/"
-            >Xem website <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
+          <a class="textlink" href="http://hongsamlinhchi.com.vn/" rel="noopener noreferrer" target="_blank"
+            >Website
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
         <a
           class="btn primary"
           href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20Thi%C3%AAn%20An%20Ph%C3%A1t%20%C2%B7%20KGS&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20Thi%C3%AAn%20An%20Ph%C3%A1t%20%C2%B7%20KGS%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
           >Trao đổi dự án tương tự
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <rect x="2" y="4.5" width="20" height="15" rx="3" />
-            <path d="m3 6 9 7 9-7" /></svg></a></template
+          <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a></template
       ><template id="tpl-pyntspa"
-        ><h2 id="modal-title">Ngọc Anh Pynt Spa</h2>
-        <p class="industry">Spa và làm đẹp</p>
+        ><div class="detail-top">
+          <span class="stamp pyntspa" aria-hidden="true"
+            ><img
+              src="assets/portfolio/projects/pynt-spa.jpg"
+              alt="Ngọc Anh Pynt Spa"
+              decoding="async"
+              loading="lazy"
+          /></span>
+          <div>
+            <p>Spa và làm đẹp</p>
+            <h2 id="modal-title">Ngọc Anh Pynt Spa</h2>
+          </div>
+        </div>
         <h4>Phần việc tôi phụ trách</h4>
         <p>Tôi triển khai quảng cáo dịch vụ spa cho Ngọc Anh Pynt Spa.</p>
         <div class="linkrow">
           <a
             class="textlink"
-            target="_blank"
-            rel="noopener noreferrer"
             href="https://www.facebook.com/ngocanhpyntspa/?locale=vi_VN"
-            >Xem trang Facebook
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
+            rel="noopener noreferrer"
+            target="_blank"
+            >Facebook
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
         <a
           class="btn primary"
           href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20Ng%E1%BB%8Dc%20Anh%20Pynt%20Spa&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20Ng%E1%BB%8Dc%20Anh%20Pynt%20Spa%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
           >Trao đổi dự án tương tự
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <rect x="2" y="4.5" width="20" height="15" rx="3" />
-            <path d="m3 6 9 7 9-7" /></svg></a></template
+          <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a></template
       ><template id="tpl-torliko"
-        ><h2 id="modal-title">Torliko</h2>
-        <p class="industry">Dầu nhớt và phụ gia</p>
+        ><div class="detail-top">
+          <span class="stamp torliko" aria-hidden="true"
+            ><img src="assets/portfolio/projects/torliko.jpg" alt="Torliko" decoding="async" loading="lazy"
+          /></span>
+          <div>
+            <p>Dầu nhớt và phụ gia</p>
+            <h2 id="modal-title">Torliko</h2>
+          </div>
+        </div>
         <h4>Phần việc tôi phụ trách</h4>
         <p>Tôi phụ trách quảng cáo Facebook và Google cho trang Dầu nhớt và phụ gia Torliko.</p>
         <div class="linkrow">
           <a
             class="textlink"
-            target="_blank"
-            rel="noopener noreferrer"
             href="https://www.facebook.com/profile.php?id=61576409188176"
-            >Xem trang Facebook
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
+            rel="noopener noreferrer"
+            target="_blank"
+            >Facebook
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
         <a
           class="btn primary"
           href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20Torliko&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20Torliko%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
           >Trao đổi dự án tương tự
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <rect x="2" y="4.5" width="20" height="15" rx="3" />
-            <path d="m3 6 9 7 9-7" /></svg></a></template
+          <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a></template
       ><template id="tpl-thanh-loc"
-        ><h2 id="modal-title">Torliko Thành Lộc</h2>
-        <p class="industry">Dầu nhớt và phụ gia</p>
+        ><div class="detail-top">
+          <span class="stamp thanh-loc" aria-hidden="true"
+            ><span class="torliko-type">TORLIKO<small>THÀNH LỘC</small></span></span
+          >
+          <div>
+            <p>Dầu nhớt và phụ gia</p>
+            <h2 id="modal-title">Torliko Thành Lộc</h2>
+          </div>
+        </div>
         <h4>Phần việc tôi phụ trách</h4>
         <p>Tôi triển khai quảng cáo Facebook và Google cho trang Dầu nhớt và phụ gia Torliko Thành Lộc.</p>
         <div class="linkrow">
           <a
             class="textlink"
-            target="_blank"
-            rel="noopener noreferrer"
             href="https://www.facebook.com/profile.php?id=61576449937368"
-            >Xem trang Facebook
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
+            rel="noopener noreferrer"
+            target="_blank"
+            >Facebook
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
         <a
           class="btn primary"
           href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20Torliko%20Th%C3%A0nh%20L%E1%BB%99c&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20Torliko%20Th%C3%A0nh%20L%E1%BB%99c%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
           >Trao đổi dự án tương tự
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <rect x="2" y="4.5" width="20" height="15" rx="3" />
-            <path d="m3 6 9 7 9-7" /></svg></a></template
+          <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a></template
       ><template id="tpl-ngoc-huyen"
-        ><h2 id="modal-title">Torliko Ngọc Huyền</h2>
-        <p class="industry">Dầu nhớt và phụ gia</p>
+        ><div class="detail-top">
+          <span class="stamp ngoc-huyen" aria-hidden="true"
+            ><img
+              src="assets/portfolio/projects/torliko-ngoc-huyen.jpg"
+              alt="Torliko Ngọc Huyền"
+              decoding="async"
+              loading="lazy"
+          /></span>
+          <div>
+            <p>Dầu nhớt và phụ gia</p>
+            <h2 id="modal-title">Torliko Ngọc Huyền</h2>
+          </div>
+        </div>
         <h4>Phần việc tôi phụ trách</h4>
         <p>Tôi phụ trách quảng cáo Facebook và Google cho trang Dầu Nhớt &amp; Phụ Gia Torliko Ngọc Huyền.</p>
         <div class="linkrow">
           <a
             class="textlink"
-            target="_blank"
-            rel="noopener noreferrer"
             href="https://www.facebook.com/share/1EPXQdSKKz/"
-            >Xem trang Facebook
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
+            rel="noopener noreferrer"
+            target="_blank"
+            >Facebook
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
         <a
           class="btn primary"
           href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20Torliko%20Ng%E1%BB%8Dc%20Huy%E1%BB%81n&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20Torliko%20Ng%E1%BB%8Dc%20Huy%E1%BB%81n%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
           >Trao đổi dự án tương tự
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <rect x="2" y="4.5" width="20" height="15" rx="3" />
-            <path d="m3 6 9 7 9-7" /></svg></a></template
+          <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a></template
       ><template id="tpl-namduc"
-        ><h2 id="modal-title">Cơ khí Nam Đức</h2>
-        <p class="industry">Gia công kim loại tấm</p>
+        ><div class="detail-top">
+          <span class="stamp namduc" aria-hidden="true"
+            ><img
+              src="assets/portfolio/projects/namduc.jpg"
+              alt="Cơ khí Nam Đức"
+              decoding="async"
+              loading="lazy"
+          /></span>
+          <div>
+            <p>Gia công kim loại tấm</p>
+            <h2 id="modal-title">Cơ khí Nam Đức</h2>
+          </div>
+        </div>
         <h4>Phần việc tôi phụ trách</h4>
         <p>Tôi triển khai quảng cáo Facebook và Google cho dịch vụ gia công kim loại tấm của Nam Đức.</p>
         <div class="linkrow">
           <a
             class="textlink"
-            target="_blank"
-            rel="noopener noreferrer"
             href="https://www.facebook.com/cokhinamduc"
-            >Xem trang Facebook
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
+            rel="noopener noreferrer"
+            target="_blank"
+            >Facebook
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
         <a
           class="btn primary"
           href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20C%C6%A1%20kh%C3%AD%20Nam%20%C4%90%E1%BB%A9c&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20C%C6%A1%20kh%C3%AD%20Nam%20%C4%90%E1%BB%A9c%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
           >Trao đổi dự án tương tự
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <rect x="2" y="4.5" width="20" height="15" rx="3" />
-            <path d="m3 6 9 7 9-7" /></svg></a></template
+          <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a></template
       ><template id="tpl-artify"
-        ><h2 id="modal-title">Artify</h2>
-        <p class="industry">Tranh trang trí</p>
+        ><div class="detail-top">
+          <span class="stamp artify" aria-hidden="true"
+            ><img src="assets/portfolio/projects/artify.jpg" alt="Artify" decoding="async" loading="lazy"
+          /></span>
+          <div>
+            <p>Tranh trang trí</p>
+            <h2 id="modal-title">Artify</h2>
+          </div>
+        </div>
         <h4>Phần việc tôi phụ trách</h4>
         <p>Tôi chạy quảng cáo Facebook và Google cho các sản phẩm tranh trang trí của xưởng Artify.</p>
         <div class="linkrow">
           <a
             class="textlink"
-            target="_blank"
-            rel="noopener noreferrer"
             href="https://www.facebook.com/profile.php?id=61556776372934"
-            >Xem trang Facebook
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
+            rel="noopener noreferrer"
+            target="_blank"
+            >Facebook
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
         <a
           class="btn primary"
           href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20Artify&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20Artify%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
           >Trao đổi dự án tương tự
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <rect x="2" y="4.5" width="20" height="15" rx="3" />
-            <path d="m3 6 9 7 9-7" /></svg></a></template
+          <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a></template
       ><template id="tpl-anloc"
-        ><h2 id="modal-title">An Lộc Phát</h2>
-        <p class="industry">Nguyên liệu làm bánh</p>
+        ><div class="detail-top">
+          <span class="stamp anloc" aria-hidden="true"
+            ><img src="assets/portfolio/projects/anloc.jpg" alt="An Lộc Phát" decoding="async" loading="lazy"
+          /></span>
+          <div>
+            <p>Nguyên liệu làm bánh</p>
+            <h2 id="modal-title">An Lộc Phát</h2>
+          </div>
+        </div>
         <h4>Phần việc tôi phụ trách</h4>
         <p>Tôi phụ trách quảng cáo cho Kho Bột Làm Bánh An Lộc Phát trên Facebook và Google.</p>
         <div class="linkrow">
           <a
             class="textlink"
-            target="_blank"
-            rel="noopener noreferrer"
             href="https://www.facebook.com/profile.php?id=61596683841810"
-            >Xem trang Facebook
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
+            rel="noopener noreferrer"
+            target="_blank"
+            >Facebook
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
         <a
           class="btn primary"
           href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20An%20L%E1%BB%99c%20Ph%C3%A1t&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20An%20L%E1%BB%99c%20Ph%C3%A1t%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
           >Trao đổi dự án tương tự
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <rect x="2" y="4.5" width="20" height="15" rx="3" />
-            <path d="m3 6 9 7 9-7" /></svg></a></template
+          <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a></template
       ><template id="tpl-sunny"
-        ><h2 id="modal-title">Sunny Tarot</h2>
-        <p class="industry">Dịch vụ tarot</p>
+        ><div class="detail-top">
+          <span class="stamp sunny" aria-hidden="true"
+            ><img src="assets/portfolio/projects/sunny.jpg" alt="Sunny Tarot" decoding="async" loading="lazy"
+          /></span>
+          <div>
+            <p>Dịch vụ tarot</p>
+            <h2 id="modal-title">Sunny Tarot</h2>
+          </div>
+        </div>
         <h4>Phần việc tôi phụ trách</h4>
         <p>Tôi triển khai quảng cáo cho Sunny Tarot trên hai kênh Facebook và Google.</p>
         <div class="linkrow">
           <a
             class="textlink"
-            target="_blank"
-            rel="noopener noreferrer"
             href="https://www.facebook.com/profile.php?id=100064005222097"
-            >Xem trang Facebook
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
+            rel="noopener noreferrer"
+            target="_blank"
+            >Facebook
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
         <a
           class="btn primary"
           href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20Sunny%20Tarot&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20Sunny%20Tarot%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
           >Trao đổi dự án tương tự
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <rect x="2" y="4.5" width="20" height="15" rx="3" />
-            <path d="m3 6 9 7 9-7" /></svg></a></template
+          <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a></template
       ><template id="tpl-vuitet"
-        ><h2 id="modal-title">VuiTet · Cửa hàng số 28</h2>
-        <p class="industry">Bán lẻ theo mùa</p>
+        ><div class="detail-top">
+          <span class="stamp vuitet" aria-hidden="true"
+            ><img
+              src="assets/portfolio/projects/vuitet.jpg"
+              alt="VuiTet · Cửa hàng số 28"
+              decoding="async"
+              loading="lazy"
+          /></span>
+          <div>
+            <p>Bán lẻ theo mùa</p>
+            <h2 id="modal-title">VuiTet · Cửa hàng số 28</h2>
+          </div>
+        </div>
         <h4>Phần việc tôi phụ trách</h4>
         <p>
           Tôi phụ trách quảng cáo Facebook và Google cho Cửa hàng Pháo hoa số 28, trang sử dụng nhận diện
@@ -1164,170 +1662,252 @@
         <div class="linkrow">
           <a
             class="textlink"
-            target="_blank"
-            rel="noopener noreferrer"
             href="https://www.facebook.com/cuahangphaohoaso28"
-            >Xem trang Facebook
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
+            rel="noopener noreferrer"
+            target="_blank"
+            >Facebook
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
         <a
           class="btn primary"
           href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20VuiTet%20%C2%B7%20C%E1%BB%ADa%20h%C3%A0ng%20s%E1%BB%91%2028&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20VuiTet%20%C2%B7%20C%E1%BB%ADa%20h%C3%A0ng%20s%E1%BB%91%2028%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
           >Trao đổi dự án tương tự
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <rect x="2" y="4.5" width="20" height="15" rx="3" />
-            <path d="m3 6 9 7 9-7" /></svg></a></template
+          <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a></template
       ><template id="tpl-tet"
-        ><h2 id="modal-title">Tết Pháo Hoa</h2>
-        <p class="industry">Bán lẻ theo mùa</p>
+        ><div class="detail-top">
+          <span class="stamp tet" aria-hidden="true"
+            ><img src="assets/portfolio/projects/tet.jpg" alt="Tết Pháo Hoa" decoding="async" loading="lazy"
+          /></span>
+          <div>
+            <p>Bán lẻ theo mùa</p>
+            <h2 id="modal-title">Tết Pháo Hoa</h2>
+          </div>
+        </div>
         <h4>Phần việc tôi phụ trách</h4>
         <p>Tôi triển khai quảng cáo trên Facebook và Google cho trang Tết Pháo Hoa.</p>
         <div class="linkrow">
           <a
             class="textlink"
-            target="_blank"
-            rel="noopener noreferrer"
             href="https://www.facebook.com/tetphaohoabqp"
-            >Xem trang Facebook
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
+            rel="noopener noreferrer"
+            target="_blank"
+            >Facebook
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
         <a
           class="btn primary"
           href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20T%E1%BA%BFt%20Ph%C3%A1o%20Hoa&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20T%E1%BA%BFt%20Ph%C3%A1o%20Hoa%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
           >Trao đổi dự án tương tự
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <rect x="2" y="4.5" width="20" height="15" rx="3" />
-            <path d="m3 6 9 7 9-7" /></svg></a
+          <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a
       ></template>
-      <section id="dich-vu" class="services">
-        <span aria-hidden="true" class="anchor" id="skills"></span>
-        <div>
-          <div class="kicker">Dịch vụ</div>
-          <h2>Bạn muốn bắt đầu từ đâu?</h2>
-        </div>
-        <div class="options">
-          <article>
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <rect x="2" y="4" width="20" height="16" rx="2" />
-              <path d="M2 9h20M6 6.5h.01M9 6.5h.01M5 12h6M5 15h4M15 12h4v5h-4Z" />
-            </svg>
-            <div>
-              <h3>Xây dựng website</h3>
-              <p>
-                Tôi sắp xếp sản phẩm, dịch vụ và nội dung theo cách khách tìm hiểu, từ lúc xem thông tin đến khi
-                muốn hỏi giá hoặc đặt lịch.
-              </p>
-            </div>
-            <a
-              aria-label="Gửi email về Xây dựng website"
-              href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20X%C3%A2y%20d%E1%BB%B1ng%20website&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20X%C3%A2y%20d%E1%BB%B1ng%20website.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
-              ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
+      <section id="dich-vu" class="services space">
+        <span class="anchor" id="skills"></span>
+        <div class="wrap split">
+          <div class="service-heading">
+            <div class="eyebrow">Dịch vụ</div>
+            <h2>Sơn có thể giúp gì cho bạn<span class="period">?</span></h2>
+            <a href="#lien-he" class="textlink"
+              >Trao đổi với Sơn
+              <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 19 19 5M6 5h13v13" /></svg
             ></a>
-          </article>
-          <article>
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <circle cx="10.5" cy="10.5" r="7.5" />
-              <path d="m16 16 5 5M7 11h7m-3-3 3 3-3 3" />
-            </svg>
-            <div>
-              <h3>SEO và chăm sóc website</h3>
-              <p>
-                Tôi nghiên cứu từ khóa, viết bài, cập nhật nội dung và theo dõi những trang khách tìm thấy trên
-                Google.
-              </p>
-            </div>
-            <a
-              aria-label="Gửi email về SEO và chăm sóc website"
-              href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20SEO%20v%C3%A0%20ch%C4%83m%20s%C3%B3c%20website&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20SEO%20v%C3%A0%20ch%C4%83m%20s%C3%B3c%20website.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
-              ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
-            ></a>
-          </article>
-          <article>
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <path
-                d="M8.8 8.6 12.9 4.5a4.7 4.7 0 0 1 6.6 6.6l-4.1 4.1M15.2 15.4l-4.1 4.1a4.7 4.7 0 0 1-6.6-6.6l4.1-4.1M8.5 15.5l7-7"
-              />
-            </svg>
-            <div>
-              <h3>SEO Off-Page và backlink</h3>
-              <p>
-                Tôi tìm các website phù hợp với lĩnh vực của bạn, xây dựng liên kết về những trang cần giới
-                thiệu và theo dõi các liên kết đã đăng.
-              </p>
-            </div>
-            <a
-              aria-label="Gửi email về SEO Off-Page và backlink"
-              href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20SEO%20Off-Page%20v%C3%A0%20backlink&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20SEO%20Off-Page%20v%C3%A0%20backlink.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
-              ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
-            ></a>
-          </article>
-          <article>
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <path d="M3 9h6l10-5v16L9 15H3zM9 9v6m-4 0 2 6h3l-2-6M22 10v4" />
-            </svg>
-            <div>
-              <h3>Quảng cáo Facebook và Google</h3>
-              <p>
-                Tôi thiết lập chiến dịch, thử các thông điệp và theo dõi chi phí cho mỗi lượt liên hệ cùng chất
-                lượng yêu cầu tư vấn.
-              </p>
-            </div>
-            <a
-              aria-label="Gửi email về Quảng cáo Facebook và Google"
-              href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Qu%E1%BA%A3ng%20c%C3%A1o%20Facebook%20v%C3%A0%20Google&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Qu%E1%BA%A3ng%20c%C3%A1o%20Facebook%20v%C3%A0%20Google.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
-              ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
-            ></a>
-          </article>
+          </div>
+          <div class="options">
+            <details name="services" open>
+              <summary>
+                <svg class="icon i-plan" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 3h16v18H4zM8 8h8M8 12h8M8 16h4" />
+                </svg>
+                <h3>Chiến lược digital marketing</h3>
+                <svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 4v16M4 12h16" />
+                </svg>
+              </summary>
+              <div class="option-content">
+                <p>
+                  Bạn đang bán gì, khách tìm hiểu ở đâu và điều gì khiến họ còn do dự? Tôi cùng bạn làm rõ những
+                  câu hỏi này rồi chọn kênh, phân bổ ngân sách và lập kế hoạch theo từng sản phẩm.
+                </p>
+                <a
+                  class="textlink"
+                  href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Chi%E1%BA%BFn%20l%C6%B0%E1%BB%A3c%20digital%20marketing&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Chi%E1%BA%BFn%20l%C6%B0%E1%BB%A3c%20digital%20marketing.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
+                  >Gửi yêu cầu
+                  <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" /></svg
+                ></a>
+              </div>
+            </details>
+            <details name="services">
+              <summary>
+                <svg class="icon i-social" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 3h18v14H9l-6 5zM8 10h.2M12 10h.2M16 10h.2" />
+                </svg>
+                <h3>Nội dung &amp; mạng xã hội</h3>
+                <svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 4v16M4 12h16" />
+                </svg>
+              </summary>
+              <div class="option-content">
+                <p>
+                  Tôi lên lịch nội dung, viết bài, sản xuất hình ảnh và video ngắn cho Facebook, TikTok, YouTube
+                  và Zalo OA. Những câu hỏi khách hay gửi cho đội tư vấn là điểm khởi đầu cho nội dung mới.
+                </p>
+                <a
+                  class="textlink"
+                  href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20N%E1%BB%99i%20dung%20%26%20m%E1%BA%A1ng%20x%C3%A3%20h%E1%BB%99i&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20N%E1%BB%99i%20dung%20%26%20m%E1%BA%A1ng%20x%C3%A3%20h%E1%BB%99i.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
+                  >Gửi yêu cầu
+                  <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" /></svg
+                ></a>
+              </div>
+            </details>
+            <details name="services">
+              <summary>
+                <svg class="icon i-shop" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 8h16l1 13H3L4 8zm4 2V6a4 4 0 0 1 8 0v4" />
+                </svg>
+                <h3>Xây dựng &amp; chăm sóc gian hàng trên sàn TMĐT</h3>
+                <svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 4v16M4 12h16" />
+                </svg>
+              </summary>
+              <div class="option-content">
+                <p>
+                  Tôi thiết lập và chăm sóc gian hàng Shopee, sắp xếp danh mục, tối ưu tiêu đề, hình ảnh và mô
+                  tả sản phẩm. Tôi cũng lên chương trình ưu đãi, chạy quảng cáo nội sàn và theo dõi đơn hàng.
+                </p>
+                <a
+                  class="textlink"
+                  href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20X%C3%A2y%20d%E1%BB%B1ng%20%26%20ch%C4%83m%20s%C3%B3c%20gian%20h%C3%A0ng%20tr%C3%AAn%20s%C3%A0n%20TM%C4%90T&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20X%C3%A2y%20d%E1%BB%B1ng%20%26%20ch%C4%83m%20s%C3%B3c%20gian%20h%C3%A0ng%20tr%C3%AAn%20s%C3%A0n%20TM%C4%90T.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
+                  >Gửi yêu cầu
+                  <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" /></svg
+                ></a>
+              </div>
+            </details>
+            <details name="services">
+              <summary>
+                <svg class="icon i-ads" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 9h6l11-5v16L9 15H3zM9 9v6M5 15l2 6h4l-2-6" />
+                </svg>
+                <h3>Quảng cáo Facebook &amp; Google</h3>
+                <svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 4v16M4 12h16" />
+                </svg>
+              </summary>
+              <div class="option-content">
+                <p>
+                  Tôi chọn nhóm khách hàng, thử thông điệp và thiết lập chiến dịch Facebook Ads, Google Ads. Tôi
+                  đối chiếu các lượt liên hệ với phản hồi từ đội bán hàng để điều chỉnh quảng cáo.
+                </p>
+                <a
+                  class="textlink"
+                  href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Qu%E1%BA%A3ng%20c%C3%A1o%20Facebook%20%26%20Google&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Qu%E1%BA%A3ng%20c%C3%A1o%20Facebook%20%26%20Google.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
+                  >Gửi yêu cầu
+                  <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" /></svg
+                ></a>
+              </div>
+            </details>
+            <details name="services">
+              <summary>
+                <svg class="icon i-web" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M2 4h20v16H2zM2 9h20M6 6.5h.2M9 6.5h.2M6 13h5M6 16h3M14 13h4v3h-4z" />
+                </svg>
+                <h3>Thiết kế &amp; chăm sóc website</h3>
+                <svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 4v16M4 12h16" />
+                </svg>
+              </summary>
+              <div class="option-content">
+                <p>
+                  Tôi xây website và trang đích, sắp xếp danh mục, cập nhật nội dung và thiết kế các bước để
+                  khách dễ tìm sản phẩm, yêu cầu báo giá hoặc đặt lịch.
+                </p>
+                <a
+                  class="textlink"
+                  href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Thi%E1%BA%BFt%20k%E1%BA%BF%20%26%20ch%C4%83m%20s%C3%B3c%20website&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Thi%E1%BA%BFt%20k%E1%BA%BF%20%26%20ch%C4%83m%20s%C3%B3c%20website.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
+                  >Gửi yêu cầu
+                  <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" /></svg
+                ></a>
+              </div>
+            </details>
+            <details name="services">
+              <summary>
+                <svg class="icon i-seo" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0zm-2 5 6 6M7 12l3-3 2 1 2-3" />
+                </svg>
+                <h3>SEO &amp; xây dựng backlink</h3>
+                <svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 4v16M4 12h16" />
+                </svg>
+              </summary>
+              <div class="option-content">
+                <p>
+                  Tôi nghiên cứu từ khóa theo nhu cầu tìm kiếm, tối ưu nội dung và kỹ thuật trên website. Với
+                  SEO Off-Page, tôi xây dựng liên kết từ các trang cùng lĩnh vực và theo dõi thứ hạng tìm kiếm.
+                </p>
+                <a
+                  class="textlink"
+                  href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20SEO%20%26%20x%C3%A2y%20d%E1%BB%B1ng%20backlink&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20SEO%20%26%20x%C3%A2y%20d%E1%BB%B1ng%20backlink.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
+                  >Gửi yêu cầu
+                  <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" /></svg
+                ></a>
+              </div>
+            </details>
+          </div>
         </div>
       </section>
-      <section id="gioi-thieu" class="about">
-        <span aria-hidden="true" class="anchor" id="about"></span>
-        <span aria-hidden="true" class="anchor" id="career"></span>
+      <section id="gioi-thieu" class="about space wrap split">
+        <span id="about" class="anchor"></span><span id="career" class="anchor"></span>
         <div>
-          <div class="kicker">Về tôi</div>
-          <h2>Vũ Hồng Sơn</h2>
+          <div class="eyebrow">Về tôi</div>
+          <h2>Vũ Hồng Sơn<span class="period">.</span></h2>
+          <p class="position">Full Stack Digital Marketer</p>
         </div>
-        <div>
+        <div class="story">
           <p>
-            Tôi làm marketing tại TP.HCM. Các dự án của tôi trải rộng từ công nghệ 3D, cơ khí và phần mềm doanh
-            nghiệp đến giáo dục, khách sạn và làm đẹp.
+            Tôi làm digital marketing tại TP. Hồ Chí Minh. Từng trực tiếp tư vấn khách hàng, tôi thường bắt đầu
+            một dự án bằng những câu hỏi mà đội bán hàng nghe mỗi ngày.
           </p>
           <p>
-            Tôi từng trực tiếp tư vấn khách hàng và quản lý đội ngũ hỗ trợ bán hàng. Kinh nghiệm này giúp tôi
-            viết nội dung sát với câu hỏi của khách và tổ chức cách tiếp nhận từng yêu cầu tư vấn.
+            Với khách cần in 3D, tôi xây trang dịch vụ để họ tìm hiểu trước khi hỏi báo giá. Với người mua nhựa
+            in trên Shopee, tôi tập trung vào danh mục, hình ảnh và mô tả để họ chọn đúng sản phẩm.
+          </p>
+          <p>
+            Tôi có thể trực tiếp triển khai từng kênh hoặc cùng đội ngũ của bạn lên kế hoạch, sản xuất nội dung
+            và theo sát các yêu cầu tư vấn.
           </p>
         </div>
       </section>
     </main>
-    <section class="contact" id="lien-he">
-      <span aria-hidden="true" class="anchor" id="contact"></span>
+    <section id="lien-he" class="contact">
+      <span id="contact" class="anchor"></span>
       <div class="wrap">
-        <div>
-          <h2>Cùng trao đổi về dự án của bạn</h2>
-          <p>
-            Hãy cho tôi biết bạn đang bán gì, muốn tiếp cận ai và đang gặp khó khăn ở bước nào. Nếu đã có
-            website, bạn có thể gửi kèm đường dẫn.
-          </p>
-        </div>
+        <div class="eyebrow">Liên hệ</div>
+        <h2>Cùng trao đổi <em>về dự án của bạn.</em></h2>
+        <p>Hãy kể cho tôi về sản phẩm và nhóm khách hàng bạn muốn tiếp cận.</p>
         <div class="actions">
           <a
             class="btn primary"
-            href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20marketing&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20marketing.%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20b%C3%AAn%20m%C3%ACnh%20cung%20c%E1%BA%A5p%3A%20%0ANh%C3%B3m%20kh%C3%A1ch%20h%C3%A0ng%20m%E1%BB%A5c%20ti%C3%AAu%3A%20%0AV%E1%BA%A5n%20%C4%91%E1%BB%81%20c%E1%BA%A7n%20gi%E1%BA%A3i%20quy%E1%BA%BFt%3A%20%0AWebsite%20hi%E1%BB%87n%20c%C3%B3%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
-            ><svg aria-hidden="true" viewBox="0 0 24 24">
-              <rect x="2" y="4.5" width="20" height="15" rx="3" />
-              <path d="m3 6 9 7 9-7" />
+            href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20marketing&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20marketing.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
+            ><svg class="icon i-mail" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 5h20v14H2zM2 6l10 7 10-7" />
             </svg>
             vuhongsonmkt@gmail.com</a
-          >
-          <a class="btn outline" href="tel:+84866397978"
-            ><svg aria-hidden="true" viewBox="0 0 24 24">
+          ><a class="btn outline" href="tel:+84866397978"
+            ><svg class="icon i-call" viewBox="0 0 24 24" aria-hidden="true">
               <path
                 d="M4 3h4l2 5-2.5 2a16 16 0 0 0 6.5 6.5l2-2.5 5 2v4c0 1-1 2-2.6 1.8C10.2 20.9 3.1 13.8 2.2 5.6 2 4 3 3 4 3z"
               />
             </svg>
-            Gọi 08 66 39 79 78</a
+            08 66 39 79 78</a
           >
         </div>
       </div>
@@ -1335,7 +1915,8 @@
     <footer class="wrap footline">
       <span>© Vũ Hồng Sơn · TP. Hồ Chí Minh</span
       ><a href="#dau-trang"
-        >Về đầu trang <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V4m-7 7 7-7 7 7" /></svg
+        >Về đầu trang
+        <svg class="icon i-up" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V4m-7 7 7-7 7 7" /></svg
       ></a>
     </footer>
   </body>
