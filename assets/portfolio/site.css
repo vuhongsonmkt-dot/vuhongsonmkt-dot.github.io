@@ -406,34 +406,6 @@ h1 span {
   font-size: 15px;
   line-height: 1.76;
 }
-.casecopy p b {
-  color: white;
-  font-weight: 600;
-}
-.metrics {
-  display: flex;
-  gap: 24px;
-  align-items: baseline;
-  margin: 22px 0 4px;
-  border-top: 1px solid #304057;
-  padding-top: 18px;
-}
-.metrics strong {
-  font-size: 32px;
-  line-height: 1.12;
-  font-weight: 600;
-  letter-spacing: -0.05em;
-}
-.metrics small {
-  font-size: 14px;
-  color: #d4e2f6;
-}
-.source {
-  display: block;
-  color: #a6b8cf;
-  font-size: 12px;
-  line-height: 1.55;
-}
 .services,
 .about {
   display: grid;
@@ -570,9 +542,6 @@ h1 span {
     padding: 0 16px;
     gap: 9px;
   }
-  .metrics {
-    gap: 14px;
-  }
   .name {
     padding-bottom: 5%;
   }
@@ -645,9 +614,6 @@ h1 span {
   }
   .options article {
     gap: 15px;
-  }
-  .metrics {
-    gap: 20px;
   }
 }
 @media (max-width: 710px) {
@@ -773,22 +739,6 @@ h1 span {
   .options p,
   .about p {
     font-size: 14px;
-  }
-  .metrics {
-    gap: 10px;
-    flex-wrap: wrap;
-    align-items: baseline;
-    margin-top: 15px;
-    padding-top: 15px;
-  }
-  .metrics strong {
-    font-size: 29px;
-  }
-  .metrics small {
-    font-size: 13px;
-  }
-  .source {
-    font-size: 11px;
   }
   .services,
   .about {
@@ -1139,10 +1089,6 @@ h1 span {
 .feature .casecopy h3 {
   font-size: clamp(24px, 2.1vw, 32px);
 }
-.metrics {
-  margin-top: 18px;
-  padding-top: 15px;
-}
 .feature .caselead {
   display: flex;
   flex-wrap: wrap;
@@ -1229,12 +1175,6 @@ h1 span {
   padding: 21px 0;
   margin-top: 20px;
   border-top: 1px solid #283952;
-}
-.modal p.footnote {
-  font-size: 12px;
-  line-height: 1.6;
-  margin: 8px 0 18px;
-  color: #b9cce6;
 }
 .modal .btn {
   margin-top: 2px;
@@ -1506,10 +1446,6 @@ body {
 }
 .skip:focus {
   transform: none;
-}
-.cv {
-  margin-top: 16px;
-  min-height: 40px;
 }
 .menu-toggle {
   display: none;
