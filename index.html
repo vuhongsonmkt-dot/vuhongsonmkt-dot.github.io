@@ -37,8 +37,8 @@
       imagesrcset="assets/portfolio/fast/son-600.webp 600w, assets/portfolio/fast/son-960.webp 960w"
       imagesizes="(max-width: 710px) min(73vw, 350px), min(33vw, 470px)"
     />
-    <link rel="stylesheet" href="assets/portfolio/site.css?v=agency2" />
-    <script src="assets/portfolio/site.js?v=agency1" defer></script>
+    <link rel="stylesheet" href="assets/portfolio/site.css?v=motion1" />
+    <script src="assets/portfolio/site.js?v=motion1" defer></script>
   </head>
   <body id="dau-trang">
     <a class="skip" href="#main">Đi đến nội dung chính</a>
@@ -2810,7 +2810,7 @@
           </p>
           <nav class="service-map" aria-label="Danh mục dịch vụ">
             <a href="#tong-the">Marketing trọn gói</a><a href="#dat-dich-vu">Chọn dịch vụ</a
-            ><a href="#chuyen-mon">Quy trình và bàn giao</a><a href="#tuong-tac">Tăng tương tác</a
+            ><a href="#chuyen-mon">Hạng mục chuyên sâu</a><a href="#tuong-tac">Tăng tương tác</a
             ><a href="#san-pham-ai">AI &amp; phần mềm</a>
           </nav>
           <div id="tong-the" class="service-stage">
@@ -5090,15 +5090,14 @@
           </section>
           <section class="expertise" id="chuyen-mon">
             <div class="sector-heading">
-              <h2>Quy trình và bàn giao</h2>
+              <h2>Hạng mục chuyên sâu</h2>
               <p>
-                Bạn muốn biết rõ cách triển khai trước khi chọn dịch vụ? Mở từng hạng mục để xem các bước và tài
-                liệu dự kiến của dự án. Phạm vi, công cụ và phần bàn giao sẽ được thống nhất sau khi xem xét
-                nguồn lực của bạn.
+                Chọn một hạng mục để xem cách tôi triển khai và những tài liệu đội ngũ của bạn có thể sử dụng
+                sau khi bàn giao.
               </p>
             </div>
             <div class="skills-grid">
-              <details name="modules">
+              <details name="modules" data-area="strategy" data-term="Brand Strategy &amp; Positioning">
                 <summary>
                   Nghiên cứu thị trường &amp; định vị thương hiệu<span aria-hidden="true"></span>
                 </summary>
@@ -5110,10 +5109,11 @@
                     phẩm, dịch vụ hoặc cách phục vụ.
                   </p>
                   <h4>Phần bàn giao dự kiến</h4>
-                  <p>
-                    Bản phân tích nhóm khách, bảng so sánh đối thủ, định vị đề xuất và bộ thông điệp có thể dùng
-                    thống nhất cho website, quảng cáo và đội tư vấn.
-                  </p>
+                  <ul>
+                    <li>Chân dung khách hàng ưu tiên và bản đồ các đối thủ khách thường so sánh.</li>
+                    <li>Tuyên bố định vị kèm bằng chứng từ sản phẩm hoặc cách phục vụ.</li>
+                    <li>Bộ thông điệp cho website, quảng cáo và đội tư vấn.</li>
+                  </ul>
                   <a
                     href="https://zalo.me/0866397978"
                     target="_blank"
@@ -5125,7 +5125,7 @@
                   ></a>
                 </div>
               </details>
-              <details name="modules">
+              <details name="modules" data-area="launch" data-term="Go-to-Market &amp; Campaign Planning">
                 <summary>
                   Kế hoạch ra mắt sản phẩm &amp; chiến dịch mùa vụ<span aria-hidden="true"></span>
                 </summary>
@@ -5137,10 +5137,11 @@
                     trên phản hồi thực tế, tồn kho và năng lực giao hàng.
                   </p>
                   <h4>Phần bàn giao dự kiến</h4>
-                  <p>
-                    Lịch chiến dịch, đề bài sáng tạo, kế hoạch truyền thông theo kênh và phương án xử lý khi nhu
-                    cầu thay đổi.
-                  </p>
+                  <ul>
+                    <li>Lịch truyền thông từ giai đoạn gợi mở đến sau ngày ra mắt.</li>
+                    <li>Đề bài sáng tạo, định dạng và kênh phân phối của từng nội dung.</li>
+                    <li>Phương án điều chỉnh khi sức mua, tồn kho hoặc lịch giao hàng thay đổi.</li>
+                  </ul>
                   <a
                     href="https://zalo.me/0866397978"
                     target="_blank"
@@ -5152,7 +5153,7 @@
                   ></a>
                 </div>
               </details>
-              <details name="modules">
+              <details name="modules" data-area="social" data-term="Community &amp; Reputation Management">
                 <summary>Quản trị cộng đồng &amp; hình ảnh thương hiệu<span aria-hidden="true"></span></summary>
                 <div>
                   <h3>Làm sao để khách nhận ra cùng một thương hiệu ở mọi điểm tiếp xúc?</h3>
@@ -5162,10 +5163,11 @@
                     tin cần xác minh và lúc nào cần chuyển sang trao đổi riêng.
                   </p>
                   <h4>Phần bàn giao dự kiến</h4>
-                  <p>
-                    Bộ quy tắc phản hồi, thư viện câu trả lời mẫu và quy trình phối hợp khi khách cần hỗ trợ
-                    chuyên sâu.
-                  </p>
+                  <ul>
+                    <li>Bộ quy tắc giọng điệu kèm ví dụ cho từng kênh giao tiếp.</li>
+                    <li>Thư viện câu trả lời cho câu hỏi, bình luận và đánh giá thường gặp.</li>
+                    <li>Quy trình chuyển xử lý tình huống nhạy cảm và phân công người duyệt.</li>
+                  </ul>
                   <a
                     href="https://zalo.me/0866397978"
                     target="_blank"
@@ -5177,7 +5179,7 @@
                   ></a>
                 </div>
               </details>
-              <details name="modules">
+              <details name="modules" data-area="web" data-term="Conversion Rate Optimization">
                 <summary>Tối ưu chuyển đổi &amp; trải nghiệm website<span aria-hidden="true"></span></summary>
                 <div>
                   <h3>Vì sao khách đã đọc trang nhưng chưa liên hệ?</h3>
@@ -5187,10 +5189,11 @@
                     tin? Mỗi lần thử tập trung vào một giả thuyết để nhìn rõ tác động.
                   </p>
                   <h4>Phần bàn giao dự kiến</h4>
-                  <p>
-                    Danh sách điểm gây trở ngại theo mức ưu tiên, đề xuất bố cục và nội dung mới, cùng cách kiểm
-                    tra mức độ hoàn thành biểu mẫu hoặc liên hệ.
-                  </p>
+                  <ul>
+                    <li>Danh sách điểm gây trở ngại trên hành trình mua, xếp theo mức ưu tiên.</li>
+                    <li>Bản đề xuất bố cục, thông điệp, nút liên hệ và biểu mẫu mới.</li>
+                    <li>Kế hoạch thử nghiệm và cách đo tỷ lệ hoàn tất từng bước.</li>
+                  </ul>
                   <a
                     href="https://zalo.me/0866397978"
                     target="_blank"
@@ -5202,7 +5205,7 @@
                   ></a>
                 </div>
               </details>
-              <details name="modules">
+              <details name="modules" data-area="crm" data-term="Lifecycle Marketing &amp; Retention">
                 <summary>Chăm sóc khách hàng &amp; tiếp thị lại<span aria-hidden="true"></span></summary>
                 <div>
                   <h3>Điều gì giúp một người đã hỏi mua sẵn lòng quay lại?</h3>
@@ -5212,10 +5215,11 @@
                     dõi và xây kịch bản email, Zalo cho những người đồng ý nhận thông tin.
                   </p>
                   <h4>Phần bàn giao dự kiến</h4>
-                  <p>
-                    Bản đồ chăm sóc khách, mẫu nội dung cho từng thời điểm, quy tắc ngừng nhắc và cách đối chiếu
-                    phản hồi với các lượt quay lại mua.
-                  </p>
+                  <ul>
+                    <li>Bản đồ hành trình chăm sóc từ lần hỏi đầu tiên đến lần mua tiếp theo.</li>
+                    <li>Mẫu email và tin nhắn Zalo kèm điều kiện gửi, tần suất và quy tắc dừng.</li>
+                    <li>Bảng đối chiếu phản hồi, đơn hàng và lượt quay lại của từng nhóm.</li>
+                  </ul>
                   <a
                     href="https://zalo.me/0866397978"
                     target="_blank"
@@ -5227,7 +5231,11 @@
                   ></a>
                 </div>
               </details>
-              <details name="modules">
+              <details
+                name="modules"
+                data-area="googlemaps"
+                data-term="Local SEO &amp; Google Business Profile"
+              >
                 <summary>
                   Marketing địa phương &amp; tìm kiếm trên bản đồ<span aria-hidden="true"></span>
                 </summary>
@@ -5239,10 +5247,11 @@
                     đúng nơi, gọi điện hoặc tìm đường.
                   </p>
                   <h4>Phần bàn giao dự kiến</h4>
-                  <p>
-                    Danh sách thông tin cần chuẩn hóa, kế hoạch cập nhật hồ sơ theo cơ sở và gợi ý phản hồi đánh
-                    giá của khách đã trải nghiệm.
-                  </p>
+                  <ul>
+                    <li>Bảng đối chiếu tên, địa chỉ, giờ mở cửa và số điện thoại từng chi nhánh.</li>
+                    <li>Danh sách ảnh, dịch vụ và nội dung cần cập nhật trên bản đồ.</li>
+                    <li>Bộ phản hồi đánh giá và cách theo dõi cuộc gọi, lượt chỉ đường và đặt lịch.</li>
+                  </ul>
                   <a
                     href="https://zalo.me/0866397978"
                     target="_blank"
@@ -5254,7 +5263,7 @@
                   ></a>
                 </div>
               </details>
-              <details name="modules">
+              <details name="modules" data-area="commerce" data-term="Live Commerce &amp; Sales Content">
                 <summary>Kịch bản livestream &amp; nội dung bán hàng<span aria-hidden="true"></span></summary>
                 <div>
                   <h3>Làm sao để người xem hiểu sản phẩm và biết cách đặt mua?</h3>
@@ -5264,10 +5273,11 @@
                     luận và người xác nhận đơn.
                   </p>
                   <h4>Phần bàn giao dự kiến</h4>
-                  <p>
-                    Kịch bản theo từng chặng, danh sách tư liệu cần chuẩn bị, mẫu hướng dẫn đặt hàng và các đoạn
-                    nội dung có thể tái sử dụng sau buổi phát.
-                  </p>
+                  <ul>
+                    <li>Kịch bản theo khung giờ, thứ tự giới thiệu và cách minh họa sản phẩm.</li>
+                    <li>Danh sách đạo cụ, ưu đãi và phân công người dẫn, trực bình luận, xác nhận đơn.</li>
+                    <li>Danh mục đoạn nổi bật có thể dựng lại thành video ngắn sau buổi phát.</li>
+                  </ul>
                   <a
                     href="https://zalo.me/0866397978"
                     target="_blank"
@@ -5279,7 +5289,7 @@
                   ></a>
                 </div>
               </details>
-              <details name="modules">
+              <details name="modules" data-area="strategy" data-term="Marketing Operations">
                 <summary>Tổ chức đội marketing &amp; bàn giao vận hành<span aria-hidden="true"></span></summary>
                 <div>
                   <h3>Khi doanh nghiệp có thêm nhân sự, ai sẽ tiếp quản từng phần việc?</h3>
@@ -5289,10 +5299,11 @@
                     quản lý quyền truy cập và lưu tài liệu để người mới có thể tiếp quản.
                   </p>
                   <h4>Phần bàn giao dự kiến</h4>
-                  <p>
-                    Sơ đồ trách nhiệm, mẫu giao việc, lịch duyệt nội dung và danh sách tài sản cần bàn giao cho
-                    đội ngũ nội bộ.
-                  </p>
+                  <ul>
+                    <li>Sơ đồ trách nhiệm và đầu mối quyết định của từng hạng mục.</li>
+                    <li>Mẫu giao việc, lịch duyệt nội dung và nhịp báo cáo giữa các nhóm.</li>
+                    <li>Danh sách tài sản số, quyền quản trị và tài liệu hướng dẫn bàn giao.</li>
+                  </ul>
                   <a
                     href="https://zalo.me/0866397978"
                     target="_blank"
@@ -5875,6 +5886,58 @@
           </article>
         </div>
       </section>
+      <dialog id="specialty" aria-labelledby="special-title">
+        <div class="special-top">
+          <div class="special-wrap">
+            <div>
+              <svg class="lion" aria-hidden="true" viewBox="262 188 752 890"><use href="#son-lion" /></svg>Hạng
+              mục chuyên sâu
+            </div>
+            <button type="button" class="special-close" aria-label="Đóng hạng mục" autofocus>
+              <span>Đóng</span
+              ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" /></svg>
+            </button>
+          </div>
+        </div>
+        <div class="special-scroll" tabindex="0" role="region" aria-label="Nội dung hạng mục">
+          <div class="special-wrap special-content">
+            <div>
+              <div class="eyebrow" lang="en"></div>
+              <h2 id="special-title" aria-live="polite" aria-atomic="true"></h2>
+              <h3></h3>
+              <p></p>
+            </div>
+            <div class="deliver">
+              <h3>Phần bàn giao dự kiến</h3>
+              <ul></ul>
+            </div>
+            <div class="special-actions">
+              <a class="btn primary" href="https://zalo.me/0866397978" target="_blank" rel="noopener noreferrer"
+                >Nhắn Zalo<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 19 19 5M6 5h13v13" /></svg
+              ></a>
+              <a href="#dat-dich-vu" class="textlink"
+                >Chọn dịch vụ liên quan<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+              ></a>
+            </div>
+          </div>
+        </div>
+        <div class="special-bottom">
+          <div class="special-wrap">
+            <button type="button" aria-label="Hạng mục trước">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" /></svg
+              >Trước
+            </button>
+            <span class="special-num"></span>
+            <button type="button" aria-label="Hạng mục tiếp theo">
+              Tiếp theo<svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M4 12h16m-7-7 7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </dialog>
     </main>
     <section id="lien-he" class="contact">
       <span id="contact" class="anchor"></span>
