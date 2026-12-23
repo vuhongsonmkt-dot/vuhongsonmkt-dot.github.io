@@ -1112,64 +1112,8 @@ body:has(dialog[open]) {
   grid-template-columns: 35% 1fr;
   gap: 8%;
 }
-.services {
-  border-block: 1px solid var(--line);
-  background: #131311;
-}
-.service-heading h2,
 .about h2 {
   font-size: clamp(39px, 3.8vw, 59px);
-}
-.service-heading .textlink {
-  margin-top: 28px;
-}
-.options details {
-  border-top: 1px solid var(--line);
-}
-.options details:last-child {
-  border-bottom: 1px solid var(--line);
-}
-.options summary {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  padding: 25px 0;
-  list-style: none;
-}
-summary::-webkit-details-marker {
-  display: none;
-}
-.options summary > .icon {
-  stroke-width: 1.35;
-  width: 26px;
-  height: 26px;
-  color: var(--gold);
-}
-.options h3 {
-  font-size: clamp(18px, 1.55vw, 23px);
-  font-weight: 600;
-  letter-spacing: -0.035em;
-  line-height: 1.4;
-}
-.options .i-plus {
-  margin-left: auto;
-  transition: transform 0.28s;
-}
-.options details[open] .i-plus {
-  transform: rotate(45deg);
-}
-.options summary:hover h3,
-details[open] h3 {
-  color: var(--gold);
-}
-.option-content {
-  padding: 0 34px 26px 48px;
-  font-size: 15px;
-  line-height: 1.84;
-}
-.option-content .textlink {
-  margin-top: 14px;
-  font-size: 13px;
 }
 .position {
   font:
@@ -1453,14 +1397,8 @@ details[open] h3 {
     grid-template-columns: 1fr;
     gap: 26px;
   }
-  .service-heading .textlink {
-    display: none;
-  }
   .space {
     padding: 62px 0;
-  }
-  .options h3 {
-    font-size: 20px;
   }
   .contact {
     padding: 74px 0;
@@ -1625,7 +1563,6 @@ details[open] h3 {
     display: none;
   }
   h2,
-  .service-heading h2,
   .about h2 {
     font-size: clamp(30px, 8vw, 40px);
   }
@@ -1688,21 +1625,6 @@ details[open] h3 {
   }
   .linkrow .textlink {
     font-size: 13px;
-  }
-  .options summary {
-    gap: 14px;
-    padding: 20px 0;
-  }
-  .options summary > .icon {
-    width: 22px;
-    height: 22px;
-  }
-  .options h3 {
-    font-size: 17px;
-  }
-  .option-content {
-    font-size: 14px;
-    padding: 0 3px 24px 36px;
   }
   .position {
     font-size: 30px;
@@ -1934,5 +1856,512 @@ details[open] h3 {
   }
   .brands {
     padding-block: 19px 13px;
+  }
+}
+
+/* Interactive service dial */
+.services {
+  background: radial-gradient(ellipse 47% 38% at 28% 31%, #3325115c, transparent), #131312;
+  border-block: 1px solid var(--line);
+  padding-block: clamp(48px, 5vw, 84px);
+}
+.services .heading {
+  flex-wrap: wrap;
+}
+.services .heading > a {
+  display: flex;
+  white-space: nowrap;
+}
+.service-stage {
+  margin-top: 36px;
+}
+.dial,
+.service-controls {
+  display: none;
+}
+.ready .service-stage {
+  display: grid;
+  grid-template-columns: 46% 49%;
+  justify-content: space-between;
+  align-items: center;
+}
+.ready .dial {
+  --turn: 0deg;
+  display: block;
+  position: relative;
+  width: min(100%, 530px);
+  aspect-ratio: 1;
+  justify-self: center;
+  isolation: isolate;
+  container-type: inline-size;
+}
+.dial-lines,
+.dial-lines:before,
+.dial-lines:after,
+.ticks,
+.needle {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 50%;
+}
+.dial-lines {
+  inset: 10%;
+  border: 1px solid #c995534a;
+  background: radial-gradient(circle, #edac4230 0%, #ba812217 35%, #98642006 58%, transparent 68%);
+}
+.dial-lines:before,
+.dial-lines:after {
+  content: "";
+  inset: 14%;
+  border: 1px solid #eec5853d;
+}
+.dial-lines:after {
+  inset: 26%;
+  border-color: #bf863b85;
+  box-shadow: 0 0 22px #d5a14412;
+}
+.ticks {
+  inset: 17%;
+  background: repeating-conic-gradient(from -0.3deg, #f7c57d91 0deg 0.6deg, transparent 0.6deg 4.5deg);
+  mask: radial-gradient(closest-side, transparent 93%, black 94%);
+}
+.needle {
+  transform: rotate(var(--turn));
+  transition: transform 0.62s cubic-bezier(0.2, 0.8, 0.2, 1);
+  background: conic-gradient(from -42deg, transparent, #f9c47325 42deg, transparent 84deg);
+}
+.needle:before,
+.needle:after {
+  position: absolute;
+  left: 50%;
+  content: "";
+  background: var(--gold);
+}
+.needle:before {
+  top: 18%;
+  width: 1px;
+  height: 25%;
+  background: linear-gradient(transparent, #ffd077, #ffe5b7);
+}
+.needle:after {
+  top: 22%;
+  width: 2.4cqw;
+  height: 2.4cqw;
+  transform: translate(-50%, -50%) rotate(45deg);
+  box-shadow: 0 0 15px #ffbf58;
+}
+.overview .needle {
+  opacity: 0;
+}
+.dial button {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  color: #ece5d9;
+  line-height: 1.2;
+  border-radius: 50%;
+  min-width: 44px;
+  min-height: 44px;
+}
+.satellite {
+  width: 14%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-40cqw) rotate(calc(-1 * var(--angle)));
+}
+.coin {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  color: #f1c887;
+  border: 1px solid #b691525c;
+  background: linear-gradient(145deg, #302922, #171715 75%);
+  box-shadow:
+    0 5px 16px #0b09075c,
+    inset 0 1px 2px #fff1;
+  transition:
+    background-color 0.22s,
+    box-shadow 0.22s,
+    border-color 0.22s;
+}
+.coin .icon {
+  width: 44%;
+  height: 44%;
+  stroke-width: 1.45;
+}
+.orbit-label {
+  position: absolute;
+  top: calc(100% + 8px);
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+  font-size: clamp(12px, 2.8cqw, 15px);
+  font-weight: 600;
+  text-shadow:
+    0 2px 6px #12100c,
+    0 1px 6px #12100c;
+}
+.dial .hub {
+  width: 32%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse at 38% 15%, #453421, #1b160f 72%);
+  border: 1px solid #ebc989ab;
+  box-shadow: 0 10px 35px #140c0199;
+}
+.hub .coin {
+  mix-blend-mode: screen;
+  background: none;
+  box-shadow: none;
+  border: 0;
+  transform: translateY(-10%);
+}
+.hub .lion {
+  width: 10cqw;
+  height: 11.6cqw;
+  margin: 0;
+}
+.hub .orbit-label {
+  top: 65%;
+  font-size: clamp(12px, 3.4cqw, 19px);
+  color: #ffe1a4;
+}
+.dial button:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  color: var(--gold);
+}
+.dial .hub[aria-pressed="true"],
+.dial button:is(:hover, :focus-visible) .coin {
+  border-color: #e7b86b;
+  box-shadow:
+    0 0 24px #ffc06235,
+    inset 0 0 16px #ffc0621a;
+}
+.dial .satellite[aria-pressed="true"] .coin {
+  background: var(--champagne);
+  color: #231809;
+  box-shadow: 0 0 25px #f6b44965;
+}
+.ready .service-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+.service-controls span {
+  margin-right: auto;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-weight: 600;
+}
+.service-controls button {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #edc48b54;
+  width: 44px;
+  height: 44px;
+}
+.service-controls button:hover {
+  background: #efc7831c;
+  border-color: var(--gold);
+}
+.offer {
+  font-size: clamp(15px, 1.1vw, 17px);
+  line-height: 1.69;
+}
+.offer h3,
+.sector-heading h2 {
+  font-size: clamp(30px, 2.7vw, 41px);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}
+.offer > p {
+  margin-top: 14px;
+}
+.offer ul {
+  padding: 0;
+  list-style: none;
+  margin: 22px 0;
+  display: grid;
+  gap: 9px;
+}
+.offer li {
+  position: relative;
+  padding-left: 27px;
+  color: #eceae5;
+}
+.offer li:before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.46em;
+  width: 11px;
+  height: 6px;
+  border: solid var(--gold);
+  border-width: 0 0 1.6px 1.6px;
+  transform: rotate(-45deg);
+}
+.handover {
+  border-left: 2px solid var(--gold);
+  padding: 4px 0 4px 18px;
+  margin: 22px 0 26px;
+}
+.handover h4,
+.modal h4 {
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.modal h4 ~ p {
+  font-size: 15px;
+  line-height: 1.7;
+}
+.modal h4 + p + p {
+  margin-top: 8px;
+}
+.offer .btn {
+  min-height: 48px;
+  font-size: 14px;
+}
+html:not(.ready) .offer {
+  margin-bottom: 42px;
+}
+#nganh-hang {
+  margin-top: clamp(38px, 5vw, 82px);
+  border-top: 1px solid #e2b06944;
+  padding-top: clamp(34px, 4vw, 66px);
+  scroll-margin-top: 16px;
+}
+.sector-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 36px;
+}
+.sector-heading p {
+  max-width: 49%;
+  font-size: 15px;
+}
+.sectors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 4%;
+}
+.sector summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 21px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(16px, 1.4vw, 21px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.35;
+}
+.sector summary::-webkit-details-marker {
+  display: none;
+}
+.sector summary .icon {
+  color: var(--gold);
+}
+.sector summary:hover {
+  color: var(--gold);
+}
+.sector summary:hover .icon {
+  transform: translate(2px, -2px);
+}
+.scenario .eyebrow {
+  padding-right: 36px;
+  font-size: 10px;
+}
+.scenario h3 {
+  font-size: clamp(24px, 2.2vw, 32px);
+  padding-right: 24px;
+}
+.scenario .btn {
+  margin-top: 24px;
+}
+.sector .scenario {
+  padding: 24px 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dial.unfold .satellite {
+    animation: unfurl 0.85s cubic-bezier(0.18, 0.72, 0.17, 1) backwards;
+  }
+  .dial.unfold .dial-lines {
+    animation: spin-in 0.85s ease-out backwards;
+  }
+  .dial.unfold .hub .lion {
+    animation: spin-in 0.78s cubic-bezier(0.16, 0.7, 0.18, 1) backwards;
+  }
+  .dial.unfold .orbit-label {
+    animation: label-in 0.9s ease-out backwards;
+  }
+  .satellite[aria-pressed="true"] .icon {
+    animation: spin-in 0.52s ease-out;
+  }
+  @keyframes unfurl {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -50%) rotate(calc(var(--angle) - 110deg)) translateY(-3cqw)
+        rotate(calc(110deg - var(--angle))) scale(0.4);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-40cqw) rotate(calc(-1 * var(--angle)))
+        scale(1);
+    }
+  }
+  @keyframes spin-in {
+    from {
+      transform: rotate(-145deg) scale(0.55);
+      opacity: 0;
+    }
+    to {
+      transform: rotate(0) scale(1);
+      opacity: 1;
+    }
+  }
+  @keyframes label-in {
+    0%,
+    55% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+}
+@media (max-width: 1000px) {
+  .ready .service-stage {
+    grid-template-columns: 46% 50%;
+  }
+  .offer {
+    font-size: 14px;
+  }
+  .service-controls span {
+    font-size: 10px;
+  }
+  .sectors {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 850px) {
+  .ready .service-stage {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    margin-top: 25px;
+  }
+  .ready .dial {
+    width: min(94%, 430px);
+  }
+  .service-info {
+    width: min(100%, 560px);
+    margin-inline: auto;
+  }
+  .services .heading {
+    align-items: flex-start;
+    gap: 12px;
+    flex-direction: column;
+  }
+  .sector-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 13px;
+    margin-bottom: 14px;
+  }
+  .sector-heading p {
+    max-width: 540px;
+  }
+}
+@media (max-width: 600px) {
+  .ready .dial {
+    width: 96%;
+  }
+  .orbit-label {
+    font-size: clamp(10px, 3.46cqw, 14px);
+    top: calc(100% + 6px);
+  }
+  .service-controls span {
+    letter-spacing: 0.13em;
+  }
+  .services .heading h2 {
+    font-size: clamp(28px, 7.8vw, 36px);
+  }
+  .ready .service-controls {
+    margin-bottom: 14px;
+  }
+  .offer h3,
+  .sector-heading h2 {
+    font-size: 28px;
+  }
+  .offer ul {
+    gap: 8px;
+    margin-block: 16px;
+  }
+  .modal h4 ~ p,
+  .sector-heading p {
+    font-size: 14px;
+  }
+  .sectors {
+    grid-template-columns: 1fr;
+  }
+  .sector summary {
+    padding: 17px 0;
+    font-size: 17px;
+  }
+}
+
+.dial.waiting:not(:focus-within) :is(.satellite, .dial-lines) {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dial.waiting :is(.satellite, .dial-lines) {
+    opacity: 1;
+  }
+}
+@media (max-width: 850px) {
+  .services .heading {
+    flex-direction: row;
+    align-items: center;
+  }
+  .services .heading h2 {
+    max-width: 73%;
+  }
+}
+@media (max-width: 600px) {
+  .services .heading h2 {
+    max-width: 100%;
+  }
+  .services .heading a {
+    font-size: 13px;
+  }
+}
+@media (min-width: 851px) and (max-height: 850px) {
+  .services {
+    padding-top: 42px;
+  }
+  .service-stage {
+    margin-top: 20px;
+  }
+  .ready .dial {
+    width: min(100%, 490px);
+  }
+  .ready .service-controls {
+    margin-bottom: 12px;
+  }
+  .offer ul {
+    margin-block: 16px;
+    gap: 7px;
+  }
+  .handover {
+    margin: 16px 0 20px;
   }
 }

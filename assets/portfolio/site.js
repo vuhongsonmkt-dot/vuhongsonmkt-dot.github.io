@@ -118,6 +118,89 @@
       if (!brands.classList.contains("paused")) marquee.scrollLeft = 0;
     }
   });
+  // Keep the labels in place while the dial points to the current service.
+  const dial = document.querySelector(".dial");
+  const choices = [...dial.querySelectorAll("button")];
+  const offers = [...document.querySelectorAll(".offer")];
+  const [prevOffer, nextOffer] = document.querySelectorAll(".service-controls button");
+  let service = 0,
+    bearing = 0;
+  function chooseService(index) {
+    const next = (index + offers.length) % offers.length;
+    const target = next === 0 ? 360 : ((next - 1) * 360) / (offers.length - 1);
+    const delta = ((target - (bearing % 360) + 540) % 360) - 180;
+    bearing += delta;
+    dial.style.setProperty("--turn", bearing + "deg");
+    dial.classList.toggle("overview", next === 0);
+    offers.forEach((item, i) => {
+      item.hidden = i !== next;
+      choices[i].setAttribute("aria-pressed", String(i === next));
+    });
+    if (next !== service && !reduced.matches) {
+      offers[next].animate?.(
+        [
+          { opacity: 0, transform: "translateY(10px)" },
+          { opacity: 1, transform: "translateY(0)" },
+        ],
+        { duration: 260, easing: "ease-out" },
+      );
+    }
+    service = next;
+  }
+  chooseService(0);
+  choices.forEach((option, i) =>
+    option.addEventListener("click", () => {
+      chooseService(i);
+      if (i === 0 && !reduced.matches) {
+        dial.classList.remove("unfold");
+        // Start a fresh reveal when returning to the full package.
+        void dial.offsetWidth;
+        dial.classList.add("unfold");
+      }
+      const panel = offers[i].getBoundingClientRect();
+      if (innerWidth <= 850 && panel.top > innerHeight * 0.58) {
+        window.scrollBy({
+          top: panel.top - innerHeight * 0.42,
+          behavior: reduced.matches ? "instant" : "smooth",
+        });
+      }
+    }),
+  );
+  prevOffer.addEventListener("click", () => chooseService(service - 1));
+  nextOffer.addEventListener("click", () => chooseService(service + 1));
+  dial.addEventListener("keydown", (e) => {
+    const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -1, ArrowDown: 1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    chooseService(choices.indexOf(e.target) + step);
+    choices[service].focus({ preventScroll: true });
+  });
+  if ("IntersectionObserver" in window && !reduced.matches) {
+    dial.classList.add("waiting");
+    const reveal = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.intersectionRatio < 0.2) return;
+        dial.classList.remove("waiting");
+        dial.classList.add("unfold");
+        reveal.disconnect();
+      },
+      { threshold: 0.2 },
+    );
+    reveal.observe(dial);
+  }
+  // Each sector stays readable as a disclosure without scripting.
+  document.querySelectorAll(".sector summary").forEach((summary) => {
+    summary.setAttribute("aria-haspopup", "dialog");
+    summary.addEventListener("click", (event) => {
+      event.preventDefault();
+      const example = summary.nextElementSibling.cloneNode(true);
+      example.querySelector("h3").id = "modal-title";
+      content.replaceChildren(example);
+      dialog.showModal();
+      dialog.scrollTop = 0;
+    });
+  });
+
   const menu = document.querySelector(".menu-toggle"),
     nav = menu.closest("nav");
   const close = () => menu.setAttribute("aria-expanded", "false");
