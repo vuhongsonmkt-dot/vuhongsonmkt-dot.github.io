@@ -37,15 +37,39 @@
       imagesrcset="assets/portfolio/fast/son-600.webp 600w, assets/portfolio/fast/son-960.webp 960w"
       imagesizes="(max-width: 710px) min(73vw, 350px), min(33vw, 470px)"
     />
-    <link rel="stylesheet" href="assets/portfolio/site.css?v=stack1" />
-    <script src="assets/portfolio/site.js?v=stack1" defer></script>
+    <link rel="stylesheet" href="assets/portfolio/site.css?v=lion2" />
+    <script src="assets/portfolio/site.js?v=lion2" defer></script>
   </head>
   <body id="dau-trang">
     <a class="skip" href="#main">Đi đến nội dung chính</a>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <g id="son-lion">
+          <path
+            d="M758 354 C626 349 658 219 505 218 C375 216 355 343 474 405 C559 451 648 465 692 556 C722 620 705 687 658 736 C681 544 454 539 357 434 C265 328 356 193 527 193 C601 193 684 217 715 276 C732 307 728 328 758 354Z"
+          />
+          <path
+            d="M344 494 C219 595 265 727 370 789 C455 839 573 874 531 1017 C583 963 600 870 557 812 C499 733 374 716 334 622 Q307 561 344 494Z M327 789 C413 837 508 865 516 953 Q523 1022 435 1070 C512 938 387 873 327 789Z"
+          />
+          <path
+            d="M480 356 C506 288 586 268 655 321 Q694 354 722 360 Q691 361 666 375 L691 375 C645 385 640 427 672 459 C640 454 575 415 516 380 Q566 348 636 365 Q564 316 480 356Z"
+          />
+          <path
+            fill-rule="evenodd"
+            d="M388 490 C329 583 412 655 481 704 C552 753 605 790 603 890 C602 955 562 1053 499 1070 L718 1071 C873 1071 946 973 941 854 Q936 770 894 750 Q899 767 895 782 C884 759 863 755 854 730 L854 750 Q839 736 837 720 Q835 709 815 696 C864 718 898 671 940 678 Q950 679 952 694 L959 723 L949 712 Q959 747 949 765 L942 738 Q944 770 939 790 Q962 764 958 727 L966 738 Q966 717 957 688 Q989 655 986 602 Q1008 583 1007 568 C1000 548 939 500 901 472 C894 464 907 447 892 428 Q880 413 845 382 Q835 373 841 347 C854 255 765 267 695 206 C714 244 727 258 739 292 Q756 338 795 358 L787 329 C810 372 847 393 878 430 Q891 447 883 471 C916 499 973 535 997 567 C965 575 967 551 939 562 Q926 567 912 554 Q915 579 942 590 C961 588 966 647 945 656 C908 670 867 687 838 680 Q813 672 809 654 Q793 669 811 693 C746 669 818 618 705 536 C750 614 730 683 677 734 C906 688 914 1061 682 1054 Q647 1054 647 1021 L647 798 C647 600 415 642 388 490Z M960 676 Q954 658 957 649 Q964 625 980 608 Q981 650 960 676Z"
+          />
+          <path
+            fill-rule="evenodd"
+            d="M730 432 C761 445 807 429 827 451 C836 460 824 467 838 483 L863 514 L817 485 C805 481 783 489 763 452 Q741 445 730 432Z M776 454 Q790 476 812 476 L812 461 Q805 454 776 454Z"
+          />
+        </g>
+      </defs>
+    </svg>
     <header id="header">
       <nav class="wrap" aria-label="Điều hướng chính">
         <a class="brand" href="#dau-trang"
-          ><span class="lion"><img src="assets/portfolio/fast/lion.webp" width="52" height="52" alt="" /></span
+          ><svg class="lion" aria-hidden="true" focusable="false" viewBox="262 188 752 890">
+            <use href="#son-lion" /></svg
           >Vũ Hồng Sơn<span class="period">.</span></a
         >
         <button
@@ -2805,8 +2829,8 @@
                 aria-label="Trọn gói · Marketing trọn gói"
               >
                 <span class="coin"
-                  ><span class="lion"
-                    ><img src="assets/portfolio/fast/lion.webp" alt="" width="52" height="52" /></span></span
+                  ><svg class="lion" aria-hidden="true" focusable="false" viewBox="262 188 752 890">
+                    <use href="#son-lion" /></svg></span
                 ><span class="orbit-label">Trọn gói</span></button
               ><button
                 type="button"
@@ -2912,6 +2936,16 @@
                 ><span class="orbit-label">Đo lường</span>
               </button>
             </div>
+            <div class="service-prompt">
+              <span>Chạm vào biểu tượng để xem chi tiết</span>
+              <button type="button" aria-haspopup="dialog" aria-controls="service-sheet">
+                <span>Marketing trọn gói</span
+                ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6" /></svg>
+              </button>
+            </div>
+            <dialog class="service-sheet" id="service-sheet" aria-label="Chi tiết dịch vụ">
+              <div class="sheet-grip" aria-hidden="true"></div>
+            </dialog>
             <div class="service-info">
               <div class="service-controls">
                 <span>Chọn dịch vụ</span>
@@ -2923,6 +2957,11 @@
                 <button type="button" aria-label="Dịch vụ tiếp theo">
                   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M4 12h16m-7-7 7 7-7 7" />
+                  </svg>
+                </button>
+                <button type="button" class="sheet-close" aria-label="Đóng chi tiết dịch vụ">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 5l14 14M5 19 19 5" />
                   </svg>
                 </button>
               </div>
