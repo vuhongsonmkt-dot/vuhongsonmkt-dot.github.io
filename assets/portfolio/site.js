@@ -192,19 +192,21 @@
   let position = 0,
     target = 0,
     step = 1,
-    half = 0,
-    timer,
-    frame;
+    half = 0;
   let playing = !reduced.matches,
     visible = false,
-    held = false,
-    hovered = false;
+    held = false;
+  let frame, previousTime, transition;
+  const rate = 32; // CSS pixels per second, independent of the refresh rate.
   function draw(next) {
     position = next;
+    const centered = wrap(Math.round(position));
+    if (counter.textContent !== number(centered)) counter.textContent = number(centered);
     photos.forEach((card, i) => {
       const distance = wrap(i - position + total / 2) - total / 2;
       card.style.transform = "translate3d(" + distance * step + "px,0,0)";
-      card.tabIndex = Math.abs(distance) <= half + 0.02 ? 0 : -1;
+      const tab = Math.abs(distance) <= half + 0.5 ? 0 : -1;
+      if (card.tabIndex !== tab) card.tabIndex = tab;
     });
   }
   function sizeRail() {
@@ -213,32 +215,46 @@
     half = Math.floor((rail.clientWidth - w + 2) / (2 * step));
     draw(position);
   }
-  function schedule() {
-    clearTimeout(timer);
-    if (playing && visible && !held && !hovered && !document.hidden && !viewer.open && !dialog.open) {
-      timer = setTimeout(() => go(target + 1, 780), 4400);
-    }
-  }
-  function go(next, duration = 410) {
-    cancelAnimationFrame(frame);
-    target = next;
-    counter.textContent = number(wrap(target));
-    const start = position,
-      time = performance.now();
-    function tick(now) {
-      const t = reduced.matches ? 1 : Math.max(0, Math.min(1, (now - time) / duration));
-      draw(start + (next - start) * (1 - Math.pow(1 - t, 3)));
-      if (t < 1) frame = requestAnimationFrame(tick);
-      else {
-        target = wrap(next);
+  // Autoplay is linear. Only explicit arrow navigation eases to a particular photo.
+  function advance(now) {
+    const elapsed = Math.min(64, now - (previousTime ?? now));
+    previousTime = now;
+    if (transition) {
+      const { from, start } = transition;
+      const fraction = Math.min(1, Math.max(0, (now - start) / 340));
+      draw(from + (target - from) * (1 - Math.pow(1 - fraction, 3)));
+      if (fraction === 1) {
+        transition = null;
+        target = wrap(target);
         draw(target);
       }
+    } else {
+      draw(wrap(position + (elapsed * rate) / (1000 * step)));
+      target = Math.round(position);
     }
-    tick(time);
+    if (playing || transition) frame = requestAnimationFrame(advance);
+  }
+  function schedule() {
+    cancelAnimationFrame(frame);
+    previousTime = null;
+    if ((playing || transition) && visible && !held && !document.hidden && !viewer.open && !dialog.open)
+      frame = requestAnimationFrame(advance);
+  }
+  function go(next) {
+    target = next;
+    if (reduced.matches || !visible) {
+      transition = null;
+      target = wrap(next);
+      draw(target);
+    } else transition = { from: position, start: performance.now() };
     schedule();
   }
   function setPlaying(on) {
     playing = on;
+    if (!on && transition) {
+      transition = null;
+      target = Math.round(position);
+    }
     play.setAttribute("aria-pressed", String(on));
     play.setAttribute("aria-label", on ? "Tạm dừng dải phản hồi" : "Tự động chạy dải phản hồi");
     schedule();
@@ -255,20 +271,10 @@
   } else visible = true;
   if ("ResizeObserver" in window) new ResizeObserver(sizeRail).observe(rail);
   window.addEventListener("resize", sizeRail);
-  rail.addEventListener("pointerenter", (e) => {
-    if (e.pointerType === "mouse") {
-      hovered = true;
-      schedule();
-    }
-  });
-  rail.addEventListener("pointerleave", () => {
-    hovered = false;
-    schedule();
-  });
   rail.addEventListener("focusin", (e) => {
     if (e.target.matches(":focus-visible")) setPlaying(false);
   });
-  dialog.addEventListener("close", schedule);
+  new MutationObserver(schedule).observe(dialog, { attributes: true, attributeFilter: ["open"] });
   document.querySelector(".voice-prev").addEventListener("click", () => go(target - 1));
   document.querySelector(".voice-next").addEventListener("click", () => go(target + 1));
   rail.addEventListener("keydown", (e) => {
@@ -289,6 +295,8 @@
       gesture = { id: e.pointerId, x: e.clientX, y: e.clientY };
       if (!isViewer) {
         held = true;
+        transition = null;
+        target = Math.round(position);
         schedule();
       }
     });
@@ -319,11 +327,17 @@
       if (isViewer) {
         if (Math.abs(dx) > 36) showPhoto(selected - Math.sign(dx));
       } else {
-        const delta =
-          Math.abs(dx) > Math.min(50, step / 4)
-            ? Math.sign(dx) * Math.max(1, Math.round(Math.abs(dx) / step))
-            : 0;
-        go(Math.round(g.start) - delta);
+        // Keep the precise drag offset when resuming an uninterrupted loop.
+        if (playing) {
+          target = Math.round(position);
+          schedule();
+        } else {
+          const delta =
+            Math.abs(dx) > Math.min(50, step / 4)
+              ? Math.sign(dx) * Math.max(1, Math.round(Math.abs(dx) / step))
+              : 0;
+          go(Math.round(g.start) - delta);
+        }
       }
     }
     ["pointerup", "pointercancel"].forEach((name) => window.addEventListener(name, finish));
@@ -381,7 +395,7 @@
   );
   viewer.addEventListener("close", () => {
     const delta = wrap(selected - target + total / 2) - total / 2;
-    if (delta) go(target + delta);
+    if (delta || !playing) go(target + delta);
     if (rail.contains(document.activeElement)) photos[selected].focus({ preventScroll: true });
     schedule();
   });
@@ -430,6 +444,7 @@
     service = next;
   }
   chooseService(0);
+  document.querySelector('.service-map a[href="#tong-the"]').addEventListener("click", () => chooseService(0));
   choices.forEach((option, i) =>
     option.addEventListener("click", () => {
       chooseService(i);
