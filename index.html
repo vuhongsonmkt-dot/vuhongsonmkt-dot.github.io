@@ -37,8 +37,8 @@
       imagesrcset="assets/portfolio/fast/son-600.webp 600w, assets/portfolio/fast/son-960.webp 960w"
       imagesizes="(max-width: 710px) min(73vw, 350px), min(33vw, 470px)"
     />
-    <link rel="stylesheet" href="assets/portfolio/site.css?v=orbit1" />
-    <script src="assets/portfolio/site.js?v=orbit1" defer></script>
+    <link rel="stylesheet" href="assets/portfolio/site.css?v=stories2" />
+    <script src="assets/portfolio/site.js?v=stories2" defer></script>
   </head>
   <body id="dau-trang">
     <a class="skip" href="#main">Đi đến nội dung chính</a>
@@ -59,7 +59,7 @@
         </button>
         <div class="links" id="nav-links">
           <a aria-current="location" href="#top">Trang chủ</a><a href="#du-an">Dự án</a
-          ><a href="#dich-vu">Dịch vụ</a><a href="#gioi-thieu">Về tôi</a>
+          ><a href="#dich-vu">Dịch vụ</a><a href="#phan-hoi">Phản hồi</a><a href="#gioi-thieu">Về tôi</a>
         </div>
         <a class="contact-nav" href="#lien-he"
           >Liên hệ
@@ -94,8 +94,8 @@
               thương mại điện tử.
             </p>
             <div class="actions">
-              <a class="btn primary" href="#lien-he"
-                >Trao đổi dự án
+              <a class="btn primary" href="https://zalo.me/0866397978" rel="noopener noreferrer" target="_blank"
+                >Nhắn Zalo
                 <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M5 19 19 5M6 5h13v13" /></svg
               ></a>
@@ -110,13 +110,17 @@
       </section>
       <section class="brands" aria-labelledby="brand-title">
         <div class="wrap rail-head">
+          <span class="hint" aria-hidden="true"
+            ><svg class="icon" viewBox="0 0 24 24"><path d="M2 12h20M7 7l-5 5 5 5M17 7l5 5-5 5" /></svg>Kéo để
+            xem</span
+          >
           <h2 id="brand-title">Thương hiệu đã đồng hành</h2>
           <button type="button" class="motion" aria-label="Tạm dừng dải thương hiệu">
             <svg class="icon i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg
             ><svg class="icon i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l13-8z" /></svg>
           </button>
         </div>
-        <div class="marquee">
+        <div class="marquee" title="Kéo sang trái hoặc phải để xem các thương hiệu">
           <div class="belt">
             <div class="lineup">
               <button
@@ -259,6 +263,35 @@
                     fetchpriority="low"
                 /></span>
               </button>
+              <button
+                type="button"
+                data-open="ngoc-phuoc"
+                aria-haspopup="dialog"
+                aria-label="Xem dự án Ngọc Phước Logistics"
+                class="mark mark-ngoc-phuoc"
+              >
+                <span class="emblem"
+                  ><img
+                    src="assets/portfolio/fast/marks/ngoc-phuoc.webp"
+                    alt="Ngọc Phước Logistics"
+                    decoding="async"
+                    fetchpriority="low"
+                /></span></button
+              ><button
+                type="button"
+                data-open="namduc"
+                aria-haspopup="dialog"
+                aria-label="Xem dự án Cơ khí Nam Đức"
+                class="mark mark-namduc"
+              >
+                <span class="emblem"
+                  ><img
+                    src="assets/portfolio/fast/marks/namduc.webp"
+                    alt="Cơ khí Nam Đức"
+                    decoding="async"
+                    fetchpriority="low"
+                /></span>
+              </button>
             </div>
           </div>
         </div>
@@ -280,7 +313,8 @@
             Quảng cáo</button
           ><button type="button" data-filter="web" aria-pressed="false" aria-controls="catalog">Website</button
           ><button type="button" data-filter="seo" aria-pressed="false" aria-controls="catalog">SEO</button
-          ><button type="button" data-filter="off" aria-pressed="false" aria-controls="catalog">Backlink</button
+          ><button type="button" data-filter="off" aria-pressed="false" aria-controls="catalog">
+            SEO Off-Page</button
           ><button type="button" data-filter="social" aria-pressed="false" aria-controls="catalog">
             Mạng xã hội</button
           ><button type="button" data-filter="shop" aria-pressed="false" aria-controls="catalog">
@@ -353,13 +387,14 @@
               <p class="focus-note for-web">
                 Xây dựng website từ đầu, từ danh mục sản phẩm đến trang đích cho từng dịch vụ.
               </p>
+              <p class="caption">Xây nền tảng marketing từ đầu và dẫn dắt đội ngũ.</p>
               <div class="tags">
                 <span>Website</span><span>SEO</span><span>Backlink</span><span>Quảng cáo</span
                 ><span>Mạng xã hội</span><span>Sàn TMĐT</span>
               </div>
             </div>
           </article>
-          <article class="project" id="pr-pynt" data-skills="ads">
+          <article class="project" id="pr-pynt" data-skills="ads seo">
             <div class="cover">
               <img
                 fetchpriority="low"
@@ -408,7 +443,11 @@
                     <path d="M5 19 19 5M6 5h13v13" /></svg
                 ></a>
               </div>
-              <div class="tags"><span>Quảng cáo</span></div>
+              <p class="focus-note for-seo">
+                Tối ưu SEO On-Page trên toàn website khách sạn, song song với quảng cáo.
+              </p>
+              <p class="caption">Giảm chi phí mỗi tin nhắn và cải thiện chất lượng khách hỏi phòng.</p>
+              <div class="tags"><span>Quảng cáo</span><span>SEO</span></div>
             </div>
           </article>
           <article class="project" id="pr-clc" data-skills="web seo off ads">
@@ -467,6 +506,7 @@
               <p class="focus-note for-off">
                 Triển khai backlink cho thepnhatclc.com cùng với hoạt động SEO trên website.
               </p>
+              <p class="caption">Đồng hành từ khi doanh nghiệp chưa có đội marketing.</p>
               <div class="tags">
                 <span>Website</span><span>SEO</span><span>Backlink</span><span>Quảng cáo</span>
               </div>
@@ -520,6 +560,7 @@
               <p class="focus-note for-off">
                 Xây dựng liên kết từ các website khác về yola.vn cho hệ thống đào tạo tiếng Anh.
               </p>
+              <p class="caption">Xây dựng liên kết cho website giáo dục tiếng Anh.</p>
               <div class="tags"><span>Backlink</span></div>
             </div>
           </article>
@@ -576,10 +617,11 @@
                 Xây dựng website hinolube.vn để giới thiệu các dòng dầu nhớt và phụ gia.
               </p>
               <p class="focus-note for-off">Xây dựng liên kết về website hinolube.vn của Hino Gold Việt Nam.</p>
+              <p class="caption">Xây website mới và phát triển tệp khách hàng tiềm năng.</p>
               <div class="tags"><span>Website</span><span>Backlink</span><span>Quảng cáo</span></div>
             </div>
           </article>
-          <article class="project" id="pr-asoft" data-skills="seo social">
+          <article class="project" id="pr-asoft" data-skills="seo off">
             <div class="cover">
               <img
                 fetchpriority="low"
@@ -628,16 +670,69 @@
                     <path d="M5 19 19 5M6 5h13v13" /></svg
                 ></a>
               </div>
-              <p class="focus-note for-social">
-                Phát triển ý tưởng, lập dàn ý và lên kế hoạch nội dung TikTok về phần mềm doanh nghiệp.
-              </p>
+
               <p class="focus-note for-seo">
-                Nghiên cứu cách khách hàng tìm kiếm phần mềm và tối ưu bài viết trên website.
+                Tối ưu từ khóa và bài viết về phần mềm cho đội marketing của ASOFT.
               </p>
-              <div class="tags"><span>SEO</span><span>Mạng xã hội</span></div>
+              <p class="focus-note for-off">
+                Phụ trách SEO Off-Page cho ASOFT, phối hợp với phần tối ưu bài viết trên website.
+              </p>
+              <p class="caption">Bổ sung chuyên môn SEO cho đội marketing phần mềm.</p>
+              <div class="tags"><span>SEO</span><span>Off-Page</span></div>
             </div>
           </article>
-          <article class="project" id="pr-gskin" data-skills="ads">
+          <article class="project" id="pr-ngoc-phuoc" data-skills="seo">
+            <div class="cover">
+              <img
+                fetchpriority="low"
+                loading="lazy"
+                decoding="async"
+                src="assets/portfolio/fast/work/ngoc-phuoc.webp"
+                alt="Tàu hàng tại cảng"
+              />
+            </div>
+            <div class="cardbody">
+              <div class="project-top">
+                <span class="stamp ngoc-phuoc" aria-hidden="true"
+                  ><img
+                    src="assets/portfolio/fast/marks/ngoc-phuoc.webp"
+                    alt="Ngọc Phước Logistics"
+                    decoding="async"
+                    loading="lazy"
+                /></span>
+                <div>
+                  <p>Logistics</p>
+                  <h3>Ngọc Phước Logistics</h3>
+                </div>
+                <button
+                  type="button"
+                  class="project-button"
+                  aria-label="Xem dự án Ngọc Phước Logistics"
+                  aria-haspopup="dialog"
+                  data-open="ngoc-phuoc"
+                >
+                  <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" />
+                  </svg>
+                </button>
+                <a
+                  class="fallback"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://ngocphuoclogistics.com/"
+                  aria-label="Mở trang Ngọc Phước Logistics"
+                  ><svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" /></svg
+                ></a>
+              </div>
+              <p class="focus-note for-seo">
+                Tối ưu On-Page trên toàn website và theo dõi các từ khóa đã lên trang đầu Google.
+              </p>
+              <p class="caption">Triển khai SEO On-Page trên toàn bộ website logistics.</p>
+              <div class="tags"><span>SEO</span></div>
+            </div>
+          </article>
+          <article class="project" id="pr-gskin" data-skills="ads social">
             <div class="cover">
               <img
                 fetchpriority="low"
@@ -681,7 +776,11 @@
                     <path d="M5 19 19 5M6 5h13v13" /></svg
                 ></a>
               </div>
-              <div class="tags"><span>Quảng cáo</span></div>
+              <p class="focus-note for-social">
+                Định hướng nội dung cho fanpage để hỗ trợ quảng cáo dịch vụ chăm sóc da.
+              </p>
+              <p class="caption">Thu hút thêm khách nhắn tin và đặt dịch vụ chăm sóc da.</p>
+              <div class="tags"><span>Quảng cáo</span><span>Mạng xã hội</span></div>
             </div>
           </article>
           <article class="project" id="pr-galaxy" data-skills="ads">
@@ -728,6 +827,7 @@
                     <path d="M5 19 19 5M6 5h13v13" /></svg
                 ></a>
               </div>
+              <p class="caption">Tiếp quản quảng cáo và tập trung vào nhu cầu đặt phòng thực.</p>
               <div class="tags"><span>Quảng cáo</span></div>
             </div>
           </article>
@@ -781,6 +881,7 @@
               <p class="focus-note for-seo">
                 Nghiên cứu từ khóa, viết bài và cập nhật thông tin sản phẩm hồng sâm, linh chi.
               </p>
+              <p class="caption">Đưa các trang sản phẩm hồng sâm lên nhóm đầu Google.</p>
               <div class="tags"><span>SEO</span><span>Mạng xã hội</span></div>
             </div>
           </article>
@@ -828,10 +929,11 @@
                     <path d="M5 19 19 5M6 5h13v13" /></svg
                 ></a>
               </div>
+              <p class="caption">Giảm chi phí cho các tin nhắn không đúng nhu cầu.</p>
               <div class="tags"><span>Quảng cáo</span></div>
             </div>
           </article>
-          <article class="project" id="pr-torliko" data-skills="ads">
+          <article class="project" id="pr-torliko" data-skills="ads social">
             <div class="cover">
               <img
                 fetchpriority="low"
@@ -875,10 +977,14 @@
                     <path d="M5 19 19 5M6 5h13v13" /></svg
                 ></a>
               </div>
-              <div class="tags"><span>Quảng cáo</span></div>
+              <p class="focus-note for-social">
+                Xây dựng và chăm sóc fanpage giới thiệu các dòng dầu nhớt Torliko.
+              </p>
+              <p class="caption">Xây dựng fanpage và quảng cáo sản phẩm dầu nhớt.</p>
+              <div class="tags"><span>Quảng cáo</span><span>Mạng xã hội</span></div>
             </div>
           </article>
-          <article class="project" id="pr-thanh-loc" data-skills="ads">
+          <article class="project" id="pr-thanh-loc" data-skills="ads social">
             <div class="cover">
               <img
                 fetchpriority="low"
@@ -923,10 +1029,14 @@
                     <path d="M5 19 19 5M6 5h13v13" /></svg
                 ></a>
               </div>
-              <div class="tags"><span>Quảng cáo</span></div>
+              <p class="focus-note for-social">
+                Phát triển fanpage giới thiệu sản phẩm dầu nhớt của Thành Lộc.
+              </p>
+              <p class="caption">Phát triển kênh tiếp cận khách hàng riêng cho Thành Lộc.</p>
+              <div class="tags"><span>Quảng cáo</span><span>Mạng xã hội</span></div>
             </div>
           </article>
-          <article class="project" id="pr-ngoc-huyen" data-skills="ads">
+          <article class="project" id="pr-ngoc-huyen" data-skills="ads social">
             <div class="cover">
               <img
                 fetchpriority="low"
@@ -970,10 +1080,14 @@
                     <path d="M5 19 19 5M6 5h13v13" /></svg
                 ></a>
               </div>
-              <div class="tags"><span>Quảng cáo</span></div>
+              <p class="focus-note for-social">
+                Chăm sóc fanpage riêng của Ngọc Huyền, giới thiệu dầu nhớt và phụ gia Torliko.
+              </p>
+              <p class="caption">Định hướng nội dung và quảng cáo cho trang Ngọc Huyền.</p>
+              <div class="tags"><span>Quảng cáo</span><span>Mạng xã hội</span></div>
             </div>
           </article>
-          <article class="project" id="pr-namduc" data-skills="ads">
+          <article class="project" id="pr-namduc" data-skills="social">
             <div class="cover">
               <img
                 fetchpriority="low"
@@ -1017,10 +1131,14 @@
                     <path d="M5 19 19 5M6 5h13v13" /></svg
                 ></a>
               </div>
-              <div class="tags"><span>Quảng cáo</span></div>
+              <p class="focus-note for-social">
+                Xây dựng fanpage và bộ hình ảnh đầu tiên cho doanh nghiệp cơ khí mới.
+              </p>
+              <p class="caption">Khởi động marketing cho doanh nghiệp cơ khí mới.</p>
+              <div class="tags"><span>Mạng xã hội</span></div>
             </div>
           </article>
-          <article class="project" id="pr-artify" data-skills="ads">
+          <article class="project" id="pr-artify" data-skills="ads social">
             <div class="cover">
               <img
                 fetchpriority="low"
@@ -1064,10 +1182,14 @@
                     <path d="M5 19 19 5M6 5h13v13" /></svg
                 ></a>
               </div>
-              <div class="tags"><span>Quảng cáo</span></div>
+              <p class="focus-note for-social">
+                Xây dựng fanpage, giới thiệu các mẫu tranh và duy trì nội dung cho xưởng.
+              </p>
+              <p class="caption">Chăm sóc fanpage và quảng bá tranh trang trí cho xưởng.</p>
+              <div class="tags"><span>Quảng cáo</span><span>Mạng xã hội</span></div>
             </div>
           </article>
-          <article class="project" id="pr-anloc" data-skills="ads">
+          <article class="project" id="pr-anloc" data-skills="ads social">
             <div class="cover">
               <img
                 fetchpriority="low"
@@ -1111,10 +1233,14 @@
                     <path d="M5 19 19 5M6 5h13v13" /></svg
                 ></a>
               </div>
-              <div class="tags"><span>Quảng cáo</span></div>
+              <p class="focus-note for-social">
+                Chăm sóc fanpage và định hướng nội dung giới thiệu nguyên liệu làm bánh.
+              </p>
+              <p class="caption">Kết nối kho nguyên liệu với khách tìm mua bột làm bánh.</p>
+              <div class="tags"><span>Quảng cáo</span><span>Mạng xã hội</span></div>
             </div>
           </article>
-          <article class="project" id="pr-sunny" data-skills="ads">
+          <article class="project" id="pr-sunny" data-skills="ads social">
             <div class="cover">
               <img
                 fetchpriority="low"
@@ -1158,10 +1284,12 @@
                     <path d="M5 19 19 5M6 5h13v13" /></svg
                 ></a>
               </div>
-              <div class="tags"><span>Quảng cáo</span></div>
+              <p class="focus-note for-social">Định hướng nội dung cho khách đang cân nhắc đặt lịch tư vấn.</p>
+              <p class="caption">Tăng lượng khách nhắn tin hỏi lịch tư vấn.</p>
+              <div class="tags"><span>Quảng cáo</span><span>Mạng xã hội</span></div>
             </div>
           </article>
-          <article class="project" id="pr-vuitet" data-skills="ads">
+          <article class="project" id="pr-vuitet" data-skills="ads social">
             <div class="cover">
               <img
                 fetchpriority="low"
@@ -1205,10 +1333,12 @@
                     <path d="M5 19 19 5M6 5h13v13" /></svg
                 ></a>
               </div>
-              <div class="tags"><span>Quảng cáo</span></div>
+              <p class="focus-note for-social">Phát triển fanpage Cửa hàng số 28 trong mùa mua sắm Tết.</p>
+              <p class="caption">Phát triển fanpage cửa hàng trong mùa mua sắm Tết.</p>
+              <div class="tags"><span>Quảng cáo</span><span>Mạng xã hội</span></div>
             </div>
           </article>
-          <article class="project" id="pr-tet" data-skills="ads">
+          <article class="project" id="pr-tet" data-skills="ads social">
             <div class="cover">
               <img
                 fetchpriority="low"
@@ -1252,7 +1382,11 @@
                     <path d="M5 19 19 5M6 5h13v13" /></svg
                 ></a>
               </div>
-              <div class="tags"><span>Quảng cáo</span></div>
+              <p class="focus-note for-social">
+                Chăm sóc fanpage và lên nội dung theo từng giai đoạn bán hàng mùa Tết.
+              </p>
+              <p class="caption">Đồng hành cùng thương hiệu bán lẻ theo mùa.</p>
+              <div class="tags"><span>Quảng cáo</span><span>Mạng xã hội</span></div>
             </div>
           </article>
         </div>
@@ -1264,7 +1398,7 @@
           aria-expanded="false"
           hidden
         >
-          <span>Xem tất cả 19 dự án</span>
+          <span>Xem tất cả 20 dự án</span>
           <svg class="icon i-down" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 3v17m-7-7 7 7 7-7" />
           </svg>
@@ -1293,22 +1427,20 @@
         </div>
         <h4>Bối cảnh</h4>
         <p>
-          Khách đặt in mẫu cần tư vấn kỹ thuật, còn người mua nhựa in 3D cần tìm đúng vật liệu và phân loại để
-          đặt hàng.
+          Khi tôi bắt đầu, 3D CORETECH chưa có đội marketing. Khách cần in, quét mẫu và khách mua vật liệu lại
+          có hai cách tìm hiểu sản phẩm rất khác nhau.
         </p>
         <h4>Phần việc tôi phụ trách</h4>
         <p>
-          Tôi xây dựng website, làm SEO và backlink, chạy quảng cáo Facebook và Google, đồng thời điều phối nội
-          dung mạng xã hội.
-        </p>
-        <p>
-          Tôi sắp xếp danh mục nhựa in 3D trên Shopee, chăm sóc nội dung sản phẩm và phối hợp triển khai ưu đãi.
-          Với các yêu cầu tư vấn, tôi phân công người tiếp nhận và theo dõi phản hồi của đội bán hàng.
+          Với vai trò Marketing Team Leader, tôi lập kế hoạch, điều phối nhóm nội dung, hình ảnh và tư vấn bán
+          hàng. Tôi xây website từ đầu, làm SEO, chạy quảng cáo Facebook và Google, phát triển các kênh mạng xã
+          hội và vận hành gian hàng Shopee.
         </p>
         <h4>Doanh nghiệp nhận được gì?</h4>
         <p>
-          Website riêng cho các dịch vụ in và quét 3D, gian hàng Shopee cho vật liệu và quy trình phân công
-          người tiếp nhận yêu cầu tư vấn.
+          Khách cần in mẫu có nơi gửi yêu cầu tư vấn. Khách mua vật liệu có thể chọn sản phẩm trên sàn. Nhiều từ
+          khóa trọng tâm lên nhóm đầu Google và nội dung của website xuất hiện trong phần tổng quan do AI tạo
+          (AI Overviews).
         </p>
         <div class="linkrow">
           <a class="textlink" href="https://3dcoretech.com.vn/" rel="noopener noreferrer" target="_blank"
@@ -1344,12 +1476,17 @@
             <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
-        <a
-          class="btn primary"
-          href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%203D%20CORETECH&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%203D%20CORETECH%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
-          >Trao đổi dự án tương tự
-          <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 19 19 5M6 5h13v13" /></svg></a></template
+        <div class="connect">
+          <a class="btn primary" href="https://zalo.me/0866397978" rel="noopener noreferrer" target="_blank"
+            >Nhắn Zalo
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="textlink"
+            href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%203D%20CORETECH&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%203D%20CORETECH%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
+            >Gửi email
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a></div></template
       ><template id="tpl-pynt"
         ><div class="detail-top">
           <span class="stamp pynt" aria-hidden="true"
@@ -1365,23 +1502,37 @@
           </div>
         </div>
         <h4>Bối cảnh</h4>
-        <p>Khi chọn chỗ lưu trú, khách thường so sánh hình ảnh phòng và tiện ích trước khi hỏi lịch trống.</p>
+        <p>
+          Quảng cáo đã mang về tin nhắn đều, nhưng chi phí cho mỗi tin còn cao. Lễ tân phải xử lý nhiều cuộc trò
+          chuyện không dẫn đến nhu cầu đặt phòng.
+        </p>
         <h4>Phần việc tôi phụ trách</h4>
-        <p>Tôi triển khai quảng cáo cho dịch vụ lưu trú của PYNT Hotel.</p>
+        <p>
+          Tôi tiếp quản quảng cáo, tập trung vào chi phí mỗi tin nhắn và chất lượng yêu cầu đặt phòng. Song song
+          đó, tôi tối ưu SEO On-Page trên toàn website và tiếp tục theo dõi từ khóa.
+        </p>
         <h4>Doanh nghiệp nhận được gì?</h4>
-        <p>Một kênh quảng cáo dịch vụ lưu trú để giới thiệu PYNT Hotel tới người đang cân nhắc chọn phòng.</p>
+        <p>
+          Chi phí mỗi tin nhắn giảm. Tỷ lệ khách hỏi đúng nhu cầu được cải thiện và duy trì ổn định trong quá
+          trình tôi quản lý quảng cáo.
+        </p>
         <div class="linkrow">
           <a class="textlink" href="https://pynthotel.vn/" rel="noopener noreferrer" target="_blank"
             >Website
             <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
-        <a
-          class="btn primary"
-          href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20PYNT%20Hotel&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20PYNT%20Hotel%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
-          >Trao đổi dự án tương tự
-          <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 19 19 5M6 5h13v13" /></svg></a></template
+        <div class="connect">
+          <a class="btn primary" href="https://zalo.me/0866397978" rel="noopener noreferrer" target="_blank"
+            >Nhắn Zalo
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="textlink"
+            href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20PYNT%20Hotel&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20PYNT%20Hotel%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
+            >Gửi email
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a></div></template
       ><template id="tpl-clc"
         ><div class="detail-top">
           <span class="stamp clc" aria-hidden="true"
@@ -1397,16 +1548,18 @@
           </div>
         </div>
         <h4>Bối cảnh</h4>
-        <p>Khách mua thép thường tìm theo loại vật liệu và quy cách trước khi liên hệ nhà cung cấp.</p>
+        <p>
+          Thép Nhật CLC cần xây dựng các kênh tiếp cận khách hàng từ đầu khi chưa có bộ phận marketing riêng.
+        </p>
         <h4>Phần việc tôi phụ trách</h4>
         <p>
-          Tôi xây dựng website Thép Nhật CLC, chăm sóc nội dung, triển khai SEO và backlink. Phần quảng cáo gồm
-          hai kênh Facebook và Google.
+          Tôi nhận dự án với vai trò phụ trách marketing tổng thể bên ngoài. Tôi lập kế hoạch, thiết kế cấu trúc
+          và xây dựng website, chăm sóc nội dung, triển khai SEO, backlink và quảng cáo Facebook, Google.
         </p>
         <h4>Doanh nghiệp nhận được gì?</h4>
         <p>
-          Website giới thiệu sản phẩm thép, nội dung được chăm sóc cho tìm kiếm, hệ thống backlink và các chiến
-          dịch trên Facebook, Google.
+          Đội kinh doanh có một danh mục thép trực tuyến để giới thiệu sản phẩm khi tư vấn. Website cũng là nơi
+          tiếp nhận nhu cầu từ tìm kiếm tự nhiên và quảng cáo.
         </p>
         <div class="linkrow">
           <a class="textlink" href="https://thepnhatclc.com/" rel="noopener noreferrer" target="_blank"
@@ -1422,12 +1575,17 @@
             <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
-        <a
-          class="btn primary"
-          href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20Th%C3%A9p%20Nh%E1%BA%ADt%20CLC&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20Th%C3%A9p%20Nh%E1%BA%ADt%20CLC%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
-          >Trao đổi dự án tương tự
-          <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 19 19 5M6 5h13v13" /></svg></a></template
+        <div class="connect">
+          <a class="btn primary" href="https://zalo.me/0866397978" rel="noopener noreferrer" target="_blank"
+            >Nhắn Zalo
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="textlink"
+            href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20Th%C3%A9p%20Nh%E1%BA%ADt%20CLC&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20Th%C3%A9p%20Nh%E1%BA%ADt%20CLC%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
+            >Gửi email
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a></div></template
       ><template id="tpl-yola"
         ><div class="detail-top">
           <span class="stamp yola" aria-hidden="true"
@@ -1439,19 +1597,13 @@
           </div>
         </div>
         <h4>Bối cảnh</h4>
-        <p>
-          Khi tìm chương trình tiếng Anh, người học có thể đọc thông tin trên nhiều trang trước khi vào website
-          của trung tâm.
-        </p>
+        <p>YOLA đã có website giới thiệu các chương trình Anh ngữ và cần bổ sung liên kết từ bên ngoài.</p>
         <h4>Phần việc tôi phụ trách</h4>
-        <p>
-          Với hệ thống đào tạo tiếng Anh YOLA, tôi phụ trách xây dựng liên kết từ các website khác trỏ về
-          yola.vn. Đây là phần việc thuộc SEO Off-Page.
-        </p>
+        <p>Tôi phụ trách phần xây dựng backlink trong hoạt động SEO Off-Page của YOLA.</p>
         <h4>Doanh nghiệp nhận được gì?</h4>
         <p>
-          Các đường dẫn từ website bên ngoài về yola.vn, tạo thêm lối truy cập tới thông tin của hệ thống Anh
-          ngữ.
+          Các liên kết từ website bên ngoài tạo thêm đường dẫn để người tìm hiểu chương trình Anh ngữ truy cập
+          yola.vn.
         </p>
         <div class="linkrow">
           <a class="textlink" href="https://yola.vn/" rel="noopener noreferrer" target="_blank"
@@ -1459,12 +1611,17 @@
             <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
-        <a
-          class="btn primary"
-          href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20YOLA&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20YOLA%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
-          >Trao đổi dự án tương tự
-          <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 19 19 5M6 5h13v13" /></svg></a></template
+        <div class="connect">
+          <a class="btn primary" href="https://zalo.me/0866397978" rel="noopener noreferrer" target="_blank"
+            >Nhắn Zalo
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="textlink"
+            href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20YOLA&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20YOLA%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
+            >Gửi email
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a></div></template
       ><template id="tpl-hino"
         ><div class="detail-top">
           <span class="stamp hino" aria-hidden="true"
@@ -1480,16 +1637,19 @@
           </div>
         </div>
         <h4>Bối cảnh</h4>
-        <p>Người mua dầu nhớt cần một nơi để đối chiếu thông tin sau khi thấy sản phẩm trên quảng cáo.</p>
+        <p>
+          Hino Gold cần một website mới để giới thiệu sản phẩm dầu nhớt và mở rộng cơ hội hợp tác với đối tác
+          kinh doanh.
+        </p>
         <h4>Phần việc tôi phụ trách</h4>
         <p>
-          Tôi xây dựng website hinolube.vn và triển khai backlink cho Hino Gold Việt Nam. Tôi cũng phụ trách
-          quảng cáo Facebook và Google cho thương hiệu dầu nhớt này.
+          Tôi xây dựng website, triển khai backlink và chạy quảng cáo Facebook, Google để tiếp cận khách hàng
+          tiềm năng.
         </p>
         <h4>Doanh nghiệp nhận được gì?</h4>
         <p>
-          Website hinolube.vn, liên kết từ các trang khác và chiến dịch quảng cáo trên hai kênh Facebook,
-          Google.
+          Thương hiệu mở rộng được tệp khách hàng tiềm năng. Trong thời gian hợp tác, doanh nghiệp cũng nhận đơn
+          gia công xuất khẩu sang Trung Quốc và phát triển thêm các thương hiệu bán lẻ.
         </p>
         <div class="linkrow">
           <a class="textlink" href="https://hinolube.vn/" rel="noopener noreferrer" target="_blank"
@@ -1505,12 +1665,17 @@
             <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
-        <a
-          class="btn primary"
-          href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20Hino%20Gold%20Vi%E1%BB%87t%20Nam&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20Hino%20Gold%20Vi%E1%BB%87t%20Nam%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
-          >Trao đổi dự án tương tự
-          <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 19 19 5M6 5h13v13" /></svg></a></template
+        <div class="connect">
+          <a class="btn primary" href="https://zalo.me/0866397978" rel="noopener noreferrer" target="_blank"
+            >Nhắn Zalo
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="textlink"
+            href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20Hino%20Gold%20Vi%E1%BB%87t%20Nam&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20Hino%20Gold%20Vi%E1%BB%87t%20Nam%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
+            >Gửi email
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a></div></template
       ><template id="tpl-asoft"
         ><div class="detail-top">
           <span class="stamp asoft" aria-hidden="true"
@@ -1523,18 +1688,18 @@
         </div>
         <h4>Bối cảnh</h4>
         <p>
-          Trước khi chọn phần mềm, người phụ trách từng phòng ban thường tìm giải pháp cho một vấn đề cụ thể
-          trong công việc.
+          ASOFT đã có đội marketing nhưng thiếu nhân sự chuyên về SEO. Doanh nghiệp thuê tôi phụ trách riêng
+          phần tối ưu tìm kiếm.
         </p>
         <h4>Phần việc tôi phụ trách</h4>
         <p>
-          Tôi nghiên cứu cách doanh nghiệp tìm kiếm phần mềm, lập kế hoạch SEO, viết và tối ưu bài trên website.
-          Tôi cũng phát triển ý tưởng và dàn ý cho nội dung TikTok của ASOFT.
+          Tôi làm SEO On-Page và Off-Page, rà soát từ khóa và tối ưu các bài viết theo nhu cầu tìm kiếm phần mềm
+          của doanh nghiệp.
         </p>
         <h4>Doanh nghiệp nhận được gì?</h4>
         <p>
-          Kế hoạch SEO, các bài viết trên website và dàn ý video TikTok dựa trên cách doanh nghiệp tìm hiểu phần
-          mềm.
+          Đội marketing có bộ nội dung đã tối ưu theo từng nhóm từ khóa phần mềm, phục vụ mục tiêu đưa các bài
+          viết lên trang đầu Google.
         </p>
         <div class="linkrow">
           <a class="textlink" href="https://asoft.com.vn/" rel="noopener noreferrer" target="_blank"
@@ -1542,12 +1707,59 @@
             <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
-        <a
-          class="btn primary"
-          href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20ASOFT&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20ASOFT%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
-          >Trao đổi dự án tương tự
-          <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 19 19 5M6 5h13v13" /></svg></a></template
+        <div class="connect">
+          <a class="btn primary" href="https://zalo.me/0866397978" rel="noopener noreferrer" target="_blank"
+            >Nhắn Zalo
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="textlink"
+            href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20ASOFT&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20ASOFT%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
+            >Gửi email
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a></div></template
+      ><template id="tpl-ngoc-phuoc"
+        ><div class="detail-top">
+          <span class="stamp ngoc-phuoc" aria-hidden="true"
+            ><img
+              src="assets/portfolio/fast/marks/ngoc-phuoc.webp"
+              alt="Ngọc Phước Logistics"
+              decoding="async"
+              loading="lazy"
+          /></span>
+          <div>
+            <p>Logistics</p>
+            <h2 id="modal-title">Ngọc Phước Logistics</h2>
+          </div>
+        </div>
+        <h4>Bối cảnh</h4>
+        <p>Khi tôi tiếp nhận, Ngọc Phước Logistics đã có website nhưng chưa triển khai SEO.</p>
+        <h4>Phần việc tôi phụ trách</h4>
+        <p>
+          Tôi tối ưu On-Page trên toàn website, theo dõi vị trí các nhóm từ khóa và tiếp tục cải thiện những
+          trang còn dư địa tăng trưởng.
+        </p>
+        <h4>Doanh nghiệp nhận được gì?</h4>
+        <p>
+          Nhiều từ khóa đã lên trang đầu Google. Tôi vẫn đồng hành với doanh nghiệp để theo dõi và tối ưu thêm.
+        </p>
+        <div class="linkrow">
+          <a class="textlink" href="https://ngocphuoclogistics.com/" rel="noopener noreferrer" target="_blank"
+            >Website
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+        <div class="connect">
+          <a class="btn primary" href="https://zalo.me/0866397978" rel="noopener noreferrer" target="_blank"
+            >Nhắn Zalo
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="textlink"
+            href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20Ng%E1%BB%8Dc%20Ph%C6%B0%E1%BB%9Bc%20Logistics&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20Ng%E1%BB%8Dc%20Ph%C6%B0%E1%BB%9Bc%20Logistics%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
+            >Gửi email
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a></div></template
       ><template id="tpl-gskin"
         ><div class="detail-top">
           <span class="stamp gskin" aria-hidden="true"
@@ -1559,13 +1771,16 @@
           </div>
         </div>
         <h4>Bối cảnh</h4>
-        <p>Khách chăm sóc da có thể biết đến một dịch vụ qua mạng xã hội hoặc chủ động tìm spa trên Google.</p>
+        <p>Spa đã thử quảng cáo qua nhiều đợt nhưng số người nhắn tin và đặt dịch vụ còn ít.</p>
         <h4>Phần việc tôi phụ trách</h4>
-        <p>Tôi chạy quảng cáo trên Facebook và Google cho các dịch vụ chăm sóc da của G Skin Spa.</p>
+        <p>
+          Tôi tiếp quản quảng cáo Facebook, Google và định hướng nội dung cho fanpage. Đội ngũ của spa tiếp tục
+          phụ trách tư vấn và chốt lịch.
+        </p>
         <h4>Doanh nghiệp nhận được gì?</h4>
         <p>
-          Quảng cáo dịch vụ chăm sóc da trên cả hai kênh, phục vụ người đang tìm spa và người mới tìm hiểu dịch
-          vụ.
+          Lượng khách nhắn tin tăng và spa ghi nhận các lượt đặt dịch vụ từ những cuộc trò chuyện này. Tôi tiếp
+          tục quản lý quảng cáo cho spa.
         </p>
         <div class="linkrow">
           <a
@@ -1577,12 +1792,17 @@
             <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
-        <a
-          class="btn primary"
-          href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20G%20Skin%20Spa&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20G%20Skin%20Spa%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
-          >Trao đổi dự án tương tự
-          <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 19 19 5M6 5h13v13" /></svg></a></template
+        <div class="connect">
+          <a class="btn primary" href="https://zalo.me/0866397978" rel="noopener noreferrer" target="_blank"
+            >Nhắn Zalo
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="textlink"
+            href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20G%20Skin%20Spa&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20G%20Skin%20Spa%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
+            >Gửi email
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a></div></template
       ><template id="tpl-galaxy"
         ><div class="detail-top">
           <span class="stamp galaxy" aria-hidden="true"
@@ -1599,13 +1819,18 @@
         </div>
         <h4>Bối cảnh</h4>
         <p>
-          Trong quá trình chọn nơi lưu trú, du khách thường cân nhắc nhiều khách sạn cho cùng một chuyến đi.
+          Galaxy Hotel đã có quảng cáo hoạt động, nhưng chi phí tin nhắn còn cao và nhiều người liên hệ chưa có
+          nhu cầu lưu trú.
         </p>
         <h4>Phần việc tôi phụ trách</h4>
-        <p>Tôi phụ trách quảng cáo trực tuyến cho Galaxy Hotel trong lĩnh vực lưu trú.</p>
+        <p>
+          Tôi tiếp quản chiến dịch và quản lý ngân sách quảng cáo. Tôi xem xét cả chi phí mỗi tin nhắn lẫn mức
+          độ phù hợp của khách hỏi phòng.
+        </p>
         <h4>Doanh nghiệp nhận được gì?</h4>
         <p>
-          Chiến dịch quảng cáo trực tuyến giới thiệu dịch vụ lưu trú của Galaxy Hotel tới khách đang tìm phòng.
+          Khách sạn có người trực tiếp theo dõi và điều chỉnh quảng cáo theo nhu cầu đặt phòng. Tôi vẫn đang phụ
+          trách chiến dịch này.
         </p>
         <div class="linkrow">
           <a class="textlink" href="https://galaxyhotelsg.com/" rel="noopener noreferrer" target="_blank"
@@ -1613,12 +1838,17 @@
             <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
-        <a
-          class="btn primary"
-          href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20Galaxy%20Hotel&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20Galaxy%20Hotel%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
-          >Trao đổi dự án tương tự
-          <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 19 19 5M6 5h13v13" /></svg></a></template
+        <div class="connect">
+          <a class="btn primary" href="https://zalo.me/0866397978" rel="noopener noreferrer" target="_blank"
+            >Nhắn Zalo
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="textlink"
+            href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20Galaxy%20Hotel&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20Galaxy%20Hotel%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
+            >Gửi email
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a></div></template
       ><template id="tpl-kgs"
         ><div class="detail-top">
           <span class="stamp kgs" aria-hidden="true"
@@ -1634,19 +1864,16 @@
           </div>
         </div>
         <h4>Bối cảnh</h4>
-        <p>
-          Người mua hồng sâm và linh chi cần xem thông tin sản phẩm trên website cũng như hình ảnh thực tế trên
-          mạng xã hội.
-        </p>
+        <p>Thiên An Phát muốn người tìm hồng sâm và sâm Hàn Quốc dễ tìm thấy đúng sản phẩm trên website.</p>
         <h4>Phần việc tôi phụ trách</h4>
         <p>
-          Tôi viết bài SEO và cập nhật thông tin sản phẩm trên website. Với Facebook và TikTok, tôi lên ý tưởng,
-          quay dựng video ngắn và thiết kế hình ảnh giới thiệu sản phẩm.
+          Tôi phụ trách SEO cho từng trang sản phẩm, viết và cập nhật nội dung. Tôi cũng lên ý tưởng, quay dựng
+          video ngắn và thiết kế hình ảnh cho Facebook, TikTok.
         </p>
         <h4>Doanh nghiệp nhận được gì?</h4>
         <p>
-          Bài viết SEO, thông tin sản phẩm cập nhật và bộ ảnh, video ngắn để giới thiệu sản phẩm trên Facebook
-          và TikTok.
+          Trong giai đoạn tôi phụ trách, nhiều trang sản phẩm đã xuất hiện trong nhóm kết quả đầu trên Google
+          cho các tìm kiếm về hồng sâm và sâm Hàn Quốc.
         </p>
         <div class="linkrow">
           <a class="textlink" href="http://hongsamlinhchi.com.vn/" rel="noopener noreferrer" target="_blank"
@@ -1654,12 +1881,17 @@
             <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
-        <a
-          class="btn primary"
-          href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20Thi%C3%AAn%20An%20Ph%C3%A1t%20%C2%B7%20KGS&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20Thi%C3%AAn%20An%20Ph%C3%A1t%20%C2%B7%20KGS%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
-          >Trao đổi dự án tương tự
-          <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 19 19 5M6 5h13v13" /></svg></a></template
+        <div class="connect">
+          <a class="btn primary" href="https://zalo.me/0866397978" rel="noopener noreferrer" target="_blank"
+            >Nhắn Zalo
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="textlink"
+            href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20Thi%C3%AAn%20An%20Ph%C3%A1t%20%C2%B7%20KGS&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20Thi%C3%AAn%20An%20Ph%C3%A1t%20%C2%B7%20KGS%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
+            >Gửi email
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a></div></template
       ><template id="tpl-pyntspa"
         ><div class="detail-top">
           <span class="stamp pyntspa" aria-hidden="true"
@@ -1675,14 +1907,16 @@
           </div>
         </div>
         <h4>Bối cảnh</h4>
-        <p>Khi tìm nơi thư giãn, khách muốn biết spa cung cấp những dịch vụ gì trước khi liên hệ.</p>
-        <h4>Phần việc tôi phụ trách</h4>
-        <p>Tôi triển khai quảng cáo dịch vụ spa cho Ngọc Anh Pynt Spa.</p>
-        <h4>Doanh nghiệp nhận được gì?</h4>
         <p>
-          Quảng cáo giới thiệu dịch vụ của Ngọc Anh Pynt Spa, giúp khách có thêm nơi để biết đến spa trước khi
-          đặt lịch.
+          Chi phí trung bình mỗi tin nhắn khá ổn định, nhưng nhiều người liên hệ không có nhu cầu sử dụng dịch
+          vụ spa.
         </p>
+        <h4>Phần việc tôi phụ trách</h4>
+        <p>
+          Tôi tiếp quản quảng cáo và quản lý ngân sách, tập trung vào chất lượng từng cuộc trò chuyện với khách.
+        </p>
+        <h4>Doanh nghiệp nhận được gì?</h4>
+        <p>Chi phí dành cho những tin nhắn không phù hợp đã giảm. Tôi tiếp tục theo dõi chiến dịch cùng spa.</p>
         <div class="linkrow">
           <a
             class="textlink"
@@ -1693,12 +1927,17 @@
             <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
-        <a
-          class="btn primary"
-          href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20Ng%E1%BB%8Dc%20Anh%20Pynt%20Spa&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20Ng%E1%BB%8Dc%20Anh%20Pynt%20Spa%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
-          >Trao đổi dự án tương tự
-          <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 19 19 5M6 5h13v13" /></svg></a></template
+        <div class="connect">
+          <a class="btn primary" href="https://zalo.me/0866397978" rel="noopener noreferrer" target="_blank"
+            >Nhắn Zalo
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="textlink"
+            href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20Ng%E1%BB%8Dc%20Anh%20Pynt%20Spa&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20Ng%E1%BB%8Dc%20Anh%20Pynt%20Spa%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
+            >Gửi email
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a></div></template
       ><template id="tpl-torliko"
         ><div class="detail-top">
           <span class="stamp torliko" aria-hidden="true"
@@ -1710,11 +1949,15 @@
           </div>
         </div>
         <h4>Bối cảnh</h4>
-        <p>Chủ xe thường tìm dầu nhớt và phụ gia theo loại xe hoặc nhu cầu bảo dưỡng.</p>
+        <p>Khách hàng cần một nơi để tìm hiểu dầu nhớt và phụ gia trước khi hỏi mua.</p>
         <h4>Phần việc tôi phụ trách</h4>
-        <p>Tôi phụ trách quảng cáo Facebook và Google cho trang Dầu nhớt và phụ gia Torliko.</p>
+        <p>
+          Tôi tham gia xây dựng, chăm sóc fanpage và định hướng quảng cáo trên Facebook, Google cho Torliko.
+        </p>
         <h4>Doanh nghiệp nhận được gì?</h4>
-        <p>Chiến dịch trên Facebook và Google dành cho trang sản phẩm Torliko.</p>
+        <p>
+          Fanpage có nội dung giới thiệu sản phẩm để đội bán hàng sử dụng khi tư vấn cho khách đến từ quảng cáo.
+        </p>
         <div class="linkrow">
           <a
             class="textlink"
@@ -1725,12 +1968,17 @@
             <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
-        <a
-          class="btn primary"
-          href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20Torliko&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20Torliko%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
-          >Trao đổi dự án tương tự
-          <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 19 19 5M6 5h13v13" /></svg></a></template
+        <div class="connect">
+          <a class="btn primary" href="https://zalo.me/0866397978" rel="noopener noreferrer" target="_blank"
+            >Nhắn Zalo
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="textlink"
+            href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20Torliko&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20Torliko%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
+            >Gửi email
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a></div></template
       ><template id="tpl-thanh-loc"
         ><div class="detail-top">
           <span class="stamp thanh-loc" aria-hidden="true"
@@ -1747,13 +1995,15 @@
           </div>
         </div>
         <h4>Bối cảnh</h4>
-        <p>Với cùng một thương hiệu dầu nhớt, người mua cần nhận biết đúng nơi liên hệ khi muốn hỏi hàng.</p>
+        <p>Thành Lộc kinh doanh sản phẩm Torliko và cần một đầu mối riêng để khách liên hệ hỏi hàng.</p>
         <h4>Phần việc tôi phụ trách</h4>
-        <p>Tôi triển khai quảng cáo Facebook và Google cho trang Dầu nhớt và phụ gia Torliko Thành Lộc.</p>
+        <p>
+          Tôi tham gia xây dựng nội dung, chăm sóc fanpage Thành Lộc và triển khai quảng cáo Facebook, Google.
+        </p>
         <h4>Doanh nghiệp nhận được gì?</h4>
         <p>
-          Hoạt động quảng cáo riêng cho trang Thành Lộc trên Facebook và Google, tách biệt với các trang Torliko
-          khác.
+          Thành Lộc có kênh giới thiệu dầu nhớt và phụ gia riêng, cùng các chiến dịch đưa người quan tâm tới
+          đúng nơi tư vấn.
         </p>
         <div class="linkrow">
           <a
@@ -1765,12 +2015,17 @@
             <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
-        <a
-          class="btn primary"
-          href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20Torliko%20Th%C3%A0nh%20L%E1%BB%99c&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20Torliko%20Th%C3%A0nh%20L%E1%BB%99c%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
-          >Trao đổi dự án tương tự
-          <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 19 19 5M6 5h13v13" /></svg></a></template
+        <div class="connect">
+          <a class="btn primary" href="https://zalo.me/0866397978" rel="noopener noreferrer" target="_blank"
+            >Nhắn Zalo
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="textlink"
+            href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20Torliko%20Th%C3%A0nh%20L%E1%BB%99c&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20Torliko%20Th%C3%A0nh%20L%E1%BB%99c%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
+            >Gửi email
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a></div></template
       ><template id="tpl-ngoc-huyen"
         ><div class="detail-top">
           <span class="stamp ngoc-huyen" aria-hidden="true"
@@ -1787,15 +2042,18 @@
         </div>
         <h4>Bối cảnh</h4>
         <p>
-          Người đang tìm dầu nhớt có thể bắt đầu từ tên sản phẩm trên Google hoặc từ một bài giới thiệu trên
-          Facebook.
+          Ngọc Huyền cần giới thiệu các dòng dầu nhớt và phụ gia Torliko tới người đang tìm sản phẩm phù hợp với
+          xe.
         </p>
         <h4>Phần việc tôi phụ trách</h4>
-        <p>Tôi phụ trách quảng cáo Facebook và Google cho trang Dầu Nhớt &amp; Phụ Gia Torliko Ngọc Huyền.</p>
+        <p>
+          Tôi chăm sóc fanpage, định hướng nội dung giới thiệu sản phẩm và chạy quảng cáo Facebook, Google cho
+          trang Ngọc Huyền.
+        </p>
         <h4>Doanh nghiệp nhận được gì?</h4>
         <p>
-          Các chiến dịch dành riêng cho trang Torliko Ngọc Huyền trên cả hai kênh để giới thiệu dầu nhớt và phụ
-          gia.
+          Đội bán hàng có trang sản phẩm và kênh tiếp nhận các câu hỏi của khách dành riêng cho điểm bán Ngọc
+          Huyền.
         </p>
         <div class="linkrow">
           <a
@@ -1807,12 +2065,17 @@
             <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
-        <a
-          class="btn primary"
-          href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20Torliko%20Ng%E1%BB%8Dc%20Huy%E1%BB%81n&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20Torliko%20Ng%E1%BB%8Dc%20Huy%E1%BB%81n%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
-          >Trao đổi dự án tương tự
-          <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 19 19 5M6 5h13v13" /></svg></a></template
+        <div class="connect">
+          <a class="btn primary" href="https://zalo.me/0866397978" rel="noopener noreferrer" target="_blank"
+            >Nhắn Zalo
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="textlink"
+            href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20Torliko%20Ng%E1%BB%8Dc%20Huy%E1%BB%81n&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20Torliko%20Ng%E1%BB%8Dc%20Huy%E1%BB%81n%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
+            >Gửi email
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a></div></template
       ><template id="tpl-namduc"
         ><div class="detail-top">
           <span class="stamp namduc" aria-hidden="true"
@@ -1828,13 +2091,19 @@
           </div>
         </div>
         <h4>Bối cảnh</h4>
-        <p>Người đặt gia công kim loại tấm thường tìm xưởng có dịch vụ phù hợp với yêu cầu của bản vẽ.</p>
+        <p>
+          Nam Đức mới bắt đầu kinh doanh và cần một người đồng hành xây dựng hoạt động marketing theo từng giai
+          đoạn.
+        </p>
         <h4>Phần việc tôi phụ trách</h4>
-        <p>Tôi triển khai quảng cáo Facebook và Google cho dịch vụ gia công kim loại tấm của Nam Đức.</p>
+        <p>
+          Tôi nhận phụ trách marketing trọn gói. Ở giai đoạn đầu, tôi xây dựng fanpage, chuẩn bị hình ảnh giới
+          thiệu và cùng doanh nghiệp xác định những việc nên ưu tiên.
+        </p>
         <h4>Doanh nghiệp nhận được gì?</h4>
         <p>
-          Quảng cáo dịch vụ gia công kim loại tấm trên Facebook và Google để giới thiệu xưởng tới người tìm đơn
-          vị gia công.
+          Nam Đức đã có fanpage, bộ hình ảnh ban đầu và định hướng phát triển theo từng giai đoạn. Các hạng mục
+          tiếp theo sẽ được triển khai theo tiến độ của doanh nghiệp.
         </p>
         <div class="linkrow">
           <a
@@ -1846,12 +2115,17 @@
             <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
-        <a
-          class="btn primary"
-          href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20C%C6%A1%20kh%C3%AD%20Nam%20%C4%90%E1%BB%A9c&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20C%C6%A1%20kh%C3%AD%20Nam%20%C4%90%E1%BB%A9c%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
-          >Trao đổi dự án tương tự
-          <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 19 19 5M6 5h13v13" /></svg></a></template
+        <div class="connect">
+          <a class="btn primary" href="https://zalo.me/0866397978" rel="noopener noreferrer" target="_blank"
+            >Nhắn Zalo
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="textlink"
+            href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20C%C6%A1%20kh%C3%AD%20Nam%20%C4%90%E1%BB%A9c&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20C%C6%A1%20kh%C3%AD%20Nam%20%C4%90%E1%BB%A9c%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
+            >Gửi email
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a></div></template
       ><template id="tpl-artify"
         ><div class="detail-top">
           <span class="stamp artify" aria-hidden="true"
@@ -1864,14 +2138,18 @@
         </div>
         <h4>Bối cảnh</h4>
         <p>
-          Khách chọn tranh thường bắt đầu từ hình ảnh, sau đó mới cân nhắc mẫu nào hợp với không gian của mình.
+          Với tranh trang trí, khách thường muốn xem mẫu và hình dung tác phẩm trong không gian của mình trước
+          khi hỏi xưởng.
         </p>
         <h4>Phần việc tôi phụ trách</h4>
-        <p>Tôi chạy quảng cáo Facebook và Google cho các sản phẩm tranh trang trí của xưởng Artify.</p>
+        <p>
+          Tôi phụ trách xây dựng và chăm sóc fanpage Artify, định hướng nội dung giới thiệu mẫu tranh và chạy
+          quảng cáo Facebook, Google.
+        </p>
         <h4>Doanh nghiệp nhận được gì?</h4>
         <p>
-          Kênh giới thiệu sản phẩm của xưởng bằng quảng cáo Facebook và Google, từ lúc khách xem ý tưởng đến khi
-          tìm nơi mua tranh.
+          Xưởng có nơi trưng bày mẫu tranh trực tuyến và tiếp nhận yêu cầu tư vấn từ người quan tâm đến sản
+          phẩm.
         </p>
         <div class="linkrow">
           <a
@@ -1883,12 +2161,17 @@
             <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
-        <a
-          class="btn primary"
-          href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20Artify&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20Artify%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
-          >Trao đổi dự án tương tự
-          <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 19 19 5M6 5h13v13" /></svg></a></template
+        <div class="connect">
+          <a class="btn primary" href="https://zalo.me/0866397978" rel="noopener noreferrer" target="_blank"
+            >Nhắn Zalo
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="textlink"
+            href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20Artify&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20Artify%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
+            >Gửi email
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a></div></template
       ><template id="tpl-anloc"
         ><div class="detail-top">
           <span class="stamp anloc" aria-hidden="true"
@@ -1904,14 +2187,17 @@
           </div>
         </div>
         <h4>Bối cảnh</h4>
-        <p>Người mua nguyên liệu làm bánh thường tìm theo loại bột hoặc món bánh họ sắp làm.</p>
-        <h4>Phần việc tôi phụ trách</h4>
-        <p>Tôi phụ trách quảng cáo cho Kho Bột Làm Bánh An Lộc Phát trên Facebook và Google.</p>
-        <h4>Doanh nghiệp nhận được gì?</h4>
         <p>
-          Các chiến dịch giới thiệu kho nguyên liệu An Lộc Phát trên Facebook và Google, nơi người làm bánh tìm
-          ý tưởng và nguồn cung.
+          Khách hàng thường tìm nguyên liệu theo loại bánh mình muốn làm, trong khi kho có nhiều loại bột để lựa
+          chọn.
         </p>
+        <h4>Phần việc tôi phụ trách</h4>
+        <p>
+          Tôi tham gia phát triển và chăm sóc fanpage, định hướng nội dung và chạy quảng cáo Facebook, Google
+          cho An Lộc Phát.
+        </p>
+        <h4>Doanh nghiệp nhận được gì?</h4>
+        <p>Kho có kênh giới thiệu nguyên liệu và tiếp nhận câu hỏi về từng loại bột từ khách hàng tiềm năng.</p>
         <div class="linkrow">
           <a
             class="textlink"
@@ -1922,12 +2208,17 @@
             <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
-        <a
-          class="btn primary"
-          href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20An%20L%E1%BB%99c%20Ph%C3%A1t&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20An%20L%E1%BB%99c%20Ph%C3%A1t%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
-          >Trao đổi dự án tương tự
-          <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 19 19 5M6 5h13v13" /></svg></a></template
+        <div class="connect">
+          <a class="btn primary" href="https://zalo.me/0866397978" rel="noopener noreferrer" target="_blank"
+            >Nhắn Zalo
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="textlink"
+            href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20An%20L%E1%BB%99c%20Ph%C3%A1t&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20An%20L%E1%BB%99c%20Ph%C3%A1t%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
+            >Gửi email
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a></div></template
       ><template id="tpl-sunny"
         ><div class="detail-top">
           <span class="stamp sunny" aria-hidden="true"
@@ -1943,12 +2234,19 @@
           </div>
         </div>
         <h4>Bối cảnh</h4>
-        <p>Với dịch vụ tư vấn cá nhân, khách mới thường muốn tìm hiểu người tư vấn trước khi liên hệ.</p>
+        <p>
+          Những đợt quảng cáo trước mang về ít tin nhắn và lịch hẹn. Sunny Tarot cần một cách tiếp cận phù hợp
+          hơn với người đang cân nhắc đặt lịch.
+        </p>
         <h4>Phần việc tôi phụ trách</h4>
-        <p>Tôi triển khai quảng cáo cho Sunny Tarot trên hai kênh Facebook và Google.</p>
+        <p>
+          Tôi phụ trách quảng cáo Facebook, Google và định hướng nội dung cho trang. Sunny Tarot trực tiếp tư
+          vấn và xác nhận lịch với khách.
+        </p>
         <h4>Doanh nghiệp nhận được gì?</h4>
         <p>
-          Quảng cáo cho Sunny Tarot trên mạng xã hội và công cụ tìm kiếm để khách có thêm cách tìm hiểu dịch vụ.
+          Nhiều người chủ động nhắn tin hơn và một phần đã đặt lịch tư vấn. Tôi vẫn tiếp tục quản lý quảng cáo
+          cho Sunny Tarot.
         </p>
         <div class="linkrow">
           <a
@@ -1960,12 +2258,17 @@
             <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
-        <a
-          class="btn primary"
-          href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20Sunny%20Tarot&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20Sunny%20Tarot%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
-          >Trao đổi dự án tương tự
-          <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 19 19 5M6 5h13v13" /></svg></a></template
+        <div class="connect">
+          <a class="btn primary" href="https://zalo.me/0866397978" rel="noopener noreferrer" target="_blank"
+            >Nhắn Zalo
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="textlink"
+            href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20Sunny%20Tarot&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20Sunny%20Tarot%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
+            >Gửi email
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a></div></template
       ><template id="tpl-vuitet"
         ><div class="detail-top">
           <span class="stamp vuitet" aria-hidden="true"
@@ -1981,14 +2284,20 @@
           </div>
         </div>
         <h4>Bối cảnh</h4>
-        <p>Vào dịp Tết, khách thường tìm cửa hàng theo tên gọi hoặc số điểm bán.</p>
+        <p>
+          Cửa hàng số 28 sử dụng thương hiệu VuiTet và cần tiếp cận khách trong khoảng thời gian mua sắm tập
+          trung quanh dịp Tết.
+        </p>
         <h4>Phần việc tôi phụ trách</h4>
         <p>
-          Tôi phụ trách quảng cáo Facebook và Google cho Cửa hàng Pháo hoa số 28, trang sử dụng nhận diện
-          VuiTet.
+          Tôi tham gia xây dựng và chăm sóc fanpage, định hướng nội dung và triển khai quảng cáo Facebook,
+          Google theo mùa.
         </p>
         <h4>Doanh nghiệp nhận được gì?</h4>
-        <p>Quảng cáo Facebook và Google cho Cửa hàng số 28 dưới nhận diện VuiTet.</p>
+        <p>
+          Cửa hàng có kênh tiếp nhận khách hỏi mua trong mùa cao điểm. Tính chung hai thương hiệu VuiTet và Tết
+          Pháo Hoa, chiến dịch mùa Tết ghi nhận lợi nhuận gộp dương.
+        </p>
         <div class="linkrow">
           <a
             class="textlink"
@@ -1999,12 +2308,17 @@
             <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
-        <a
-          class="btn primary"
-          href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20VuiTet%20%C2%B7%20C%E1%BB%ADa%20h%C3%A0ng%20s%E1%BB%91%2028&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20VuiTet%20%C2%B7%20C%E1%BB%ADa%20h%C3%A0ng%20s%E1%BB%91%2028%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
-          >Trao đổi dự án tương tự
-          <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 19 19 5M6 5h13v13" /></svg></a></template
+        <div class="connect">
+          <a class="btn primary" href="https://zalo.me/0866397978" rel="noopener noreferrer" target="_blank"
+            >Nhắn Zalo
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="textlink"
+            href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20VuiTet%20%C2%B7%20C%E1%BB%ADa%20h%C3%A0ng%20s%E1%BB%91%2028&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20VuiTet%20%C2%B7%20C%E1%BB%ADa%20h%C3%A0ng%20s%E1%BB%91%2028%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
+            >Gửi email
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a></div></template
       ><template id="tpl-tet"
         ><div class="detail-top">
           <span class="stamp tet" aria-hidden="true"
@@ -2016,11 +2330,20 @@
           </div>
         </div>
         <h4>Bối cảnh</h4>
-        <p>Nhu cầu tìm hiểu sản phẩm theo mùa tập trung vào khoảng thời gian trước dịp lễ.</p>
+        <p>
+          Nhu cầu thay đổi nhanh trước và sau Tết. Trang cần duy trì thông tin phù hợp với từng giai đoạn mua
+          sắm.
+        </p>
         <h4>Phần việc tôi phụ trách</h4>
-        <p>Tôi triển khai quảng cáo trên Facebook và Google cho trang Tết Pháo Hoa.</p>
+        <p>
+          Tôi chăm sóc fanpage Tết Pháo Hoa và phụ trách định hướng quảng cáo Facebook, Google trong suốt mùa
+          bán hàng.
+        </p>
         <h4>Doanh nghiệp nhận được gì?</h4>
-        <p>Các chiến dịch trên Facebook và Google dành riêng cho trang Tết Pháo Hoa.</p>
+        <p>
+          Trang có nội dung và quảng cáo theo từng giai đoạn. Khi tổng kết chung với VuiTet, hai thương hiệu ghi
+          nhận lợi nhuận gộp dương cho cả mùa.
+        </p>
         <div class="linkrow">
           <a
             class="textlink"
@@ -2031,12 +2354,17 @@
             <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
-        <a
-          class="btn primary"
-          href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20T%E1%BA%BFt%20Ph%C3%A1o%20Hoa&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20T%E1%BA%BFt%20Ph%C3%A1o%20Hoa%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
-          >Trao đổi dự án tương tự
-          <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 19 19 5M6 5h13v13" /></svg></a
+        <div class="connect">
+          <a class="btn primary" href="https://zalo.me/0866397978" rel="noopener noreferrer" target="_blank"
+            >Nhắn Zalo
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="textlink"
+            href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20T%E1%BA%BFt%20Ph%C3%A1o%20Hoa&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20T%E1%BA%BFt%20Ph%C3%A1o%20Hoa%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
+            >Gửi email
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a></div
       ></template>
       <section id="dich-vu" class="services space" aria-labelledby="services-title">
         <span class="anchor" id="skills"></span>
@@ -2203,13 +2531,23 @@
                       cần làm tiếp.
                     </p>
                   </div>
-                  <a
-                    class="btn primary"
-                    href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Marketing%20tr%E1%BB%8Dn%20g%C3%B3i"
-                    >Trao đổi với Sơn
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M5 19 19 5M6 5h13v13" /></svg
-                  ></a>
+                  <div class="connect">
+                    <a
+                      class="btn primary"
+                      href="https://zalo.me/0866397978"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                      >Nhắn Zalo
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg></a
+                    ><a
+                      class="textlink"
+                      href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Marketing%20tr%E1%BB%8Dn%20g%C3%B3i"
+                      >Gửi email
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg
+                    ></a>
+                  </div>
                 </article>
                 <article id="offer-1" class="offer">
                   <h3>Chiến lược marketing</h3>
@@ -2229,13 +2567,23 @@
                       lại hiệu quả.
                     </p>
                   </div>
-                  <a
-                    class="btn primary"
-                    href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Chi%E1%BA%BFn%20l%C6%B0%E1%BB%A3c%20marketing"
-                    >Trao đổi với Sơn
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M5 19 19 5M6 5h13v13" /></svg
-                  ></a>
+                  <div class="connect">
+                    <a
+                      class="btn primary"
+                      href="https://zalo.me/0866397978"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                      >Nhắn Zalo
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg></a
+                    ><a
+                      class="textlink"
+                      href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Chi%E1%BA%BFn%20l%C6%B0%E1%BB%A3c%20marketing"
+                      >Gửi email
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg
+                    ></a>
+                  </div>
                 </article>
                 <article id="offer-2" class="offer">
                   <h3>Nội dung &amp; mạng xã hội</h3>
@@ -2252,13 +2600,23 @@
                     <h4>Bạn nhận được gì?</h4>
                     <p>Lịch đăng, nội dung đã biên tập và bộ câu trả lời cho những câu hỏi khách thường gửi.</p>
                   </div>
-                  <a
-                    class="btn primary"
-                    href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20N%E1%BB%99i%20dung%20%26%20m%E1%BA%A1ng%20x%C3%A3%20h%E1%BB%99i"
-                    >Trao đổi với Sơn
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M5 19 19 5M6 5h13v13" /></svg
-                  ></a>
+                  <div class="connect">
+                    <a
+                      class="btn primary"
+                      href="https://zalo.me/0866397978"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                      >Nhắn Zalo
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg></a
+                    ><a
+                      class="textlink"
+                      href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20N%E1%BB%99i%20dung%20%26%20m%E1%BA%A1ng%20x%C3%A3%20h%E1%BB%99i"
+                      >Gửi email
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg
+                    ></a>
+                  </div>
                 </article>
                 <article id="offer-3" class="offer">
                   <h3>Thiết kế &amp; video ngắn</h3>
@@ -2278,13 +2636,23 @@
                       quảng cáo.
                     </p>
                   </div>
-                  <a
-                    class="btn primary"
-                    href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Thi%E1%BA%BFt%20k%E1%BA%BF%20%26%20video%20ng%E1%BA%AFn"
-                    >Trao đổi với Sơn
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M5 19 19 5M6 5h13v13" /></svg
-                  ></a>
+                  <div class="connect">
+                    <a
+                      class="btn primary"
+                      href="https://zalo.me/0866397978"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                      >Nhắn Zalo
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg></a
+                    ><a
+                      class="textlink"
+                      href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Thi%E1%BA%BFt%20k%E1%BA%BF%20%26%20video%20ng%E1%BA%AFn"
+                      >Gửi email
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg
+                    ></a>
+                  </div>
                 </article>
                 <article id="offer-4" class="offer">
                   <h3>Quảng cáo Facebook &amp; Google</h3>
@@ -2304,13 +2672,23 @@
                       dừng nhóm quảng cáo nào.
                     </p>
                   </div>
-                  <a
-                    class="btn primary"
-                    href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Qu%E1%BA%A3ng%20c%C3%A1o%20Facebook%20%26%20Google"
-                    >Trao đổi với Sơn
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M5 19 19 5M6 5h13v13" /></svg
-                  ></a>
+                  <div class="connect">
+                    <a
+                      class="btn primary"
+                      href="https://zalo.me/0866397978"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                      >Nhắn Zalo
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg></a
+                    ><a
+                      class="textlink"
+                      href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Qu%E1%BA%A3ng%20c%C3%A1o%20Facebook%20%26%20Google"
+                      >Gửi email
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg
+                    ></a>
+                  </div>
                 </article>
                 <article id="offer-5" class="offer">
                   <h3>Xây dựng &amp; vận hành gian hàng</h3>
@@ -2330,13 +2708,23 @@
                       đợt bán hàng.
                     </p>
                   </div>
-                  <a
-                    class="btn primary"
-                    href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20X%C3%A2y%20d%E1%BB%B1ng%20%26%20v%E1%BA%ADn%20h%C3%A0nh%20gian%20h%C3%A0ng"
-                    >Trao đổi với Sơn
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M5 19 19 5M6 5h13v13" /></svg
-                  ></a>
+                  <div class="connect">
+                    <a
+                      class="btn primary"
+                      href="https://zalo.me/0866397978"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                      >Nhắn Zalo
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg></a
+                    ><a
+                      class="textlink"
+                      href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20X%C3%A2y%20d%E1%BB%B1ng%20%26%20v%E1%BA%ADn%20h%C3%A0nh%20gian%20h%C3%A0ng"
+                      >Gửi email
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg
+                    ></a>
+                  </div>
                 </article>
                 <article id="offer-6" class="offer">
                   <h3>Website &amp; trang đích</h3>
@@ -2356,13 +2744,23 @@
                       liên hệ rõ ràng.
                     </p>
                   </div>
-                  <a
-                    class="btn primary"
-                    href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Website%20%26%20trang%20%C4%91%C3%ADch"
-                    >Trao đổi với Sơn
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M5 19 19 5M6 5h13v13" /></svg
-                  ></a>
+                  <div class="connect">
+                    <a
+                      class="btn primary"
+                      href="https://zalo.me/0866397978"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                      >Nhắn Zalo
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg></a
+                    ><a
+                      class="textlink"
+                      href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Website%20%26%20trang%20%C4%91%C3%ADch"
+                      >Gửi email
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg
+                    ></a>
+                  </div>
                 </article>
                 <article id="offer-7" class="offer">
                   <h3>SEO &amp; xây dựng backlink</h3>
@@ -2382,13 +2780,23 @@
                       động SEO Off-Page.
                     </p>
                   </div>
-                  <a
-                    class="btn primary"
-                    href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20SEO%20%26%20x%C3%A2y%20d%E1%BB%B1ng%20backlink"
-                    >Trao đổi với Sơn
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M5 19 19 5M6 5h13v13" /></svg
-                  ></a>
+                  <div class="connect">
+                    <a
+                      class="btn primary"
+                      href="https://zalo.me/0866397978"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                      >Nhắn Zalo
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg></a
+                    ><a
+                      class="textlink"
+                      href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20SEO%20%26%20x%C3%A2y%20d%E1%BB%B1ng%20backlink"
+                      >Gửi email
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg
+                    ></a>
+                  </div>
                 </article>
                 <article id="offer-8" class="offer">
                   <h3>Đo lường &amp; tối ưu</h3>
@@ -2408,13 +2816,23 @@
                       thứ tự ưu tiên.
                     </p>
                   </div>
-                  <a
-                    class="btn primary"
-                    href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20%C4%90o%20l%C6%B0%E1%BB%9Dng%20%26%20t%E1%BB%91i%20%C6%B0u"
-                    >Trao đổi với Sơn
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M5 19 19 5M6 5h13v13" /></svg
-                  ></a>
+                  <div class="connect">
+                    <a
+                      class="btn primary"
+                      href="https://zalo.me/0866397978"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                      >Nhắn Zalo
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg></a
+                    ><a
+                      class="textlink"
+                      href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20%C4%90o%20l%C6%B0%E1%BB%9Dng%20%26%20t%E1%BB%91i%20%C6%B0u"
+                      >Gửi email
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg
+                    ></a>
+                  </div>
                 </article>
               </div>
             </div>
@@ -2451,13 +2869,29 @@
                     Trang giới thiệu từng loại phòng, mẫu quảng cáo tương ứng và mẫu tin nhắn nhận thông tin đặt
                     phòng cho lễ tân.
                   </p>
-                  <a
-                    class="btn primary"
-                    href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Marketing%20ng%C3%A0nh%20Kh%C3%A1ch%20s%E1%BA%A1n"
-                    >Trao đổi về ngành của bạn
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M5 19 19 5M6 5h13v13" /></svg
-                  ></a>
+                  <button type="button" class="case-jump textlink" data-open="pynt" aria-haspopup="dialog">
+                    Xem dự án PYNT Hotel
+                    <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 19 19 5M6 5h13v13" />
+                    </svg>
+                  </button>
+                  <div class="connect">
+                    <a
+                      class="btn primary"
+                      href="https://zalo.me/0866397978"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                      >Nhắn Zalo
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg></a
+                    ><a
+                      class="textlink"
+                      href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Marketing%20ng%C3%A0nh%20Kh%C3%A1ch%20s%E1%BA%A1n"
+                      >Gửi email
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg
+                    ></a>
+                  </div>
                 </div>
               </details>
               <details class="sector">
@@ -2484,13 +2918,29 @@
                     Bộ video giải thích dịch vụ, nội dung quảng cáo và kịch bản tư vấn giúp lễ tân xác nhận nhu
                     cầu, ngày và giờ hẹn.
                   </p>
-                  <a
-                    class="btn primary"
-                    href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Marketing%20ng%C3%A0nh%20Spa%20%26%20l%C3%A0m%20%C4%91%E1%BA%B9p"
-                    >Trao đổi về ngành của bạn
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M5 19 19 5M6 5h13v13" /></svg
-                  ></a>
+                  <button type="button" class="case-jump textlink" data-open="gskin" aria-haspopup="dialog">
+                    Xem dự án G Skin Spa
+                    <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 19 19 5M6 5h13v13" />
+                    </svg>
+                  </button>
+                  <div class="connect">
+                    <a
+                      class="btn primary"
+                      href="https://zalo.me/0866397978"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                      >Nhắn Zalo
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg></a
+                    ><a
+                      class="textlink"
+                      href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Marketing%20ng%C3%A0nh%20Spa%20%26%20l%C3%A0m%20%C4%91%E1%BA%B9p"
+                      >Gửi email
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg
+                    ></a>
+                  </div>
                 </div>
               </details>
               <details class="sector">
@@ -2517,13 +2967,29 @@
                     Sơ đồ nội dung theo nhu cầu học, trang khóa học có hướng dẫn đăng ký tư vấn và danh sách
                     backlink để theo dõi.
                   </p>
-                  <a
-                    class="btn primary"
-                    href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Marketing%20ng%C3%A0nh%20Gi%C3%A1o%20d%E1%BB%A5c"
-                    >Trao đổi về ngành của bạn
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M5 19 19 5M6 5h13v13" /></svg
-                  ></a>
+                  <button type="button" class="case-jump textlink" data-open="yola" aria-haspopup="dialog">
+                    Xem dự án YOLA
+                    <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 19 19 5M6 5h13v13" />
+                    </svg>
+                  </button>
+                  <div class="connect">
+                    <a
+                      class="btn primary"
+                      href="https://zalo.me/0866397978"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                      >Nhắn Zalo
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg></a
+                    ><a
+                      class="textlink"
+                      href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Marketing%20ng%C3%A0nh%20Gi%C3%A1o%20d%E1%BB%A5c"
+                      >Gửi email
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg
+                    ></a>
+                  </div>
                 </div>
               </details>
               <details class="sector">
@@ -2550,13 +3016,29 @@
                     Các bài viết và kịch bản video theo tình huống sử dụng. Đội kinh doanh có tài liệu phù hợp
                     để gửi trước buổi giới thiệu phần mềm.
                   </p>
-                  <a
-                    class="btn primary"
-                    href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Marketing%20ng%C3%A0nh%20Ph%E1%BA%A7n%20m%E1%BB%81m%20doanh%20nghi%E1%BB%87p"
-                    >Trao đổi về ngành của bạn
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M5 19 19 5M6 5h13v13" /></svg
-                  ></a>
+                  <button type="button" class="case-jump textlink" data-open="asoft" aria-haspopup="dialog">
+                    Xem dự án ASOFT
+                    <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 19 19 5M6 5h13v13" />
+                    </svg>
+                  </button>
+                  <div class="connect">
+                    <a
+                      class="btn primary"
+                      href="https://zalo.me/0866397978"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                      >Nhắn Zalo
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg></a
+                    ><a
+                      class="textlink"
+                      href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Marketing%20ng%C3%A0nh%20Ph%E1%BA%A7n%20m%E1%BB%81m%20doanh%20nghi%E1%BB%87p"
+                      >Gửi email
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg
+                    ></a>
+                  </div>
                 </div>
               </details>
               <details class="sector">
@@ -2583,13 +3065,29 @@
                     Trang tiếp nhận yêu cầu in mẫu, danh mục vật liệu trên sàn và bộ mô tả sản phẩm để khách tự
                     đối chiếu trước khi đặt.
                   </p>
-                  <a
-                    class="btn primary"
-                    href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Marketing%20ng%C3%A0nh%20In%20%26%20qu%C3%A9t%203D"
-                    >Trao đổi về ngành của bạn
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M5 19 19 5M6 5h13v13" /></svg
-                  ></a>
+                  <button type="button" class="case-jump textlink" data-open="core" aria-haspopup="dialog">
+                    Xem dự án 3D CORETECH
+                    <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 19 19 5M6 5h13v13" />
+                    </svg>
+                  </button>
+                  <div class="connect">
+                    <a
+                      class="btn primary"
+                      href="https://zalo.me/0866397978"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                      >Nhắn Zalo
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg></a
+                    ><a
+                      class="textlink"
+                      href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Marketing%20ng%C3%A0nh%20In%20%26%20qu%C3%A9t%203D"
+                      >Gửi email
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg
+                    ></a>
+                  </div>
                 </div>
               </details>
               <details class="sector">
@@ -2616,13 +3114,29 @@
                     Danh mục có thể tra cứu, trang nhận bản vẽ và mẫu yêu cầu báo giá để đội kinh doanh có đủ dữ
                     liệu chuyển cho kỹ thuật.
                   </p>
-                  <a
-                    class="btn primary"
-                    href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Marketing%20ng%C3%A0nh%20Th%C3%A9p%20%26%20c%C6%A1%20kh%C3%AD"
-                    >Trao đổi về ngành của bạn
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M5 19 19 5M6 5h13v13" /></svg
-                  ></a>
+                  <button type="button" class="case-jump textlink" data-open="clc" aria-haspopup="dialog">
+                    Xem dự án Thép Nhật CLC
+                    <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 19 19 5M6 5h13v13" />
+                    </svg>
+                  </button>
+                  <div class="connect">
+                    <a
+                      class="btn primary"
+                      href="https://zalo.me/0866397978"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                      >Nhắn Zalo
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg></a
+                    ><a
+                      class="textlink"
+                      href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Marketing%20ng%C3%A0nh%20Th%C3%A9p%20%26%20c%C6%A1%20kh%C3%AD"
+                      >Gửi email
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg
+                    ></a>
+                  </div>
                 </div>
               </details>
               <details class="sector">
@@ -2649,13 +3163,29 @@
                     Bộ nội dung sản phẩm, hai hướng quảng cáo và mẫu câu hỏi giúp nhân viên phân biệt nhu cầu
                     mua lẻ với nhập hàng.
                   </p>
-                  <a
-                    class="btn primary"
-                    href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Marketing%20ng%C3%A0nh%20D%E1%BA%A7u%20nh%E1%BB%9Bt%20%26%20ph%E1%BB%A5%20gia"
-                    >Trao đổi về ngành của bạn
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M5 19 19 5M6 5h13v13" /></svg
-                  ></a>
+                  <button type="button" class="case-jump textlink" data-open="hino" aria-haspopup="dialog">
+                    Xem dự án Hino Gold Việt Nam
+                    <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 19 19 5M6 5h13v13" />
+                    </svg>
+                  </button>
+                  <div class="connect">
+                    <a
+                      class="btn primary"
+                      href="https://zalo.me/0866397978"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                      >Nhắn Zalo
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg></a
+                    ><a
+                      class="textlink"
+                      href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Marketing%20ng%C3%A0nh%20D%E1%BA%A7u%20nh%E1%BB%9Bt%20%26%20ph%E1%BB%A5%20gia"
+                      >Gửi email
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg
+                    ></a>
+                  </div>
                 </div>
               </details>
               <details class="sector">
@@ -2682,13 +3212,29 @@
                     Trang sản phẩm có thông tin nhất quán với bao bì, bộ ảnh và video để dùng trên mạng xã hội
                     hoặc gửi khi tư vấn.
                   </p>
-                  <a
-                    class="btn primary"
-                    href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Marketing%20ng%C3%A0nh%20H%E1%BB%93ng%20s%C3%A2m%20%26%20th%E1%BB%B1c%20ph%E1%BA%A9m"
-                    >Trao đổi về ngành của bạn
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M5 19 19 5M6 5h13v13" /></svg
-                  ></a>
+                  <button type="button" class="case-jump textlink" data-open="kgs" aria-haspopup="dialog">
+                    Xem dự án Thiên An Phát · KGS
+                    <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 19 19 5M6 5h13v13" />
+                    </svg>
+                  </button>
+                  <div class="connect">
+                    <a
+                      class="btn primary"
+                      href="https://zalo.me/0866397978"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                      >Nhắn Zalo
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg></a
+                    ><a
+                      class="textlink"
+                      href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Marketing%20ng%C3%A0nh%20H%E1%BB%93ng%20s%C3%A2m%20%26%20th%E1%BB%B1c%20ph%E1%BA%A9m"
+                      >Gửi email
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg
+                    ></a>
+                  </div>
                 </div>
               </details>
               <details class="sector">
@@ -2715,13 +3261,29 @@
                     Bộ mẫu theo từng phòng, quảng cáo theo phong cách và mẫu tin nhắn lấy kích thước để xưởng tư
                     vấn đúng khổ tranh.
                   </p>
-                  <a
-                    class="btn primary"
-                    href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Marketing%20ng%C3%A0nh%20Tranh%20%26%20trang%20tr%C3%AD"
-                    >Trao đổi về ngành của bạn
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M5 19 19 5M6 5h13v13" /></svg
-                  ></a>
+                  <button type="button" class="case-jump textlink" data-open="artify" aria-haspopup="dialog">
+                    Xem dự án Artify
+                    <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 19 19 5M6 5h13v13" />
+                    </svg>
+                  </button>
+                  <div class="connect">
+                    <a
+                      class="btn primary"
+                      href="https://zalo.me/0866397978"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                      >Nhắn Zalo
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg></a
+                    ><a
+                      class="textlink"
+                      href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Marketing%20ng%C3%A0nh%20Tranh%20%26%20trang%20tr%C3%AD"
+                      >Gửi email
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg
+                    ></a>
+                  </div>
                 </div>
               </details>
               <details class="sector">
@@ -2748,13 +3310,29 @@
                     Danh mục theo mục đích sử dụng, hai nhóm quảng cáo và mẫu tiếp nhận nhu cầu đặt hàng theo
                     khối lượng.
                   </p>
-                  <a
-                    class="btn primary"
-                    href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Marketing%20ng%C3%A0nh%20Nguy%C3%AAn%20li%E1%BB%87u%20l%C3%A0m%20b%C3%A1nh"
-                    >Trao đổi về ngành của bạn
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M5 19 19 5M6 5h13v13" /></svg
-                  ></a>
+                  <button type="button" class="case-jump textlink" data-open="anloc" aria-haspopup="dialog">
+                    Xem dự án An Lộc Phát
+                    <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 19 19 5M6 5h13v13" />
+                    </svg>
+                  </button>
+                  <div class="connect">
+                    <a
+                      class="btn primary"
+                      href="https://zalo.me/0866397978"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                      >Nhắn Zalo
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg></a
+                    ><a
+                      class="textlink"
+                      href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Marketing%20ng%C3%A0nh%20Nguy%C3%AAn%20li%E1%BB%87u%20l%C3%A0m%20b%C3%A1nh"
+                      >Gửi email
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg
+                    ></a>
+                  </div>
                 </div>
               </details>
               <details class="sector">
@@ -2781,13 +3359,29 @@
                     Trang giới thiệu các hình thức tư vấn, nội dung giải đáp và mẫu xác nhận lịch hẹn mà không
                     cần khách chia sẻ câu chuyện ở bình luận công khai.
                   </p>
-                  <a
-                    class="btn primary"
-                    href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Marketing%20ng%C3%A0nh%20Tarot%20%26%20t%C6%B0%20v%E1%BA%A5n%20c%C3%A1%20nh%C3%A2n"
-                    >Trao đổi về ngành của bạn
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M5 19 19 5M6 5h13v13" /></svg
-                  ></a>
+                  <button type="button" class="case-jump textlink" data-open="sunny" aria-haspopup="dialog">
+                    Xem dự án Sunny Tarot
+                    <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 19 19 5M6 5h13v13" />
+                    </svg>
+                  </button>
+                  <div class="connect">
+                    <a
+                      class="btn primary"
+                      href="https://zalo.me/0866397978"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                      >Nhắn Zalo
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg></a
+                    ><a
+                      class="textlink"
+                      href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Marketing%20ng%C3%A0nh%20Tarot%20%26%20t%C6%B0%20v%E1%BA%A5n%20c%C3%A1%20nh%C3%A2n"
+                      >Gửi email
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg
+                    ></a>
+                  </div>
                 </div>
               </details>
               <details class="sector">
@@ -2814,17 +3408,157 @@
                     Lịch truyền thông theo giai đoạn, bộ bài đăng theo điểm bán và mẫu phản hồi để đội cửa hàng
                     dùng trong ngày cao điểm.
                   </p>
-                  <a
-                    class="btn primary"
-                    href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Marketing%20ng%C3%A0nh%20B%C3%A1n%20l%E1%BA%BB%20theo%20m%C3%B9a"
-                    >Trao đổi về ngành của bạn
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M5 19 19 5M6 5h13v13" /></svg
-                  ></a>
+                  <button type="button" class="case-jump textlink" data-open="vuitet" aria-haspopup="dialog">
+                    Xem dự án VuiTet · Cửa hàng số 28
+                    <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 19 19 5M6 5h13v13" />
+                    </svg>
+                  </button>
+                  <div class="connect">
+                    <a
+                      class="btn primary"
+                      href="https://zalo.me/0866397978"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                      >Nhắn Zalo
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg></a
+                    ><a
+                      class="textlink"
+                      href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Marketing%20ng%C3%A0nh%20B%C3%A1n%20l%E1%BA%BB%20theo%20m%C3%B9a"
+                      >Gửi email
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg
+                    ></a>
+                  </div>
+                </div>
+              </details>
+              <details class="sector">
+                <summary>
+                  Logistics<svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" />
+                  </svg>
+                </summary>
+                <div class="scenario">
+                  <div class="eyebrow">Tình huống minh họa</div>
+                  <h3>Logistics</h3>
+                  <h4>Bối cảnh</h4>
+                  <p>
+                    Khách tìm đơn vị vận chuyển theo tuyến đường và loại hàng. Website chỉ giới thiệu công ty
+                    nên họ khó biết đơn vị có nhận lô hàng của mình hay không.
+                  </p>
+                  <h4>Cách tôi triển khai</h4>
+                  <p>
+                    Tôi nhóm từ khóa theo tuyến và dịch vụ, chỉnh tiêu đề và nội dung từng trang, rồi đặt hướng
+                    dẫn yêu cầu báo giá ngay cạnh thông tin vận chuyển.
+                  </p>
+                  <h4>Bạn nhận được gì?</h4>
+                  <p>
+                    Các trang dịch vụ được tối ưu cho tìm kiếm và mẫu yêu cầu báo giá có sẵn điểm đi, điểm đến,
+                    loại hàng và thời gian dự kiến để đội kinh doanh tư vấn.
+                  </p>
+                  <button
+                    type="button"
+                    class="case-jump textlink"
+                    data-open="ngoc-phuoc"
+                    aria-haspopup="dialog"
+                  >
+                    Xem dự án Ngọc Phước Logistics
+                    <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 19 19 5M6 5h13v13" />
+                    </svg>
+                  </button>
+                  <div class="connect">
+                    <a
+                      class="btn primary"
+                      href="https://zalo.me/0866397978"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                      >Nhắn Zalo
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg></a
+                    ><a
+                      class="textlink"
+                      href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20Marketing%20ng%C3%A0nh%20Logistics"
+                      >Gửi email
+                      <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M6 5h13v13" /></svg
+                    ></a>
+                  </div>
                 </div>
               </details>
             </div>
           </section>
+        </div>
+      </section>
+      <section id="phan-hoi" class="voices wrap space" aria-labelledby="voices-title">
+        <div class="voices-intro">
+          <div class="eyebrow">Phản hồi khách hàng</div>
+          <h2 id="voices-title">Khách nhắn gì sau khi chạy quảng cáo<span class="period">?</span></h2>
+          <p>
+            Thấy tin nhắn về đều, tôi vẫn hỏi thêm khách có mua hàng hay đặt lịch không. Đây là những chia sẻ và
+            góp ý tôi nhận được qua Zalo.
+          </p>
+          <div class="topics" role="group" aria-label="Chọn phản hồi">
+            <button type="button" aria-controls="chat-sales" aria-pressed="true">Chốt khách và báo cáo</button>
+            <button type="button" aria-controls="chat-quality" aria-pressed="false">Chất lượng tin nhắn</button>
+            <button type="button" aria-controls="chat-booking" aria-pressed="false">
+              Sau khi khách đặt lịch
+            </button>
+            <button type="button" aria-controls="chat-budget" aria-pressed="false">Chi phí quảng cáo</button>
+          </div>
+        </div>
+        <div class="voice-display">
+          <div class="chat-images" aria-live="polite">
+            <figure id="chat-sales">
+              <img
+                loading="lazy"
+                decoding="async"
+                width="944"
+                height="728"
+                src="assets/portfolio/fast/feedback/minh-bach.jpg"
+                alt="Khách cho biết chốt khách thuận lợi và đánh giá cao sự minh bạch, đồng thời nhắc Sơn đôi lúc quên gửi báo cáo."
+              />
+            </figure>
+            <figure id="chat-quality">
+              <img
+                loading="lazy"
+                decoding="async"
+                width="912"
+                height="600"
+                src="assets/portfolio/fast/feedback/tu-van.jpg"
+                alt="Khách nhận xét chất lượng khách ổn nhưng vẫn còn tin nhắn không có nhu cầu mua và đề nghị tối ưu thêm."
+              />
+            </figure>
+            <figure id="chat-booking">
+              <img
+                loading="lazy"
+                decoding="async"
+                width="660"
+                height="432"
+                src="assets/portfolio/fast/feedback/lich-hen.jpg"
+                alt="Khách nhắn đã lấy lại vốn trong ngày."
+              />
+            </figure>
+            <figure id="chat-budget">
+              <img
+                loading="lazy"
+                decoding="async"
+                width="960"
+                height="384"
+                src="assets/portfolio/fast/feedback/quang-cao.jpg"
+                alt="Khách chia sẻ nếu có thêm vài khách như vậy thì đủ tiền chạy quảng cáo cả tháng."
+              />
+            </figure>
+          </div>
+          <div class="voice-tools">
+            <span>Trích tin nhắn đã ẩn danh</span>
+            <button type="button" class="enlarge textlink" aria-haspopup="dialog">
+              Xem ảnh<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6" />
+              </svg>
+            </button>
+          </div>
         </div>
       </section>
       <section id="gioi-thieu" class="about space wrap split">
@@ -2836,16 +3570,21 @@
         </div>
         <div class="story">
           <p>
-            Tôi làm digital marketing tại TP. Hồ Chí Minh. Từng trực tiếp tư vấn khách hàng, tôi thường bắt đầu
-            một dự án bằng những câu hỏi mà đội bán hàng nghe mỗi ngày.
+            Tôi làm digital marketing tại TP. Hồ Chí Minh. Tôi nhận dự án của cả hộ kinh doanh, công ty mới khởi
+            nghiệp và doanh nghiệp đã có đội marketing riêng.
           </p>
           <p>
-            Với khách cần in 3D, tôi xây trang dịch vụ để họ tìm hiểu trước khi hỏi báo giá. Với người mua nhựa
-            in trên Shopee, tôi tập trung vào danh mục, hình ảnh và mô tả để họ chọn đúng sản phẩm.
+            Có nơi cần tôi làm từ những bước đầu tiên, như khi xây dựng đội marketing tại 3D CORETECH. Có nơi
+            chỉ cần tôi tiếp quản quảng cáo để lễ tân bớt mất thời gian với những tin nhắn không liên quan đến
+            đặt phòng.
           </p>
           <p>
-            Tôi có thể trực tiếp triển khai từng kênh hoặc cùng đội ngũ của bạn lên kế hoạch, sản xuất nội dung
-            và theo sát các yêu cầu tư vấn.
+            Tôi thích bắt đầu bằng một câu hỏi đơn giản. Nếu ngày mai có khách nhắn đến, bạn muốn họ hỏi điều
+            gì? Câu trả lời giúp tôi hiểu bạn đang cần bán gì và nên bắt đầu từ đâu.
+          </p>
+          <p>
+            Mỗi dự án cho tôi một cơ hội thử sức. Khi việc kinh doanh của bạn tốt lên, chúng ta có lý do để tiếp
+            tục làm việc cùng nhau.
           </p>
         </div>
       </section>
@@ -2857,8 +3596,12 @@
         <h2>Cùng trao đổi <em>về dự án của bạn.</em></h2>
         <p>Hãy kể cho tôi về sản phẩm và nhóm khách hàng bạn muốn tiếp cận.</p>
         <div class="actions">
-          <a
-            class="btn primary"
+          <a class="btn primary" href="https://zalo.me/0866397978" rel="noopener noreferrer" target="_blank"
+            >Nhắn Zalo
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="btn outline"
             href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20marketing&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20marketing.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
             ><svg class="icon i-mail" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M2 5h20v14H2zM2 6l10 7 10-7" />

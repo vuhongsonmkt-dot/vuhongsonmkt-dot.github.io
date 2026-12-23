@@ -60,7 +60,8 @@
     const template = document.getElementById("tpl-" + trigger.dataset.open);
     content.replaceChildren(template.content.cloneNode(true));
     content.querySelectorAll("img").forEach((img) => (img.loading = "eager"));
-    dialog.showModal();
+    if (dialog.open) dialog.querySelector(".modal-close").focus({ preventScroll: true });
+    else dialog.showModal();
     dialog.scrollTop = 0;
   });
   dialog.querySelector(".modal-close").addEventListener("click", () => dialog.close());
@@ -118,6 +119,107 @@
       if (!brands.classList.contains("paused")) marquee.scrollLeft = 0;
     }
   });
+  // Seek within the native CSS loop. Vertical gestures still scroll the page.
+  let drag = null,
+    skipClick = false;
+  marquee.addEventListener("pointerdown", (e) => {
+    if (!e.isPrimary || e.button !== 0 || drag) return;
+    skipClick = false;
+    brands.classList.add("dragging");
+    const loop = belt.getAnimations?.().find((a) => a.animationName === "roll");
+    drag = {
+      id: e.pointerId,
+      x: e.clientX,
+      y: e.clientY,
+      loop,
+      start: loop?.currentTime || 0,
+      duration: loop?.effect.getTiming().duration,
+      width: row.getBoundingClientRect().width,
+      scroll: marquee.scrollLeft,
+    };
+  });
+  function endDrag(e) {
+    if (!drag || (e.pointerId != null && drag.id !== e.pointerId)) return;
+    drag = null;
+    brands.classList.remove("dragging");
+  }
+  window.addEventListener(
+    "pointermove",
+    (e) => {
+      if (!drag || drag.id !== e.pointerId) return;
+      const dx = e.clientX - drag.x;
+      if (!skipClick) {
+        if (Math.abs(dx) < 6) return;
+        if (Math.abs(e.clientY - drag.y) > Math.abs(dx)) return endDrag(e);
+        skipClick = true;
+        marquee.setPointerCapture(e.pointerId);
+      }
+      if (drag.loop) {
+        const t = drag.start - (dx * drag.duration) / drag.width;
+        drag.loop.currentTime = ((t % drag.duration) + drag.duration) % drag.duration;
+      } else {
+        marquee.scrollLeft = drag.scroll - dx;
+      }
+    },
+    { passive: true },
+  );
+  ["pointerup", "pointercancel", "blur"].forEach((name) => window.addEventListener(name, endDrag));
+  marquee.addEventListener("lostpointercapture", (e) => {
+    if (e.target === marquee) endDrag(e);
+  });
+  marquee.addEventListener(
+    "click",
+    (e) => {
+      if (skipClick && e.detail) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    },
+    true,
+  );
+  const topics = [...document.querySelectorAll(".topics button")];
+  const chats = topics.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
+  let selectedChat = 0;
+  function showChat(i) {
+    selectedChat = i;
+    topics.forEach((button, j) => {
+      button.setAttribute("aria-pressed", String(i === j));
+      chats[j].hidden = i !== j;
+    });
+  }
+  showChat(0);
+  topics.forEach((button, i) =>
+    button.addEventListener("click", () => {
+      showChat(i);
+      if (!reduced.matches)
+        chats[i].animate?.(
+          [
+            { opacity: 0.3, transform: "translateY(6px)" },
+            { opacity: 1, transform: "none" },
+          ],
+          { duration: 220 },
+        );
+    }),
+  );
+  document.querySelector(".enlarge").addEventListener("click", () => {
+    const box = document.createElement("div");
+    box.className = "chat-zoom";
+    const heading = document.createElement("h2");
+    heading.id = "modal-title";
+    heading.textContent = topics[selectedChat].textContent;
+    const img = chats[selectedChat].querySelector("img").cloneNode();
+    img.loading = "eager";
+    img.removeAttribute("width");
+    img.removeAttribute("height");
+    box.append(heading, img);
+    content.replaceChildren(box);
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  });
+  document.querySelector(".chat-images").addEventListener("click", (event) => {
+    if (event.target.matches("img")) document.querySelector(".enlarge").click();
+  });
+
   // Keep the labels in place while the dial points to the current service.
   const dial = document.querySelector(".dial");
   const choices = [...dial.querySelectorAll("button")];
