@@ -566,25 +566,20 @@
     );
     reveal.observe(dial);
   }
-  // Each sector stays readable as a disclosure without scripting.
-  document.querySelectorAll(".sector summary").forEach((summary) => {
-    summary.setAttribute("aria-haspopup", "dialog");
-    summary.addEventListener("click", (event) => {
-      event.preventDefault();
-      const example = summary.nextElementSibling.cloneNode(true);
-      example.querySelector("h3").id = "modal-title";
-      content.replaceChildren(example);
-      dialog.showModal();
-      dialog.scrollTop = 0;
-    });
-  });
-
   // Selections stay local to this page until the visitor chooses a contact method.
   const booking = document.querySelector("#dat-dich-vu");
   const channelRail = booking.querySelector(".channel-row");
-  const channels = [...channelRail.querySelectorAll("button")];
+  const platformButtons = [...channelRail.querySelectorAll("button")];
+  const goalList = booking.querySelector(".goal-list");
+  const choicesByMode = [platformButtons, [...goalList.querySelectorAll("button")]];
+  const channels = choicesByMode.flat();
   const panels = channels.map((btn) => document.getElementById(btn.getAttribute("aria-controls")));
-  const [earlier, later] = booking.querySelectorAll(".channel-bar > button");
+  const bar = booking.querySelector(".channel-bar");
+  const [earlier, later] = bar.querySelectorAll(":scope > button");
+  const modes = booking.querySelectorAll(".modes button");
+  const search = booking.querySelector(".job-search input");
+  const results = booking.querySelector(".results");
+  const emptyResults = booking.querySelector(".no-matches");
   const request = booking.querySelector(".request");
   const selection = request.querySelector(".selections");
   const copyButton = request.querySelector(".copy-request");
@@ -593,30 +588,90 @@
   const email = request.querySelector('a[href^="mailto:"]');
   const emailBase = email.href;
   let message = "";
-
-  function setChannel(selected) {
+  let mode = 0;
+  const current = choicesByMode.map((group) => group[0]);
+  function fold(value) {
+    return value
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replaceAll("đ", "d")
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim();
+  }
+  const catalog = panels.map((panel) =>
+    [...panel.querySelectorAll(".job-grid label")].map((card) => ({
+      card,
+      keywords: fold(
+        panel.querySelector("h3").textContent +
+          " " +
+          [...card.querySelectorAll("b,small")].map((el) => el.textContent).join(" ") +
+          " " +
+          card.textContent,
+      ),
+    })),
+  );
+  function displayJobs() {
+    const query = fold(search.value);
+    const terms = query ? query.split(" ") : [];
+    bar.hidden = !!query || mode !== 0;
+    goalList.hidden = !!query || mode !== 1;
+    results.hidden = !query;
+    let hits = 0;
     channels.forEach((button, i) => {
-      const show = selected === button;
-      button.setAttribute("aria-expanded", String(show));
-      panels[i].hidden = !show;
-    });
-    booking.classList.toggle("has-panel", !!selected);
-    if (selected) {
-      const x = selected.getBoundingClientRect().left - channelRail.getBoundingClientRect().left;
-      if (x < 0 || x + selected.offsetWidth > channelRail.clientWidth) {
-        channelRail.scrollBy({
-          left: x + (selected.offsetWidth - channelRail.clientWidth) / 2,
-          behavior: reduced.matches ? "instant" : "smooth",
-        });
+      const open = !query && button === current[mode];
+      button.setAttribute("aria-expanded", String(open));
+      let matches = 0;
+      for (const { card, keywords } of catalog[i]) {
+        card.hidden = !terms.every((word) => keywords.includes(word));
+        if (!card.hidden) matches++;
       }
+      hits += matches;
+      panels[i].hidden = query ? !matches : !open;
+    });
+    modes.forEach((btn, i) => btn.setAttribute("aria-pressed", String(!query && mode === i)));
+    results.querySelector("span").textContent = query ? hits + " hạng mục phù hợp" : "";
+    emptyResults.hidden = !!hits;
+    booking.classList.toggle("searching", !!query);
+    booking.classList.toggle("has-panel", !!query || !!current[mode]);
+    updateRail();
+  }
+  function switchMode(index) {
+    mode = index;
+    search.value = "";
+    current[mode] ??= choicesByMode[mode][0];
+    displayJobs();
+    revealSelected();
+  }
+  function revealSelected() {
+    const selected = current[mode];
+    if (mode !== 0 || !selected) return;
+    const x = selected.getBoundingClientRect().left - channelRail.getBoundingClientRect().left;
+    if (x < 0 || x + selected.offsetWidth > channelRail.clientWidth + 1) {
+      channelRail.scrollBy({
+        left: x + (selected.offsetWidth - channelRail.clientWidth) / 2,
+        behavior: reduced.matches ? "instant" : "smooth",
+      });
     }
   }
+  modes.forEach((btn, i) => btn.addEventListener("click", () => switchMode(i)));
+  search.addEventListener("input", () => {
+    displayJobs();
+    if (!fold(search.value)) revealSelected();
+  });
+  results.querySelector("button").addEventListener("click", () => {
+    switchMode(mode);
+    search.focus({ preventScroll: true });
+  });
   channels.forEach((btn) =>
     btn.addEventListener("click", () => {
-      setChannel(btn.getAttribute("aria-expanded") === "true" ? null : btn);
+      current[mode] = current[mode] === btn ? null : btn;
+      displayJobs();
+      revealSelected();
     }),
   );
   function updateRail() {
+    if (bar.hidden) return;
     earlier.disabled = channelRail.scrollLeft <= 1;
     later.disabled = channelRail.scrollLeft + channelRail.clientWidth >= channelRail.scrollWidth - 1;
   }
@@ -631,6 +686,11 @@
   channelRail.addEventListener("scroll", updateRail, { passive: true });
   if ("ResizeObserver" in window) new ResizeObserver(updateRail).observe(channelRail);
   window.addEventListener("resize", updateRail);
+  const jump = booking.querySelector(".to-request");
+  jump.addEventListener("click", () => {
+    request.scrollIntoView({ block: "center", behavior: reduced.matches ? "instant" : "smooth" });
+    copyButton.focus({ preventScroll: true });
+  });
   function updateRequest() {
     const lines = [];
     let count = 0;
@@ -679,6 +739,8 @@
     booking.classList.toggle("has-selection", count > 0);
     request.querySelector(".request-count").textContent = count + " mục";
     request.querySelector(".request-note").hidden = !!count;
+    jump.hidden = !count;
+    jump.querySelector("span").textContent = "Xem yêu cầu · " + count + " mục";
     copyButton.hidden = !count;
     manualCopy.hidden = true;
     copyNote.textContent = count ? "Sao chép yêu cầu rồi dán vào Zalo, hoặc mở email đã điền sẵn." : "";
@@ -697,9 +759,11 @@
       copyNote.textContent = "Chọn Sao chép trong khung bên dưới rồi dán vào Zalo.";
     }
   });
-  booking.addEventListener("change", updateRequest);
+  booking.addEventListener("change", (e) => {
+    if (e.target.type === "checkbox") updateRequest();
+  });
   window.addEventListener("pageshow", updateRequest);
-  setChannel(null);
+  switchMode(0);
   updateRequest();
   updateRail();
 
