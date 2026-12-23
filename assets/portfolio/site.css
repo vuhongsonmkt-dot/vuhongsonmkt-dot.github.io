@@ -4465,3 +4465,27 @@ html:not(.ready) .channel-bar {
     font-size: 12px;
   }
 }
+
+.about-photo {
+  display: block;
+  margin-top: 20px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.19;
+  object-fit: cover;
+  object-position: 50% 67%;
+  border-radius: 22px;
+}
+@media (max-width: 1100px) {
+  .about-photo {
+    aspect-ratio: 4/5;
+  }
+}
+@media (max-width: 850px) {
+  .about-photo {
+    max-height: 545px;
+    max-width: 630px;
+    aspect-ratio: 1;
+    object-position: 50% 68%;
+  }
+}
