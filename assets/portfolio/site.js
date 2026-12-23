@@ -421,7 +421,7 @@
   const [prevOffer, nextOffer] = document.querySelectorAll(".service-controls button:not(.sheet-close)");
   let service = 0,
     bearing = 0;
-  function chooseService(index) {
+  function chooseService(index, direction = 0) {
     const next = (index + offers.length) % offers.length;
     const target = next === 0 ? 360 : ((next - 1) * 360) / (offers.length - 1);
     const delta = ((target - (bearing % 360) + 540) % 360) - 180;
@@ -435,7 +435,7 @@
     if (next !== service && !reduced.matches && (!compact.matches || sheet.open)) {
       offers[next].animate?.(
         [
-          { opacity: 0, transform: "translateY(10px)" },
+          { opacity: 0, transform: direction ? "translateX(" + direction * 32 + "px)" : "translateY(10px)" },
           { opacity: 1, transform: "translateY(0)" },
         ],
         { duration: 260, easing: "ease-out" },
@@ -520,8 +520,34 @@
   }
   grip.addEventListener("lostpointercapture", resetGrip);
   sheet.addEventListener("close", resetGrip);
-  prevOffer.addEventListener("click", () => chooseService(service - 1));
-  nextOffer.addEventListener("click", () => chooseService(service + 1));
+  // Let native scrolling take vertical gestures. Only a deliberate horizontal swipe switches offers.
+  let offerSwipe;
+  offerList.addEventListener("pointerdown", (e) => {
+    offerSwipe =
+      sheet.open && e.isPrimary && e.pointerType === "touch" && e.clientX > 20 && e.clientX < innerWidth - 20
+        ? { id: e.pointerId, x: e.clientX, y: e.clientY }
+        : null;
+  });
+  offerList.addEventListener("pointermove", (e) => {
+    if (offerSwipe?.id !== e.pointerId) return;
+    const dy = Math.abs(e.clientY - offerSwipe.y);
+    if (dy > 12 && dy >= Math.abs(e.clientX - offerSwipe.x)) offerSwipe = null;
+  });
+  offerList.addEventListener("pointercancel", () => {
+    offerSwipe = null;
+  });
+  offerList.addEventListener("pointerup", (e) => {
+    if (offerSwipe?.id !== e.pointerId) return;
+    const dx = e.clientX - offerSwipe.x,
+      dy = e.clientY - offerSwipe.y;
+    offerSwipe = null;
+    if (!sheet.open || Math.abs(dx) < 48 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
+    const step = dx < 0 ? 1 : -1;
+    chooseService(service + step, step);
+  });
+
+  prevOffer.addEventListener("click", () => chooseService(service - 1, -1));
+  nextOffer.addEventListener("click", () => chooseService(service + 1, 1));
   dial.addEventListener("keydown", (e) => {
     const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -1, ArrowDown: 1 }[e.key];
     if (!step) return;
@@ -552,6 +578,130 @@
       dialog.scrollTop = 0;
     });
   });
+
+  // Selections stay local to this page until the visitor chooses a contact method.
+  const booking = document.querySelector("#dat-dich-vu");
+  const channelRail = booking.querySelector(".channel-row");
+  const channels = [...channelRail.querySelectorAll("button")];
+  const panels = channels.map((btn) => document.getElementById(btn.getAttribute("aria-controls")));
+  const [earlier, later] = booking.querySelectorAll(".channel-bar > button");
+  const request = booking.querySelector(".request");
+  const selection = request.querySelector(".selections");
+  const copyButton = request.querySelector(".copy-request");
+  const copyNote = request.querySelector(".copy-note");
+  const manualCopy = request.querySelector(".manual-copy");
+  const email = request.querySelector('a[href^="mailto:"]');
+  const emailBase = email.href;
+  let message = "";
+
+  function setChannel(selected) {
+    channels.forEach((button, i) => {
+      const show = selected === button;
+      button.setAttribute("aria-expanded", String(show));
+      panels[i].hidden = !show;
+    });
+    booking.classList.toggle("has-panel", !!selected);
+    if (selected) {
+      const x = selected.getBoundingClientRect().left - channelRail.getBoundingClientRect().left;
+      if (x < 0 || x + selected.offsetWidth > channelRail.clientWidth) {
+        channelRail.scrollBy({
+          left: x + (selected.offsetWidth - channelRail.clientWidth) / 2,
+          behavior: reduced.matches ? "instant" : "smooth",
+        });
+      }
+    }
+  }
+  channels.forEach((btn) =>
+    btn.addEventListener("click", () => {
+      setChannel(btn.getAttribute("aria-expanded") === "true" ? null : btn);
+    }),
+  );
+  function updateRail() {
+    earlier.disabled = channelRail.scrollLeft <= 1;
+    later.disabled = channelRail.scrollLeft + channelRail.clientWidth >= channelRail.scrollWidth - 1;
+  }
+  [earlier, later].forEach((btn, i) =>
+    btn.addEventListener("click", () => {
+      channelRail.scrollBy({
+        left: (i ? 1 : -1) * (channelRail.clientWidth - channels[0].offsetWidth / 2),
+        behavior: reduced.matches ? "instant" : "smooth",
+      });
+    }),
+  );
+  channelRail.addEventListener("scroll", updateRail, { passive: true });
+  if ("ResizeObserver" in window) new ResizeObserver(updateRail).observe(channelRail);
+  window.addEventListener("resize", updateRail);
+  function updateRequest() {
+    const lines = [];
+    let count = 0;
+    selection.replaceChildren();
+    panels.forEach((panel, i) => {
+      const tasks = [...panel.querySelectorAll("input:checked")];
+      const name = panel.querySelector("h3").textContent;
+      channels[i].classList.toggle("picked", !!tasks.length);
+      if (!tasks.length) return;
+      lines.push(name + " — " + tasks.map((input) => input.value).join(", "));
+      count += tasks.length;
+      for (const task of tasks) {
+        const li = document.createElement("li");
+        const label = document.createElement("span");
+        label.textContent = name + " · " + task.value;
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.textContent = "×";
+        remove.setAttribute("aria-label", "Bỏ " + label.textContent);
+        remove.addEventListener("click", () => {
+          const pos = [...selection.children].indexOf(li);
+          task.checked = false;
+          updateRequest();
+          const buttons = selection.querySelectorAll("button");
+          (buttons[Math.min(pos, buttons.length - 1)] || request.querySelector(".btn")).focus({
+            preventScroll: true,
+          });
+        });
+        li.append(label, remove);
+        selection.append(li);
+      }
+    });
+    message = count
+      ? [
+          "Chào Sơn, mình muốn được tư vấn các hạng mục sau.",
+          ...lines,
+          "Sơn gửi giúp mình phương án, thời gian thực hiện và báo giá nhé.",
+        ].join("\n")
+      : "";
+    email.href =
+      emailBase +
+      "?subject=" +
+      encodeURIComponent("Tư vấn dịch vụ marketing và sản phẩm số") +
+      "&body=" +
+      encodeURIComponent(message || "Chào Sơn, mình muốn được tư vấn dịch vụ phù hợp.");
+    booking.classList.toggle("has-selection", count > 0);
+    request.querySelector(".request-count").textContent = count + " mục";
+    request.querySelector(".request-note").hidden = !!count;
+    copyButton.hidden = !count;
+    manualCopy.hidden = true;
+    copyNote.textContent = count ? "Sao chép yêu cầu rồi dán vào Zalo, hoặc mở email đã điền sẵn." : "";
+  }
+  copyButton.addEventListener("click", async () => {
+    const text = message;
+    try {
+      await navigator.clipboard.writeText(text);
+      if (text === message) copyNote.textContent = "Đã sao chép. Mở Zalo và dán lời nhắn để gửi cho Sơn.";
+    } catch {
+      if (text !== message) return;
+      manualCopy.hidden = false;
+      manualCopy.value = text;
+      manualCopy.focus();
+      manualCopy.select();
+      copyNote.textContent = "Chọn Sao chép trong khung bên dưới rồi dán vào Zalo.";
+    }
+  });
+  booking.addEventListener("change", updateRequest);
+  window.addEventListener("pageshow", updateRequest);
+  setChannel(null);
+  updateRequest();
+  updateRail();
 
   const menu = document.querySelector(".menu-toggle"),
     nav = menu.closest("nav");
