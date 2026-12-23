@@ -521,31 +521,33 @@
   grip.addEventListener("lostpointercapture", resetGrip);
   sheet.addEventListener("close", resetGrip);
   // Let native scrolling take vertical gestures. Only a deliberate horizontal swipe switches offers.
-  let offerSwipe;
-  offerList.addEventListener("pointerdown", (e) => {
-    offerSwipe =
-      sheet.open && e.isPrimary && e.pointerType === "touch" && e.clientX > 20 && e.clientX < innerWidth - 20
-        ? { id: e.pointerId, x: e.clientX, y: e.clientY }
-        : null;
-  });
-  offerList.addEventListener("pointermove", (e) => {
-    if (offerSwipe?.id !== e.pointerId) return;
-    const dy = Math.abs(e.clientY - offerSwipe.y);
-    if (dy > 12 && dy >= Math.abs(e.clientX - offerSwipe.x)) offerSwipe = null;
-  });
-  offerList.addEventListener("pointercancel", () => {
-    offerSwipe = null;
-  });
-  offerList.addEventListener("pointerup", (e) => {
-    if (offerSwipe?.id !== e.pointerId) return;
-    const dx = e.clientX - offerSwipe.x,
-      dy = e.clientY - offerSwipe.y;
-    offerSwipe = null;
-    if (!sheet.open || Math.abs(dx) < 48 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
-    const step = dx < 0 ? 1 : -1;
-    chooseService(service + step, step);
-  });
-
+  function enablePanelSwipe(surface, panel, onStep) {
+    let offerSwipe;
+    surface.addEventListener("pointerdown", (e) => {
+      offerSwipe =
+        panel.open && e.isPrimary && e.pointerType === "touch" && e.clientX > 20 && e.clientX < innerWidth - 20
+          ? { id: e.pointerId, x: e.clientX, y: e.clientY }
+          : null;
+    });
+    surface.addEventListener("pointermove", (e) => {
+      if (offerSwipe?.id !== e.pointerId) return;
+      const dy = Math.abs(e.clientY - offerSwipe.y);
+      if (dy > 12 && dy >= Math.abs(e.clientX - offerSwipe.x)) offerSwipe = null;
+    });
+    surface.addEventListener("pointercancel", () => {
+      offerSwipe = null;
+    });
+    surface.addEventListener("pointerup", (e) => {
+      if (offerSwipe?.id !== e.pointerId) return;
+      const dx = e.clientX - offerSwipe.x,
+        dy = e.clientY - offerSwipe.y;
+      offerSwipe = null;
+      if (!panel.open || Math.abs(dx) < 48 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
+      const step = dx < 0 ? 1 : -1;
+      onStep(step);
+    });
+  }
+  enablePanelSwipe(offerList, sheet, (step) => chooseService(service + step, step));
   prevOffer.addEventListener("click", () => chooseService(service - 1, -1));
   nextOffer.addEventListener("click", () => chooseService(service + 1, 1));
   dial.addEventListener("keydown", (e) => {
@@ -766,6 +768,150 @@
   switchMode(0);
   updateRequest();
   updateRail();
+
+  // Retain native details as the fallback when scripting or modal dialogs are unavailable.
+  const fullPanel = document.getElementById("specialty");
+  const modules = [...document.querySelectorAll(".skills-grid details")];
+  if (typeof fullPanel.showModal === "function") {
+    const inner = fullPanel.querySelector(".special-scroll");
+    const spread = inner.querySelector(".special-content");
+    const [back, forward] = fullPanel.querySelectorAll(".special-bottom button");
+    const dismiss = fullPanel.querySelector(".special-close");
+    let activeModule = 0,
+      opener,
+      zoom,
+      closing = false;
+    function showModule(idx, step = 0) {
+      activeModule = (idx + modules.length) % modules.length;
+      const item = modules[activeModule];
+      spread.querySelector(".eyebrow").textContent = item.dataset.term;
+      spread.querySelector("h2").textContent = item.querySelector("summary").textContent.trim();
+      spread.querySelector("h3").textContent = item.querySelector("h3").textContent;
+      spread.querySelector("p").textContent = item.querySelector("p").textContent;
+      spread
+        .querySelector("ul")
+        .replaceChildren(...[...item.querySelectorAll("li")].map((li) => li.cloneNode(true)));
+      fullPanel.querySelector(".special-num").textContent =
+        number(activeModule) + " / " + number(modules.length - 1);
+      fullPanel.style.setProperty("--progress", (activeModule + 1) / modules.length);
+      inner.scrollTop = 0;
+      if (step && !reduced.matches)
+        spread.animate?.(
+          [
+            { opacity: 0.35, transform: "translateX(" + step * 35 + "px)" },
+            { opacity: 1, transform: "none" },
+          ],
+          { duration: 280, easing: "ease-out" },
+        );
+    }
+    function collapse(jumpToJobs = false) {
+      if (closing || !fullPanel.open) return;
+      closing = true;
+      function done() {
+        fullPanel.close();
+        closing = false;
+        if (jumpToJobs) {
+          const target = document.getElementById("pick-" + modules[activeModule].dataset.area);
+          const group = platformButtons.includes(target) ? 0 : 1;
+          current[group] = target;
+          switchMode(group);
+          booking.scrollIntoView({ block: "start", behavior: reduced.matches ? "instant" : "smooth" });
+          target.focus({ preventScroll: true });
+        } else opener.focus({ preventScroll: true });
+      }
+      if (!reduced.matches && !jumpToJobs && fullPanel.animate) {
+        zoom?.cancel();
+        const exit = fullPanel.animate(
+          [
+            { opacity: 1, transform: "none" },
+            { opacity: 0, transform: "scale(.95)" },
+          ],
+          { duration: 155, easing: "ease-in" },
+        );
+        exit.onfinish = exit.oncancel = done;
+      } else done();
+    }
+    modules.forEach((item, i) => {
+      const trigger = item.querySelector("summary");
+      trigger.setAttribute("aria-haspopup", "dialog");
+      trigger.setAttribute("aria-controls", fullPanel.id);
+      trigger.addEventListener("click", (event) => {
+        event.preventDefault();
+        if (fullPanel.open) return;
+        opener = trigger;
+        const r = trigger.getBoundingClientRect();
+        fullPanel.style.transformOrigin = r.left + r.width / 2 + "px " + (r.top + r.height / 2) + "px";
+        fullPanel.showModal();
+        showModule(i);
+        if (!reduced.matches) {
+          zoom = fullPanel.animate?.(
+            [
+              { transform: "scale(.7)", opacity: 0.25, borderRadius: "32px" },
+              { transform: "scale(1.012)", opacity: 1, borderRadius: 0, offset: 0.76 },
+              { transform: "none", opacity: 1, borderRadius: 0 },
+            ],
+            { duration: 375, easing: "cubic-bezier(.19,.82,.3,1)" },
+          );
+        }
+      });
+    });
+    enablePanelSwipe(inner, fullPanel, (step) => showModule(activeModule + step, step));
+    back.addEventListener("click", () => showModule(activeModule - 1, -1));
+    forward.addEventListener("click", () => showModule(activeModule + 1, 1));
+    dismiss.addEventListener("click", () => collapse());
+    fullPanel.addEventListener("cancel", (e) => {
+      e.preventDefault();
+      collapse();
+    });
+    fullPanel.addEventListener("keydown", (e) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!step || e.metaKey || e.ctrlKey || e.altKey) return;
+      e.preventDefault();
+      showModule(activeModule + step, step);
+    });
+    spread.querySelector(".textlink").addEventListener("click", (e) => {
+      e.preventDefault();
+      collapse(true);
+    });
+  }
+
+  // Animate each block on entry only. All content remains visible before observation.
+  if ("IntersectionObserver" in window && Element.prototype.animate && !reduced.matches) {
+    const revealBlocks = new IntersectionObserver(
+      (entries) => {
+        let order = 0;
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const el = entry.target;
+          revealBlocks.unobserve(el);
+          if (reduced.matches || el.contains(document.activeElement) || entry.boundingClientRect.top < 0)
+            continue;
+          const lift = el.matches(".about-photo,.project,.products article") ? 24 : 14;
+          el.animate(
+            [
+              { opacity: 0.38, translate: "0 " + lift + "px" },
+              { opacity: 1, translate: "0 0" },
+            ],
+            {
+              duration: 470,
+              delay: Math.min(order++, 4) * 42,
+              easing: "cubic-bezier(.16,.76,.26,1)",
+              fill: "backwards",
+            },
+          );
+        }
+      },
+      { threshold: 0, rootMargin: "0px 0px -4% 0px" },
+    );
+    document
+      .querySelectorAll(
+        ".rail-head,.heading,.section-copy,.filters,.project,.service-map,.sector-heading,.finder,.channel-bar,.skills-grid details,.network,.products article,.voice-intro,.about h2,.about-photo,.story p,.roadmap h2,.roadmap article,.contact h2,.contact p,.contact .actions,.footline",
+      )
+      .forEach((el) => revealBlocks.observe(el));
+    reduced.addEventListener("change", () => {
+      if (reduced.matches) revealBlocks.disconnect();
+    });
+  }
 
   const menu = document.querySelector(".menu-toggle"),
     nav = menu.closest("nav");
