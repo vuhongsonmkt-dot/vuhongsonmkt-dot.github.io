@@ -1,0 +1,31 @@
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <title>Torliko Thành Lộc · Biểu tượng minh họa</title>
+  <defs>
+    <radialGradient id="navy"><stop stop-color="#284261"/><stop offset="1" stop-color="#08182b"/></radialGradient>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#e8af49"/><stop offset=".4" stop-color="#fff5b2"/><stop offset="1" stop-color="#db942e"/>
+    </linearGradient>
+    <linearGradient id="metal">
+      <stop stop-color="#676d78"/><stop offset=".2" stop-color="#fff"/><stop offset=".63" stop-color="#bcc3c9"/><stop offset="1" stop-color="#696e7c"/>
+    </linearGradient>
+    <linearGradient id="red"><stop stop-color="#c30515"/><stop offset=".24" stop-color="#ff7564"/><stop offset=".46" stop-color="#fd2a34"/><stop offset="1" stop-color="#8d0012"/></linearGradient>
+    <g id="oil">
+      <rect x="3" y="0" width="18" height="7" rx="2" fill="#0c0e12" stroke="#aaacb2"/>
+      <path fill="url(#metal)" d="M3 7h18v4l8 9a10 10 0 0 1 3 7v34q0 4-4 4H4q-4 0-4-4V18l3-7z"/>
+      <path d="M3 21 28 33v28H3Z" fill="currentColor"/>
+      <path d="M4 46 27 36M4 58l23-9" stroke="url(#gold)" stroke-width="2"/>
+      <path d="M5 41h12" stroke="#fff" stroke-width="3"/>
+    </g>
+  </defs>
+  <rect width="120" height="120" fill="url(#navy)"/>
+  <circle cx="60" cy="60" r="54" stroke="url(#gold)" stroke-width="2" fill="none"/>
+  <path fill="#091624" stroke="url(#gold)" stroke-width="1.5" d="M10 13h100v23H10z"/>
+  <text x="60" y="31" font-family="Arial,sans-serif" text-anchor="middle" font-size="19" font-weight="900" font-style="italic" fill="url(#gold)">TORLIKO</text>
+  <use href="#oil" transform="translate(14 44) scale(.93)" color="#80121c"/>
+  <use href="#oil" transform="translate(76 44) scale(.93)" color="#143c77"/>
+  <path fill="url(#red)" d="M44 43h12v10h8V42h10l4 10v51q0 4-4 4H45q-4 0-4-4V51z"/>
+  <path fill="#1b1214" d="M45 72 75 58v44H45z"/>
+  <path d="M46 84 74 71M46 101l28-12" stroke="url(#gold)" stroke-width="3"/>
+  <path d="M47 77h17" stroke="white" stroke-width="3"/>
+  <path d="M44 43h12M64 42h10" stroke="#e62524" stroke-width="7"/>
+</svg>
