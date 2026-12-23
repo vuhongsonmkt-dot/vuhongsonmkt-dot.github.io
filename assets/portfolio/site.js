@@ -418,7 +418,7 @@
   const dial = document.querySelector(".dial");
   const choices = [...dial.querySelectorAll("button")];
   const offers = [...document.querySelectorAll(".offer")];
-  const [prevOffer, nextOffer] = document.querySelectorAll(".service-controls button");
+  const [prevOffer, nextOffer] = document.querySelectorAll(".service-controls button:not(.sheet-close)");
   let service = 0,
     bearing = 0;
   function chooseService(index) {
@@ -432,7 +432,7 @@
       item.hidden = i !== next;
       choices[i].setAttribute("aria-pressed", String(i === next));
     });
-    if (next !== service && !reduced.matches) {
+    if (next !== service && !reduced.matches && (!compact.matches || sheet.open)) {
       offers[next].animate?.(
         [
           { opacity: 0, transform: "translateY(10px)" },
@@ -442,27 +442,84 @@
       );
     }
     service = next;
+    controlsLabel.textContent = compact.matches
+      ? "Dịch vụ " + number(next) + " / " + number(offers.length - 1)
+      : initialLabel;
+    promptButton.querySelector("span").textContent = offers[next].querySelector("h3").textContent;
+    if (sheet.open) offerList.scrollTop = 0;
   }
-  chooseService(0);
-  document.querySelector('.service-map a[href="#tong-the"]').addEventListener("click", () => chooseService(0));
-  choices.forEach((option, i) =>
-    option.addEventListener("click", () => {
-      chooseService(i);
-      if (i === 0 && !reduced.matches) {
-        dial.classList.remove("unfold");
-        // Start a fresh reveal when returning to the full package.
-        void dial.offsetWidth;
-        dial.classList.add("unfold");
-      }
-      const panel = offers[i].getBoundingClientRect();
-      if (innerWidth <= 850 && panel.top > innerHeight * 0.58) {
-        window.scrollBy({
-          top: panel.top - innerHeight * 0.42,
-          behavior: reduced.matches ? "instant" : "smooth",
-        });
-      }
-    }),
-  );
+  // Keep one set of service content. On narrow screens only the sheet scrolls.
+  const sheet = document.querySelector("#service-sheet");
+  const compact = matchMedia("(max-width: 850px)");
+  const info = document.querySelector(".service-info");
+  const offerList = info.querySelector(".offer-list");
+  const controlsLabel = info.querySelector(".service-controls span");
+  const promptButton = document.querySelector(".service-prompt button");
+  const closeSheet = info.querySelector(".sheet-close");
+  const grip = sheet.querySelector(".sheet-grip");
+  const packageLink = document.querySelector('.service-map a[href="#tong-the"]');
+  const initialLabel = controlsLabel.textContent;
+  function syncSheet() {
+    if (sheet.open) sheet.close();
+    if (compact.matches) {
+      sheet.append(info);
+      offerList.tabIndex = 0;
+      packageLink.setAttribute("aria-haspopup", "dialog");
+      choices.forEach((button) => button.setAttribute("aria-haspopup", "dialog"));
+    } else {
+      dial.after(info);
+      offerList.removeAttribute("tabindex");
+      packageLink.removeAttribute("aria-haspopup");
+      choices.forEach((button) => button.removeAttribute("aria-haspopup"));
+    }
+    chooseService(service);
+  }
+  function openService(index) {
+    chooseService(index);
+    if (compact.matches) {
+      closeSheet.setAttribute("autofocus", "");
+      sheet.showModal();
+      closeSheet.removeAttribute("autofocus");
+      offerList.scrollTop = 0;
+    } else if (index === 0 && !reduced.matches) {
+      dial.classList.remove("unfold");
+      void dial.offsetWidth;
+      dial.classList.add("unfold");
+    }
+  }
+  compact.addEventListener("change", syncSheet);
+  syncSheet();
+  packageLink.addEventListener("click", (event) => {
+    if (compact.matches) event.preventDefault();
+    openService(0);
+  });
+  choices.forEach((option, i) => option.addEventListener("click", () => openService(i)));
+  promptButton.addEventListener("click", () => openService(service));
+  closeSheet.addEventListener("click", () => sheet.close());
+  sheet.addEventListener("click", (event) => {
+    if (event.target !== sheet) return;
+    const bounds = sheet.getBoundingClientRect();
+    if (event.clientY < bounds.top || event.clientX < bounds.left || event.clientX > bounds.right)
+      sheet.close();
+  });
+  let startY;
+  grip.addEventListener("pointerdown", (e) => {
+    if (!e.isPrimary || e.button !== 0) return;
+    grip.setPointerCapture(e.pointerId);
+    startY = e.clientY;
+  });
+  grip.addEventListener("pointermove", (e) => {
+    if (!grip.hasPointerCapture(e.pointerId) || reduced.matches) return;
+    sheet.style.transform = "translateY(" + Math.max(0, e.clientY - startY) + "px)";
+  });
+  grip.addEventListener("pointerup", (e) => {
+    if (grip.hasPointerCapture(e.pointerId) && e.clientY - startY > 56) sheet.close();
+  });
+  function resetGrip() {
+    sheet.style.removeProperty("transform");
+  }
+  grip.addEventListener("lostpointercapture", resetGrip);
+  sheet.addEventListener("close", resetGrip);
   prevOffer.addEventListener("click", () => chooseService(service - 1));
   nextOffer.addEventListener("click", () => chooseService(service + 1));
   dial.addEventListener("keydown", (e) => {
@@ -473,15 +530,13 @@
     choices[service].focus({ preventScroll: true });
   });
   if ("IntersectionObserver" in window && !reduced.matches) {
-    dial.classList.add("waiting");
     const reveal = new IntersectionObserver(
       ([entry]) => {
         if (entry.intersectionRatio < 0.2) return;
-        dial.classList.remove("waiting");
         dial.classList.add("unfold");
         reveal.disconnect();
       },
-      { threshold: 0.2 },
+      { threshold: 0.2, rootMargin: "100px 0px" },
     );
     reveal.observe(dial);
   }
