@@ -18,7 +18,11 @@
       ? [...cards].sort((a, b) => Number(b.id === "pr-" + featured) - Number(a.id === "pr-" + featured))
       : cards;
     const catalog = work.querySelector(".catalog");
-    if (catalog.firstElementChild !== ordered[0]) catalog.append(...ordered);
+    if (catalog.firstElementChild !== ordered[0]) {
+      ordered.forEach((card, i) => {
+        if (catalog.children[i] !== card) catalog.insertBefore(card, catalog.children[i]);
+      });
+    }
     const visible = active === "all" && !expanded ? matches.slice(0, initial) : matches;
     cards.forEach((c) => {
       c.hidden = !visible.includes(c);
@@ -75,6 +79,15 @@
   copy.setAttribute("aria-hidden", "true");
   copy.querySelectorAll("button").forEach((b) => (b.tabIndex = -1));
   belt.append(copy);
+  if ("IntersectionObserver" in window) {
+    const watchBelt = new IntersectionObserver(
+      ([entry]) => {
+        brands.classList.toggle("offscreen", !entry.isIntersecting);
+      },
+      { rootMargin: "120px 0px" },
+    );
+    watchBelt.observe(brands);
+  }
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   function setPaused(paused) {
     brands.classList.toggle("paused", paused);
@@ -128,20 +141,37 @@
     document.querySelector(el.hash),
   ]);
   const contact = document.querySelector("#lien-he");
+  let offsets,
+    contactTop,
+    currentLink = sections[0][0];
   function updateNav() {
-    const limit = innerHeight * 0.32;
-    const current =
-      sections.filter(([el, section]) => section.getBoundingClientRect().top <= limit).pop() || sections[0];
-    const inContact = contact.getBoundingClientRect().top < innerHeight * 0.6;
-    sections.forEach(([el]) => {
-      if (el === current[0] && !inContact) {
-        if (!el.hasAttribute("aria-current")) el.setAttribute("aria-current", "location");
-      } else el.removeAttribute("aria-current");
+    const limit = window.scrollY + innerHeight * 0.32;
+    let next = sections[0][0];
+    offsets.forEach((top, i) => {
+      if (top <= limit) next = sections[i][0];
     });
+    if (contactTop < window.scrollY + innerHeight * 0.6) next = null;
+    if (next === currentLink) return;
+    currentLink?.removeAttribute("aria-current");
+    next?.setAttribute("aria-current", "location");
+    currentLink = next;
   }
-  window.addEventListener("scroll", updateNav, { passive: true });
-  window.addEventListener("resize", updateNav);
+  function measureSections() {
+    const y = window.scrollY;
+    offsets = sections.map(([, section]) => section.getBoundingClientRect().top + y);
+    contactTop = contact.getBoundingClientRect().top + y;
+    updateNav();
+  }
   showProjects();
   root.classList.add("ready");
-  updateNav();
+  measureSections();
+  if ("ResizeObserver" in window) {
+    const sizes = new ResizeObserver(measureSections);
+    sections.forEach(([, section]) => sizes.observe(section));
+    sizes.observe(brands);
+    window.addEventListener("scroll", updateNav, { passive: true });
+  } else {
+    window.addEventListener("scroll", measureSections, { passive: true });
+  }
+  window.addEventListener("resize", measureSections);
 })();

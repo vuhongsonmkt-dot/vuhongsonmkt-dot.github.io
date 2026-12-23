@@ -67,13 +67,13 @@
 }
 @font-face {
   font-family: Instrument;
-  src: url("fonts/instrumentserif/font.ttf") format("truetype");
+  src: url("fonts/instrumentserif/display.woff2") format("woff2");
   font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: Signature;
-  src: url("fonts/msmadi/font.ttf") format("truetype");
+  src: url("fonts/msmadi/sign.woff2") format("woff2");
   font-display: swap;
 }
 :root {
@@ -187,7 +187,6 @@ img {
   display: none !important;
 }
 .sr,
-.defs,
 .anchor {
   position: absolute;
   left: 0;
@@ -222,9 +221,8 @@ header {
   position: sticky;
   top: 0;
   z-index: 15;
-  background: #0d0d0ef2;
+  background: #0d0d0e;
   border-bottom: 1px solid #ffffff14;
-  backdrop-filter: blur(16px);
 }
 nav,
 nav a,
@@ -448,110 +446,65 @@ h1 em,
 }
 .hero-art {
   position: absolute;
-  isolation: isolate;
-  z-index: 1;
+  inset: 0 1.4% 0 auto;
+  width: 37%;
+  display: grid;
+  place-items: center end;
   pointer-events: none;
-  right: -8%;
-  width: 80%;
-  height: 100%;
-  bottom: 0;
 }
-.hero-art > div {
-  position: absolute;
-}
-.light {
-  inset: -25% -9% -20% 3%;
-  background: radial-gradient(
-    ellipse 44% 52% at 62% 49%,
-    #bf843d80,
-    #84593255 42%,
-    #4e331a30 66%,
-    transparent 100%
-  );
-}
-.filaments,
-.silk-front {
-  left: -8%;
-  top: -4%;
-  width: 121%;
-  height: 108%;
-  background: url("silk.svg") center/100% 100% no-repeat;
-}
-.ring {
-  height: 89%;
-  aspect-ratio: 1;
-  left: 65%;
-  top: 9%;
-  border: 1px solid #e0bc783b;
-  transform: translateX(-50%) rotate(19deg);
-  border-radius: 50%;
-}
-.ring:before,
-.ring:after {
-  position: absolute;
+.hero-art::before {
   content: "";
-  inset: 2.3%;
-  border-radius: 50%;
-  border: 1px solid #e8c78825;
-}
-.ring:after {
-  inset: -6.5%;
-  border: 1px dashed #e8c78826;
-  mask-image: linear-gradient(121deg, #0006, #000, transparent 66%);
-}
-.ring i {
   position: absolute;
-  left: 49.95%;
-  top: 0;
-  transform: translate(-50%, -50%);
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #ffedbb;
-  box-shadow: 0 0 14px 5px #e7a64488;
-}
-.ring i + i {
-  top: 50%;
-  left: 0;
-  width: 4px;
-  height: 4px;
+  z-index: -1;
+  width: 235%;
+  height: 100%;
+  right: -46%;
+  background: url("silk.svg") center / 100% 100% no-repeat;
+  opacity: 0.58;
+  mask-image: linear-gradient(to right, transparent, black 43%, black 85%, transparent);
 }
 .portrait {
-  left: 62.2%;
-  height: 154%;
-  aspect-ratio: 714/1068;
-  transform: translateX(-50%);
-  top: -3.5%;
-  filter: drop-shadow(-8px 5px 27px #0803015c);
-  mask-image: linear-gradient(180deg, black 0%, black 39%, #000d 46%, #0004 58%, transparent 65%);
+  position: relative;
+  aspect-ratio: 1/1.08;
+  width: min(100%, max(370px, 59svh));
+  max-width: 470px;
+  border-radius: 23px;
+  background: #ced1d6;
+  box-shadow: 0 20px 54px #0005;
+}
+.portrait::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 18px -14px -14px 20px;
+  border: 1px solid #d0a458aa;
+  border-radius: inherit;
 }
 .portrait img {
+  display: block;
+  border-radius: inherit;
   object-fit: cover;
+  object-position: 50% 13%;
   width: 100%;
   height: 100%;
-  clip-path: url(#portrait-shape);
-  filter: saturate(0.67) sepia(0.13) contrast(1.06);
 }
-.silk-front {
-  background-image: url("ribbon.svg");
-  opacity: 0.95;
-}
-.hero-art:after {
-  position: absolute;
-  inset: 60% -50% -1px;
+.portrait::after {
   content: "";
-  background: linear-gradient(transparent, #0d0d0e33 42%, #0d0d0e);
-  pointer-events: none;
+  position: absolute;
+  border-radius: inherit;
+  inset: 0;
+  background: linear-gradient(transparent 59%, #100f1066 77%, #12100ef5);
 }
 .sign {
-  right: 11%;
-  bottom: 7.5%;
+  position: absolute;
+  left: 8%;
+  bottom: 7%;
   font:
-    400 clamp(50px, 4.6vw, 78px) / 1.35 Signature,
+    400 clamp(38px, 3.6vw, 58px) / 1.2 Signature,
     cursive;
-  transform: rotate(-9deg);
-  color: #f7d996;
-  text-shadow: 0 3px 18px #261505a8;
+  transform: rotate(-6deg);
+  color: #ffe2a8;
+  text-shadow: 0 2px 12px #120b02ab;
   z-index: 1;
   white-space: nowrap;
 }
@@ -654,9 +607,10 @@ h1 em,
 }
 @keyframes roll {
   to {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
+.brands.offscreen .belt,
 .brands.paused .belt,
 body:has(dialog[open]) .belt {
   animation-play-state: paused;
@@ -918,11 +872,14 @@ h1 em {
   outline-offset: 4px;
 }
 .cover {
-  aspect-ratio: 1.65;
+  position: relative;
+  aspect-ratio: 1.72;
   overflow: hidden;
   background: #282624;
 }
 .cover img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -931,6 +888,33 @@ h1 em {
 }
 .project:hover .cover img {
   transform: scale(1.05);
+}
+#pr-clc .cover img {
+  object-position: center top;
+}
+#pr-thanh-loc .cover img {
+  object-position: center 54%;
+}
+#pr-hino .cover img {
+  object-position: center 35%;
+}
+#pr-pyntspa .cover img {
+  object-position: center 44%;
+}
+#pr-ngoc-huyen .cover {
+  background: radial-gradient(ellipse, #fff, #cbd0d5);
+}
+#pr-artify .cover {
+  background: linear-gradient(120deg, #252323, #98422c 44%, #f0b329 60%, #fac432);
+}
+#pr-tet .cover {
+  background: linear-gradient(162deg, #ffcb69, #fce2a0 68%, #cb7019);
+}
+:is(#pr-ngoc-huyen, #pr-artify, #pr-tet) .cover img {
+  width: auto;
+  margin-inline: auto;
+  object-fit: contain;
+  box-shadow: 0 4px 35px #30120040;
 }
 .cardbody {
   padding: 24px;
@@ -1006,20 +990,6 @@ h1 em {
   background: #081728;
   border: 1px solid #ffffff26;
 }
-.torliko-type {
-  font-style: italic;
-  font-weight: 700;
-  font-size: 10px;
-  color: #f4c772;
-  line-height: 1.6;
-  text-align: center;
-}
-.torliko-type small {
-  display: block;
-  font-style: normal;
-  font-size: 7px;
-  letter-spacing: 0.04em;
-}
 .project-button,
 .fallback,
 .modal-close {
@@ -1091,8 +1061,7 @@ h1 em {
   box-shadow: 0 28px 100px #0008;
 }
 .modal::backdrop {
-  background: #020206af;
-  backdrop-filter: blur(10px);
+  background: #020206d6;
 }
 .modal-body {
   padding: 34px;
@@ -1290,15 +1259,6 @@ details[open] h3 {
 .footline .icon {
   width: 16px;
 }
-@media (min-width: 1700px) {
-  .hero-art {
-    right: -9%;
-  }
-  .filaments,
-  .silk-front {
-    mask-image: linear-gradient(to right, transparent, #000 20%, #000 82%, transparent);
-  }
-}
 @media (max-width: 1230px) {
   .wrap {
     width: 89%;
@@ -1332,14 +1292,6 @@ details[open] h3 {
   }
   h1 {
     margin-top: 25px;
-  }
-  .portrait {
-    left: 61%;
-  }
-  .ring {
-    left: 64%;
-    height: 85%;
-    top: 11%;
   }
   .eyeline {
     font-size: 10px;
@@ -1381,9 +1333,6 @@ details[open] h3 {
   }
   .cardbody {
     padding: 22px;
-  }
-  .catalog .selected:nth-of-type(3) .cover {
-    display: none;
   }
   .filters {
     gap: 8px;
@@ -1433,18 +1382,6 @@ details[open] h3 {
     padding-inline: 17px;
     min-height: 48px;
     gap: 9px;
-  }
-  .portrait {
-    height: 137%;
-    top: 3%;
-  }
-  .ring {
-    height: 77%;
-    top: 15%;
-  }
-  .sign {
-    bottom: 12%;
-    font-size: 46px;
   }
   .contact-nav {
     padding: 0 17px;
@@ -1506,17 +1443,8 @@ details[open] h3 {
   .intro p {
     font-size: 14px;
   }
-  .portrait {
-    left: 61%;
-    height: 132%;
-    top: 7%;
-  }
   .stage {
     min-height: 446px;
-  }
-  .sign {
-    font-size: 40px;
-    bottom: 11%;
   }
   .filters {
     margin-top: 25px;
@@ -1575,10 +1503,7 @@ details[open] h3 {
   .hero {
     background: radial-gradient(ellipse 92% 66% at 64% 69%, #38281733, transparent), var(--base);
   }
-  .stage {
-    min-height: 0;
-    display: block;
-  }
+
   .intro {
     text-align: center;
     display: flex;
@@ -1626,45 +1551,31 @@ details[open] h3 {
   .hero .btn .icon {
     width: 16px;
   }
-  .hero-art {
-    position: relative;
-    width: 100%;
-    right: auto;
-    bottom: auto;
-    height: clamp(280px, 78vw, 386px);
-    margin-top: 8px;
-  }
   .stage {
     display: flex;
     flex-direction: column-reverse;
+    min-height: 0;
+  }
+  .hero-art {
+    position: relative;
+    inset: auto;
+    width: min(73vw, 350px);
+    margin: 30px auto 42px;
+  }
+  .hero-art::before,
+  .contact::before,
+  .contact::after {
+    display: none;
   }
   .portrait {
-    height: 169%;
-    left: 48%;
-    top: -5.1%;
+    width: 100%;
+    border-radius: 19px;
   }
-  .ring {
-    top: 12%;
-    height: 92%;
-    left: 52%;
+  .portrait::before {
+    inset: 12px -9px -9px 12px;
   }
   .sign {
-    font-size: clamp(33px, 9vw, 48px);
-    right: 0;
-    bottom: 7%;
-  }
-  .light {
-    inset: -18% -30% -25% -37%;
-  }
-  .filaments,
-  .silk-front {
-    left: -41%;
-    width: 169%;
-    height: 98%;
-    top: 6%;
-  }
-  .hero-art:after {
-    inset: 60% -10% -1px;
+    font-size: clamp(31px, 9vw, 43px);
   }
   .brands {
     padding: 24px 0 18px;
@@ -1700,11 +1611,8 @@ details[open] h3 {
     gap: 14px;
     margin-top: 22px;
   }
-  .catalog .selected:nth-of-type(3) .cover {
-    display: block;
-  }
   .cover {
-    aspect-ratio: 1.92;
+    aspect-ratio: 1.81;
   }
   .space {
     padding: 48px 0;
@@ -1907,12 +1815,6 @@ details[open] h3 {
 .ready .work:not([data-view="ads"], [data-view="all"]) .tags {
   display: none;
 }
-.work:is([data-view="seo"], [data-view="web"], [data-view="off"], [data-view="social"])
-  .catalog
-  .project
-  .cover {
-  display: none;
-}
 .filters button {
   transition: border-color 0.25s;
 }
@@ -1927,9 +1829,6 @@ details[open] h3 {
     min-height: 245px;
     position: relative;
   }
-  .work[data-view="shop"] .cover img {
-    position: absolute;
-  }
   .work[data-view="shop"] .cardbody {
     justify-content: center;
     padding: clamp(24px, 3vw, 50px);
@@ -1939,14 +1838,6 @@ details[open] h3 {
   }
   .work:is([data-view="seo"], [data-view="off"]) .catalog {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (min-width: 711px) and (max-width: 1100px) {
-  .work:not([data-view="all"], [data-view="ads"], [data-view="shop"]) .catalog .project:only-child {
-    grid-column: 1/-1;
-  }
-  .work:is([data-view="social"], [data-view="web"]) .project:nth-child(1) {
-    grid-column: 1/-1;
   }
 }
 .lineup {
@@ -1990,24 +1881,6 @@ details[open] h3 {
   .intro p {
     max-width: min(91%, 565px);
     text-wrap: balance;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .ring i {
-    animation: gleam 5s ease-in-out infinite alternate;
-  }
-  .ring i + i {
-    animation-delay: -3s;
-  }
-  @keyframes gleam {
-    0% {
-      opacity: 0.55;
-      box-shadow: 0 0 10px 2px #efab4f88;
-    }
-    100% {
-      opacity: 1;
-      box-shadow: 0 0 20px 6px #ffb95e99;
-    }
   }
 }
 .mark-gskin img {
@@ -2057,14 +1930,9 @@ details[open] h3 {
     padding-top: 32px;
   }
   .hero-art {
-    height: clamp(278px, 75vw, 345px);
+    margin-block: 24px 32px;
   }
   .brands {
     padding-block: 19px 13px;
-  }
-}
-@media (hover: hover) {
-  .brands:has(.mark:hover) .belt {
-    animation-play-state: paused;
   }
 }
