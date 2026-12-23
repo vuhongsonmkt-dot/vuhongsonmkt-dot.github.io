@@ -37,8 +37,8 @@
       imagesrcset="assets/portfolio/fast/son-600.webp 600w, assets/portfolio/fast/son-960.webp 960w"
       imagesizes="(max-width: 710px) min(73vw, 350px), min(33vw, 470px)"
     />
-    <link rel="stylesheet" href="assets/portfolio/site.css?v=voices1" />
-    <script src="assets/portfolio/site.js?v=voices1" defer></script>
+    <link rel="stylesheet" href="assets/portfolio/site.css?v=stack1" />
+    <script src="assets/portfolio/site.js?v=stack1" defer></script>
   </head>
   <body id="dau-trang">
     <a class="skip" href="#main">Đi đến nội dung chính</a>
@@ -123,6 +123,21 @@
         <div class="marquee" title="Kéo sang trái hoặc phải để xem các thương hiệu">
           <div class="belt">
             <div class="lineup">
+              <button
+                type="button"
+                class="mark mark-cheaptoy"
+                data-open="cheaptoy"
+                aria-label="Xem dự án cá nhân Cheap Toy’s"
+                aria-haspopup="dialog"
+              >
+                <span class="emblem"
+                  ><img
+                    src="assets/portfolio/fast/marks/cheaptoy.jpg"
+                    decoding="async"
+                    fetchpriority="low"
+                    alt="Cheap Toy’s" /></span
+                ><span>Cheap Toy’s</span>
+              </button>
               <button
                 type="button"
                 data-open="core"
@@ -323,7 +338,9 @@
           ><button type="button" data-filter="social" aria-pressed="false" aria-controls="catalog">
             Mạng xã hội</button
           ><button type="button" data-filter="shop" aria-pressed="false" aria-controls="catalog">
-            Sàn TMĐT
+            Sàn TMĐT</button
+          ><button type="button" data-filter="own" aria-pressed="false" aria-controls="catalog">
+            Dự án cá nhân
           </button>
         </div>
         <p class="sr" id="activity" role="status"></p>
@@ -1343,6 +1360,59 @@
               <div class="tags"><span>Quảng cáo</span><span>Mạng xã hội</span></div>
             </div>
           </article>
+          <article class="project" id="pr-cheaptoy" data-skills="own social">
+            <div class="cover">
+              <img
+                fetchpriority="low"
+                loading="lazy"
+                decoding="async"
+                src="assets/portfolio/fast/marks/cheaptoy.jpg"
+                alt="Robot xanh cầm xe mô hình và đồ chơi của Cheap Toy’s"
+              />
+            </div>
+            <div class="cardbody">
+              <div class="project-top">
+                <span class="stamp cheaptoy" aria-hidden="true"
+                  ><img
+                    src="assets/portfolio/fast/marks/cheaptoy.jpg"
+                    alt="Cheap Toy’s"
+                    decoding="async"
+                    loading="lazy"
+                /></span>
+                <div>
+                  <p>Dự án cá nhân · Bán lẻ</p>
+                  <h3>Cheap Toy’s</h3>
+                </div>
+                <button
+                  type="button"
+                  class="project-button"
+                  aria-label="Xem dự án Cheap Toy’s"
+                  aria-haspopup="dialog"
+                  data-open="cheaptoy"
+                >
+                  <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" />
+                  </svg>
+                </button>
+                <a
+                  class="fallback"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://www.facebook.com/cheaptoy"
+                  aria-label="Mở trang Cheap Toy’s"
+                  ><svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" /></svg
+                ></a>
+              </div>
+              <p class="focus-note for-social for-own">
+                Fanpage bán xe mô hình và đồ chơi do tôi trực tiếp kinh doanh.
+              </p>
+              <p class="caption">
+                Cửa hàng xe mô hình và đồ chơi giá vừa túi tiền do tôi trực tiếp kinh doanh.
+              </p>
+              <div class="tags"><span>Dự án cá nhân</span><span>Mạng xã hội</span></div>
+            </div>
+          </article>
           <article class="project" id="pr-tet" data-skills="ads social">
             <div class="cover">
               <img
@@ -1403,7 +1473,7 @@
           aria-expanded="false"
           hidden
         >
-          <span>Xem tất cả 20 dự án</span>
+          <span>Xem tất cả 21 dự án</span>
           <svg class="icon i-down" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 3v17m-7-7 7 7 7-7" />
           </svg>
@@ -2652,23 +2722,76 @@
             <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
           ></a></div
       ></template>
+      <template id="tpl-cheaptoy"
+        ><div class="detail-top">
+          <span class="stamp cheaptoy" aria-hidden="true"
+            ><img
+              src="assets/portfolio/fast/marks/cheaptoy.jpg"
+              alt="Cheap Toy’s"
+              decoding="async"
+              loading="lazy"
+          /></span>
+          <div>
+            <p>Dự án cá nhân · Bán lẻ</p>
+            <h2 id="modal-title">Cheap Toy’s</h2>
+          </div>
+        </div>
+        <h3 class="case-title">Cheap Toy’s qua góc nhìn của người trực tiếp bán hàng</h3>
+        <h4>Cửa hàng của tôi</h4>
+        <p>
+          Cheap Toy’s là dự án kinh doanh cá nhân của tôi tại TP.HCM. Tôi bán xe mô hình và đồ chơi ở mức giá
+          phù hợp với học sinh, sinh viên và những bạn mới bắt đầu sưu tầm.
+        </p>
+        <h4>Một chiếc xe, hai cách chọn</h4>
+        <p>
+          Người mua để trưng trên bàn có thể muốn xem nước sơn, tỉ lệ và kích thước thực tế. Người chọn quà lại
+          cần biết mẫu nào vừa ngân sách, hộp trông ra sao và bao giờ nhận được. Cùng một sản phẩm, mỗi người
+          cần một câu trả lời khác nhau trước khi đặt mua.
+        </p>
+        <h4>Từ câu hỏi của khách đến nội dung bán hàng</h4>
+        <p>
+          Ở vai trò chủ shop, tôi quan tâm nhất đến những chi tiết khách còn phải nhắn tin hỏi sau khi đọc bài.
+          Đó là gợi ý để tôi chọn góc chụp, bổ sung thông tin sản phẩm và tư vấn sát với mục đích mua. Bạn có
+          thể ghé fanpage để xem các mẫu xe và liên hệ trực tiếp với cửa hàng.
+        </p>
+        <div class="linkrow">
+          <a class="textlink" href="https://www.facebook.com/cheaptoy" rel="noopener noreferrer" target="_blank"
+            >Ghé Cheap Toy’s trên Facebook
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+        <div class="connect">
+          <a class="btn primary" href="https://zalo.me/0866397978" rel="noopener noreferrer" target="_blank"
+            >Nhắn Zalo
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="textlink"
+            href="mailto:vuhongsonmkt@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1%20Cheap%20Toy%E2%80%99s&amp;body=Ch%C3%A0o%20S%C6%A1n%2C%0A%0AM%C3%ACnh%20v%E1%BB%ABa%20xem%20d%E1%BB%B1%20%C3%A1n%20Cheap%20Toy%E2%80%99s%20v%C3%A0%20mu%E1%BB%91n%20trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20m%E1%BB%99t%20d%E1%BB%B1%20%C3%A1n%20t%C6%B0%C6%A1ng%20t%E1%BB%B1.%0A%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20ho%E1%BA%B7c%20d%E1%BB%8Bch%20v%E1%BB%A5%20c%E1%BB%A7a%20m%C3%ACnh%3A%20%0AM%E1%BB%A5c%20ti%C3%AAu%3A%20%0AWebsite%20ho%E1%BA%B7c%20fanpage%20%28n%E1%BA%BFu%20c%C3%B3%29%3A%20%0A"
+            >Gửi email
+            <svg class="icon i-ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a></div
+      ></template>
       <section id="dich-vu" class="services space" aria-labelledby="services-title">
         <span class="anchor" id="skills"></span>
         <div class="wrap">
           <div class="eyebrow">Dịch vụ</div>
           <div class="heading">
-            <h2 id="services-title">Bạn cần hỗ trợ khâu nào<span class="period">?</span></h2>
+            <h2 id="services-title">Full Stack Marketing<span class="period">.</span></h2>
             <a class="textlink" href="#nganh-hang"
               >Xem theo ngành
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7" /></svg
             ></a>
           </div>
           <p class="section-copy">
-            Bạn có thể giao cho tôi một kênh đang gặp khó khăn hoặc cùng tôi xây dựng kế hoạch marketing tổng
-            thể. Chọn biểu tượng để xem cách triển khai và phần bàn giao, hoặc khám phá
-            <a class="more-skills" href="#chuyen-mon">các hạng mục chuyên sâu</a>.
+            Tôi cùng doanh nghiệp xây dựng kế hoạch từ lúc chọn thị trường đến khi khách quay lại mua. Bạn có
+            thể giao tôi điều phối toàn bộ hoặc chọn một phần việc để bổ sung cho đội ngũ hiện có.
           </p>
-          <div class="service-stage">
+          <nav class="service-map" aria-label="Danh mục dịch vụ">
+            <a href="#tong-the">Marketing trọn gói</a><a href="#chuyen-mon">Hạng mục chuyên sâu</a
+            ><a href="#tuong-tac">Tăng tương tác</a><a href="#san-pham-ai">AI &amp; phần mềm</a>
+          </nav>
+          <div id="tong-the" class="service-stage">
             <div class="dial" role="group" aria-label="Chọn dịch vụ marketing">
               <div class="dial-lines" aria-hidden="true">
                 <div class="ticks"></div>
@@ -2791,7 +2914,7 @@
             </div>
             <div class="service-info">
               <div class="service-controls">
-                <span>Khám phá dịch vụ</span>
+                <span>Chọn dịch vụ</span>
                 <button type="button" aria-label="Dịch vụ trước">
                   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M20 12H4m7-7-7 7 7 7" />
@@ -2807,25 +2930,99 @@
                 <article id="offer-0" class="offer">
                   <h3>Marketing trọn gói</h3>
                   <p>
-                    Nếu bạn đang phải tự nối việc giữa người viết bài, bên chạy quảng cáo và đội bán hàng, tôi
-                    có thể đứng ra điều phối từ kế hoạch đến triển khai. Chúng ta bắt đầu với sản phẩm cần bán,
-                    nhóm khách có khả năng mua và năng lực phục vụ thực tế.
+                    Khách thấy video, tìm tên bạn trên Google rồi nhắn Zalo để hỏi giá. Ai theo dõi hành trình
+                    đó và biết đơn hàng đến từ đâu? Tôi kết nối các khâu dưới đây trong cùng một kế hoạch.
                   </p>
-                  <ul>
-                    <li>Rà soát thương hiệu, đối thủ, hành trình mua và những điểm khách thường dừng lại.</li>
-                    <li>Phân vai cho website, SEO, mạng xã hội, quảng cáo và sàn theo từng giai đoạn.</li>
-                    <li>
-                      Lập lịch sản xuất, thống nhất cách tiếp nhận khách và cùng đội kinh doanh đọc lại kết quả.
-                    </li>
-                  </ul>
-                  <div class="handover">
-                    <h4>Bạn nhận được gì?</h4>
-                    <p>
-                      Một kế hoạch có thứ tự ưu tiên, ngân sách dự kiến, đầu mối phụ trách và lịch đánh giá.
-                      Từng hạng mục được chốt trước để bạn biết công việc nào đang diễn ra và khi nào cần tham
-                      gia.
-                    </p>
+                  <div class="phases">
+                    <details>
+                      <summary><b>01</b>Thị trường &amp; mục tiêu kinh doanh</summary>
+                      <div>
+                        <p>
+                          Tôi cùng bạn xem sản phẩm nào còn dư địa lợi nhuận, đội ngũ có thể phục vụ bao nhiêu
+                          đơn và khách thường cân nhắc những lựa chọn nào. Tôi đối chiếu dữ liệu bán hàng với
+                          phản hồi của người đã mua và lý do khách từ chối.
+                        </p>
+                        <p>
+                          <strong>Đầu ra</strong> Nhóm khách ưu tiên, mục tiêu theo giai đoạn và mức chi phí tìm
+                          khách phù hợp với biên lợi nhuận.
+                        </p>
+                      </div>
+                    </details>
+                    <details>
+                      <summary><b>02</b>Định vị thương hiệu &amp; sản phẩm</summary>
+                      <div>
+                        <p>
+                          Tôi xác định lý do khách nên chọn bạn, kiểm tra bằng chứng cho từng lợi thế và xây
+                          dựng cách giới thiệu sản phẩm theo từng nhu cầu. Chẳng hạn, khách sỉ quan tâm năng lực
+                          cung ứng còn khách lẻ thường cần biết sản phẩm có hợp với mình hay không.
+                        </p>
+                        <p>
+                          <strong>Đầu ra</strong> Bảng so sánh đối thủ, thông điệp chủ đạo, cách chia gói sản
+                          phẩm và nguyên tắc dùng hình ảnh, giọng văn.
+                        </p>
+                      </div>
+                    </details>
+                    <details>
+                      <summary><b>03</b>Kênh bán hàng &amp; nền tảng dữ liệu</summary>
+                      <div>
+                        <p>
+                          Tôi vẽ lại đường đi từ lần tìm kiếm đầu tiên đến khi khách liên hệ. Website, trang
+                          đích, fanpage, gian hàng và biểu mẫu có nhiệm vụ riêng. Tôi cùng đội bán hàng thống
+                          nhất cách ghi nhận nguồn khách và người phụ trách từng yêu cầu.
+                        </p>
+                        <p>
+                          <strong>Đầu ra</strong> Sơ đồ các kênh, danh sách điểm cần xây hoặc sửa, quy ước ghi
+                          nhận lượt gọi, tin nhắn và đơn hàng.
+                        </p>
+                      </div>
+                    </details>
+                    <details>
+                      <summary><b>04</b>Nội dung, SEO &amp; quảng cáo</summary>
+                      <div>
+                        <p>
+                          Tôi phân bổ chủ đề cho từng giai đoạn mua, từ video giúp nhận biết sản phẩm đến bài so
+                          sánh, hướng dẫn và trang báo giá. Tôi kết hợp SEO, liên kết từ nguồn liên quan và
+                          quảng cáo trả phí, thử thông điệp trên từng nhóm khách trước khi tăng ngân sách.
+                        </p>
+                        <p>
+                          <strong>Đầu ra</strong> Lịch sản xuất, bộ nội dung theo kênh, bản đồ từ khóa và phương
+                          án phân bổ ngân sách theo chiến dịch.
+                        </p>
+                      </div>
+                    </details>
+                    <details>
+                      <summary><b>05</b>Tư vấn, chuyển đổi &amp; chăm sóc lại</summary>
+                      <div>
+                        <p>
+                          Tôi rà soát trải nghiệm mua trên điện thoại, nội dung trả lời tin nhắn và cách chuyển
+                          khách cho nhân viên tư vấn. Với khách đã đồng ý nhận thông tin, tôi đề xuất lịch liên
+                          hệ lại qua email hoặc Zalo dựa trên nhu cầu và chu kỳ mua.
+                        </p>
+                        <p>
+                          <strong>Đầu ra</strong> Kịch bản tư vấn, các trạng thái khách trong hệ thống quản lý
+                          quan hệ khách hàng (CRM) và lịch chăm sóc sau bán.
+                        </p>
+                      </div>
+                    </details>
+                    <details>
+                      <summary><b>06</b>Đo lường, tối ưu &amp; bàn giao</summary>
+                      <div>
+                        <p>
+                          Tôi so sánh chi phí thu hút khách với lịch hẹn, đơn xác nhận, đơn hoàn và khả năng mua
+                          lại. Nếu lượt hỏi tăng mà doanh số đứng yên, tôi cùng đội bán hàng kiểm tra chất lượng
+                          khách, thời gian trả lời và lý do chưa chốt trước khi điều chỉnh quảng cáo.
+                        </p>
+                        <p>
+                          <strong>Đầu ra</strong> Bảng theo dõi theo nguồn, báo cáo theo kỳ, danh sách thử
+                          nghiệm tiếp theo và hướng dẫn để đội ngũ tiếp quản.
+                        </p>
+                      </div>
+                    </details>
                   </div>
+                  <p class="scope">
+                    Mở từng bước để xem công việc và phần bàn giao. Hai bên chốt phạm vi, người phụ trách, ngân
+                    sách và lịch đánh giá trước khi bắt đầu.
+                  </p>
                   <div class="connect">
                     <a
                       class="btn primary"
@@ -2866,6 +3063,23 @@
                       Chân dung nhóm khách ưu tiên, định hướng thông điệp và kế hoạch hành động theo từng giai
                       đoạn. Đội ngũ của bạn có căn cứ để chọn ý tưởng nên thử và biết lúc nào cần điều chỉnh.
                     </p>
+                  </div>
+                  <div class="phases example">
+                    <details>
+                      <summary>Ví dụ triển khai &amp; cách đánh giá</summary>
+                      <div>
+                        <h4>Chọn thị trường cho xưởng mới</h4>
+                        <p>
+                          Một xưởng cơ khí vừa mở có thể nhận cả đơn mẫu lẫn đơn sản xuất hàng loạt. Tôi sẽ tách
+                          hai nhóm khách, xem năng lực máy và thời gian báo giá trước khi chọn nhóm cần tiếp cận
+                          đầu tiên.
+                        </p>
+                        <p>
+                          <strong>Chỉ số theo dõi</strong> Tỷ lệ yêu cầu đúng năng lực xưởng, số báo giá được
+                          phản hồi và giá trị cơ hội bán hàng.
+                        </p>
+                      </div>
+                    </details>
                   </div>
                   <div class="connect">
                     <a
@@ -2909,6 +3123,23 @@
                       dung đều có đối tượng đọc và một hành động tiếp theo rõ ràng.
                     </p>
                   </div>
+                  <div class="phases example">
+                    <details>
+                      <summary>Ví dụ triển khai &amp; cách đánh giá</summary>
+                      <div>
+                        <h4>Từ câu hỏi trong hộp thư đến lịch đăng</h4>
+                        <p>
+                          Nếu khách liên tục hỏi spa về thời gian hồi phục, tôi đề xuất bài giải thích quy
+                          trình, video trả lời của người phụ trách chuyên môn và mẫu tin nhắn hướng dẫn đặt
+                          lịch. Cả ba cùng giải đáp một băn khoăn ở ba thời điểm khác nhau.
+                        </p>
+                        <p>
+                          <strong>Chỉ số theo dõi</strong> Lượt lưu, câu hỏi có nhu cầu cụ thể và lịch hẹn xuất
+                          phát từ từng nhóm nội dung.
+                        </p>
+                      </div>
+                    </details>
+                  </div>
                   <div class="connect">
                     <a
                       class="btn primary"
@@ -2950,6 +3181,23 @@
                       liệu. Trước khi bắt đầu, hai bên chốt rõ phần nào cần quay mới và phần nào có thể tận
                       dụng.
                     </p>
+                  </div>
+                  <div class="phases example">
+                    <details>
+                      <summary>Ví dụ triển khai &amp; cách đánh giá</summary>
+                      <div>
+                        <h4>Một buổi quay cho nhiều điểm bán</h4>
+                        <p>
+                          Với một mẫu xe sưu tầm, có thể quay cảnh mở hộp, chi tiết bánh xe và góc đặt cạnh bàn
+                          tay. Từ cùng bộ tư liệu, tôi dựng video dọc cho Reels, ảnh phân loại cho gian hàng và
+                          đoạn ngắn để nhân viên gửi khi khách hỏi kích thước.
+                        </p>
+                        <p>
+                          <strong>Chỉ số theo dõi</strong> Thời điểm người xem rời video, lượt xem đến đoạn giới
+                          thiệu sản phẩm và lượt chuyển sang trang mua.
+                        </p>
+                      </div>
+                    </details>
                   </div>
                   <div class="connect">
                     <a
@@ -2995,6 +3243,23 @@
                       nào đang tạo cơ hội bán hàng và giả thuyết nào cần kiểm tra trong lần thử tiếp theo.
                     </p>
                   </div>
+                  <div class="phases example">
+                    <details>
+                      <summary>Ví dụ triển khai &amp; cách đánh giá</summary>
+                      <div>
+                        <h4>Khi tin nhắn rẻ nhưng ít lịch hẹn</h4>
+                        <p>
+                          Tôi phân loại các cuộc trò chuyện theo nhu cầu, địa điểm và thời điểm sử dụng. Sau đó
+                          tôi thử đưa điều kiện đặt dịch vụ vào mẫu quảng cáo và đối chiếu với lịch hẹn thực tế
+                          trước khi phân bổ lại ngân sách.
+                        </p>
+                        <p>
+                          <strong>Chỉ số theo dõi</strong> Chi phí cho một khách phù hợp, tỷ lệ từ hỏi sang đặt
+                          và chi phí cho mỗi lịch hẹn được xác nhận.
+                        </p>
+                      </div>
+                    </details>
+                  </div>
                   <div class="connect">
                     <a
                       class="btn primary"
@@ -3034,6 +3299,23 @@
                       Gian hàng có cấu trúc rõ ràng, bộ trang sản phẩm được chuẩn hóa và lịch chăm sóc định kỳ.
                       Tôi cùng bạn xác định sản phẩm nên ưu tiên dựa trên nhu cầu và khả năng cung ứng.
                     </p>
+                  </div>
+                  <div class="phases example">
+                    <details>
+                      <summary>Ví dụ triển khai &amp; cách đánh giá</summary>
+                      <div>
+                        <h4>Khách xem hàng rồi rời giỏ</h4>
+                        <p>
+                          Trên Shopee hoặc TikTok Shop, tôi kiểm tra độ khớp giữa ảnh bìa, giá hiển thị và phân
+                          loại còn hàng. Tôi tính lại mức ưu đãi sau phí sàn, vận chuyển và chi phí quảng cáo để
+                          chọn chương trình phù hợp.
+                        </p>
+                        <p>
+                          <strong>Chỉ số theo dõi</strong> Lượt thêm vào giỏ, đơn hoàn tất, lý do hủy hoặc hoàn
+                          và lợi nhuận còn lại theo nhóm hàng.
+                        </p>
+                      </div>
+                    </details>
                   </div>
                   <div class="connect">
                     <a
@@ -3077,6 +3359,23 @@
                       Website hoặc landing page hoàn chỉnh theo phạm vi dự án, hướng dẫn cập nhật và danh sách
                       những điểm cần theo dõi sau khi ra mắt.
                     </p>
+                  </div>
+                  <div class="phases example">
+                    <details>
+                      <summary>Ví dụ triển khai &amp; cách đánh giá</summary>
+                      <div>
+                        <h4>Một biểu mẫu cho khách cần báo giá</h4>
+                        <p>
+                          Với dịch vụ in mẫu, khách đã có bản vẽ cần chỗ gửi tệp. Khách mới có ý tưởng lại cần
+                          hướng dẫn chụp mẫu và mô tả kích thước. Tôi thiết kế hai lối gửi yêu cầu, sau đó thử
+                          toàn bộ quy trình trên điện thoại.
+                        </p>
+                        <p>
+                          <strong>Chỉ số theo dõi</strong> Lượt bắt đầu và hoàn tất biểu mẫu, lỗi gửi tệp và số
+                          yêu cầu có đủ dữ liệu để báo giá.
+                        </p>
+                      </div>
+                    </details>
                   </div>
                   <div class="connect">
                     <a
@@ -3123,6 +3422,23 @@
                       backlink, bạn có danh sách liên kết để kiểm tra nguồn, trang đích và mức độ phù hợp.
                     </p>
                   </div>
+                  <div class="phases example">
+                    <details>
+                      <summary>Ví dụ triển khai &amp; cách đánh giá</summary>
+                      <div>
+                        <h4>Chọn đúng trang cho từng truy vấn</h4>
+                        <p>
+                          Với logistics, người hỏi về chứng từ cần một hướng dẫn, còn người tìm cước vận chuyển
+                          theo tuyến cần trang dịch vụ. Tôi liên kết hai nội dung với nhau, kiểm tra lập chỉ mục
+                          và chọn nguồn backlink có độc giả liên quan.
+                        </p>
+                        <p>
+                          <strong>Chỉ số theo dõi</strong> Truy vấn và lượt nhấp trong Search Console, trang
+                          mang lại yêu cầu báo giá và chất lượng nguồn liên kết.
+                        </p>
+                      </div>
+                    </details>
+                  </div>
                   <div class="connect">
                     <a
                       class="btn primary"
@@ -3165,6 +3481,23 @@
                       Bảng chỉ số dễ đọc, nhận xét về nguyên nhân có thể xảy ra và danh sách hành động ưu tiên.
                       Những điểm chưa đủ dữ liệu được ghi rõ để hai bên biết cần bổ sung gì.
                     </p>
+                  </div>
+                  <div class="phases example">
+                    <details>
+                      <summary>Ví dụ triển khai &amp; cách đánh giá</summary>
+                      <div>
+                        <h4>Khi nhiều kênh cùng ghi nhận một đơn</h4>
+                        <p>
+                          Khách có thể xem quảng cáo, quay lại từ Google rồi gọi điện. Tôi rà soát tham số theo
+                          dõi đường dẫn, cách ghi nhận sự kiện và mã đơn trong dữ liệu bán hàng để tránh cộng
+                          trùng, đồng thời ghi rõ phần chưa thể xác định nguồn.
+                        </p>
+                        <p>
+                          <strong>Chỉ số theo dõi</strong> Chi phí trên mỗi đơn hợp lệ, tỷ lệ chuyển đổi theo
+                          giai đoạn và chênh lệch giữa báo cáo quảng cáo với đơn thực tế.
+                        </p>
+                      </div>
+                    </details>
                   </div>
                   <div class="connect">
                     <a
@@ -3403,6 +3736,295 @@
                 </div>
               </details>
             </div>
+          </section>
+          <section id="tuong-tac" class="extras" aria-labelledby="social-title">
+            <div class="eyebrow">Dịch vụ theo nền tảng</div>
+            <div class="sector-heading">
+              <h2 id="social-title">Tăng tương tác đa nền tảng<span class="period">.</span></h2>
+              <p>
+                Tôi nhận các gói tăng tương tác (buff) cho cá nhân, cửa hàng và doanh nghiệp. Chọn nền tảng bên
+                dưới để xem từng hạng mục.
+              </p>
+            </div>
+            <div class="networks">
+              <details class="network n0">
+                <summary>
+                  <i aria-hidden="true"
+                    ><svg viewBox="0 0 24 24">
+                      <path
+                        d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"
+                      /></svg></i
+                  ><span>Facebook<small>Fanpage, bài viết, nhóm &amp; livestream</small></span>
+                </summary>
+                <div>
+                  <ul>
+                    <li>Lượt thích bài viết, thích và theo dõi trang, theo dõi hồ sơ cá nhân.</li>
+                    <li>Bình luận, thích bình luận, chia sẻ và tự động thích bài mới.</li>
+                    <li>Lượt xem video, story, người xem livestream và thành viên nhóm.</li>
+                    <li>Hỗ trợ thu thập đánh giá fanpage từ khách đã sử dụng dịch vụ.</li>
+                  </ul>
+                  <a
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="textlink"
+                    href="https://zalo.me/0866397978"
+                    >Hỏi gói phù hợp
+                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                      <path d="M5 19 19 5M6 5h13v13" /></svg
+                  ></a>
+                </div>
+              </details>
+              <details class="network n1">
+                <summary>
+                  <i aria-hidden="true"
+                    ><svg viewBox="0 0 24 24">
+                      <path
+                        d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"
+                      /></svg></i
+                  ><span>TikTok<small>Video ngắn, hồ sơ &amp; TikTok LIVE</small></span>
+                </summary>
+                <div>
+                  <ul>
+                    <li>Lượt xem, thả tim và theo dõi kênh.</li>
+                    <li>Bình luận, chia sẻ và lưu video vào mục yêu thích.</li>
+                    <li>Người xem livestream theo lịch phát.</li>
+                  </ul>
+                  <a
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="textlink"
+                    href="https://zalo.me/0866397978"
+                    >Hỏi gói phù hợp
+                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                      <path d="M5 19 19 5M6 5h13v13" /></svg
+                  ></a>
+                </div>
+              </details>
+              <details class="network n2">
+                <summary>
+                  <i aria-hidden="true"
+                    ><svg viewBox="0 0 24 24">
+                      <path
+                        d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"
+                      /></svg></i
+                  ><span>Instagram<small>Bài đăng, Reels &amp; hồ sơ</small></span>
+                </summary>
+                <div>
+                  <ul>
+                    <li>Lượt thích, theo dõi tài khoản và bình luận.</li>
+                    <li>Lượt xem video và Reels.</li>
+                    <li>Gói tự động theo bài mới cho lượt thích và lượt xem.</li>
+                  </ul>
+                  <a
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="textlink"
+                    href="https://zalo.me/0866397978"
+                    >Hỏi gói phù hợp
+                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                      <path d="M5 19 19 5M6 5h13v13" /></svg
+                  ></a>
+                </div>
+              </details>
+              <details class="network n3">
+                <summary>
+                  <i aria-hidden="true"
+                    ><svg viewBox="0 0 24 24">
+                      <path
+                        d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"
+                      /></svg></i
+                  ><span>YouTube<small>Video dài, Shorts &amp; phát trực tiếp</small></span>
+                </summary>
+                <div>
+                  <ul>
+                    <li>Lượt xem, thích video và đăng ký kênh.</li>
+                    <li>Bình luận và lượt thích bình luận.</li>
+                    <li>Người xem trong buổi phát trực tiếp.</li>
+                  </ul>
+                  <a
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="textlink"
+                    href="https://zalo.me/0866397978"
+                    >Hỏi gói phù hợp
+                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                      <path d="M5 19 19 5M6 5h13v13" /></svg
+                  ></a>
+                </div>
+              </details>
+              <details class="network n4">
+                <summary>
+                  <i aria-hidden="true"
+                    ><svg viewBox="0 0 24 24">
+                      <path
+                        d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"
+                      /></svg></i
+                  ><span>X (Twitter)<small>Tài khoản, bài đăng &amp; thăm dò</small></span>
+                </summary>
+                <div>
+                  <ul>
+                    <li>Lượt thích, theo dõi và xem bài đăng.</li>
+                    <li>Lượt đăng lại (repost) và lượt tham gia bình chọn.</li>
+                  </ul>
+                  <a
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="textlink"
+                    href="https://zalo.me/0866397978"
+                    >Hỏi gói phù hợp
+                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                      <path d="M5 19 19 5M6 5h13v13" /></svg
+                  ></a>
+                </div>
+              </details>
+              <details class="network n5">
+                <summary>
+                  <i aria-hidden="true"
+                    ><svg viewBox="0 0 24 24">
+                      <path
+                        d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"
+                      /></svg></i
+                  ><span>Threads<small>Hồ sơ &amp; bài viết</small></span>
+                </summary>
+                <div>
+                  <ul>
+                    <li>Lượt thích cho bài viết cụ thể.</li>
+                    <li>Người theo dõi trang cá nhân hoặc thương hiệu.</li>
+                  </ul>
+                  <a
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="textlink"
+                    href="https://zalo.me/0866397978"
+                    >Hỏi gói phù hợp
+                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                      <path d="M5 19 19 5M6 5h13v13" /></svg
+                  ></a>
+                </div>
+              </details>
+              <details class="network n6">
+                <summary>
+                  <i aria-hidden="true">+</i
+                  ><span
+                    >Google Maps, website &amp; Discord<small
+                      >Hồ sơ địa phương, truy cập &amp; cộng đồng</small
+                    ></span
+                  >
+                </summary>
+                <div>
+                  <ul>
+                    <li>Google Maps — thiết lập đường dẫn để khách thực tế đánh giá trải nghiệm.</li>
+                    <li>
+                      Website — tăng lượt truy cập theo trang đích, đối chiếu nguồn và hành động sau khi truy
+                      cập.
+                    </li>
+                    <li>Discord — thu hút thành viên cho máy chủ cộng đồng.</li>
+                  </ul>
+                  <a
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="textlink"
+                    href="https://zalo.me/0866397978"
+                    >Hỏi gói phù hợp
+                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                      <path d="M5 19 19 5M6 5h13v13" /></svg
+                  ></a>
+                </div>
+              </details>
+            </div>
+            <div class="consult">
+              <p>
+                <b>Để nhận báo giá</b> Gửi tôi đường dẫn công khai, mục tiêu và thời gian dự kiến. Tôi sẽ trao
+                đổi về phương thức, chi phí và giới hạn theo chính sách từng nền tảng. Lượt tương tác không bảo
+                đảm đơn hàng. Bạn không cần gửi mật khẩu hay mã xác thực.
+              </p>
+              <a target="_blank" rel="noopener noreferrer" class="textlink" href="https://zalo.me/0866397978"
+                >Trao đổi qua Zalo
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
+              ></a>
+            </div>
+          </section>
+          <section class="extras" id="san-pham-ai" aria-labelledby="tools-title">
+            <div class="eyebrow">Sản phẩm số</div>
+            <div class="sector-heading">
+              <h2 id="tools-title">AI &amp; phần mềm<span class="period">.</span></h2>
+              <p>
+                Tôi cung cấp các gói lưu trữ, công cụ sáng tạo và ứng dụng văn phòng. Bạn cho tôi biết công việc
+                cần làm, thiết bị sử dụng và thời hạn mong muốn để nhận tư vấn và báo giá.
+              </p>
+            </div>
+            <div class="products">
+              <article>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 8l4-4v16" stroke="#4285f4" stroke-width="4" />
+                  <path d="M8 8l4-4" stroke="#ea4335" stroke-width="4" />
+                  <path d="M12 12v5" stroke="#fbbc04" stroke-width="4" />
+                  <path d="M12 17v3" stroke="#34a853" stroke-width="4" /></svg
+                ><small>Lưu trữ &amp; chia sẻ</small>
+                <h3>Google One</h3>
+                <p>
+                  Bạn thường xuyên phải dọn Gmail hoặc thiếu chỗ lưu ảnh và video? Tôi giúp bạn chọn dung lượng
+                  dùng chung cho Google Drive, Gmail và Google Photos theo lượng tư liệu đang có.
+                </p>
+                <p class="verify">
+                  <b>Cần kiểm tra trước khi mua</b>Dung lượng, số người dùng và quyền lợi AI đi kèm từng gói.
+                </p>
+                <a target="_blank" rel="noopener noreferrer" class="textlink" href="https://zalo.me/0866397978"
+                  >Hỏi giá qua Zalo
+                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M5 19 19 5M6 5h13v13" /></svg
+                ></a>
+              </article>
+              <article>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="currentColor"
+                    d="M3 5h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2m16 5 4-3v10l-4-3Z"
+                  />
+                  <path fill="white" d="M7 8v8l6-4Z" /></svg
+                ><small>Tạo video bằng AI</small>
+                <h3>Veo 3</h3>
+                <p>
+                  Bạn cần thử một ý tưởng quảng cáo trước khi quay? Veo 3 giúp tạo đoạn video từ mô tả, chẳng
+                  hạn một cảnh sản phẩm trên bàn với góc máy và ánh sáng theo ý tưởng của bạn.
+                </p>
+                <p class="verify">
+                  <b>Cần kiểm tra trước khi mua</b>Công cụ truy cập, phiên bản được hỗ trợ, hạn mức tạo video và
+                  khu vực sử dụng.
+                </p>
+                <a target="_blank" rel="noopener noreferrer" class="textlink" href="https://zalo.me/0866397978"
+                  >Hỏi giá qua Zalo
+                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M5 19 19 5M6 5h13v13" /></svg
+                ></a>
+              </article>
+              <article>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="1.5" y="1.5" width="10" height="10" fill="#f35325" />
+                  <rect x="12.5" y="1.5" width="10" height="10" fill="#81bc06" />
+                  <rect x="1.5" y="12.5" width="10" height="10" fill="#05a6f0" />
+                  <rect x="12.5" y="12.5" width="10" height="10" fill="#ffba08" /></svg
+                ><small>Văn phòng &amp; cộng tác</small>
+                <h3>Microsoft 365</h3>
+                <p>
+                  Soạn đề xuất bằng Word, tổng hợp số liệu với Excel, trình bày kế hoạch trên PowerPoint và lưu
+                  tài liệu trên OneDrive. Tôi tư vấn theo nhu cầu cá nhân, gia đình hoặc nhóm làm việc.
+                </p>
+                <p class="verify">
+                  <b>Cần kiểm tra trước khi mua</b>Số người, thiết bị, ứng dụng cần dùng và điều kiện sử dụng
+                  Copilot.
+                </p>
+                <a target="_blank" rel="noopener noreferrer" class="textlink" href="https://zalo.me/0866397978"
+                  >Hỏi giá qua Zalo
+                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M5 19 19 5M6 5h13v13" /></svg
+                ></a>
+              </article>
+            </div>
+            <p class="terms">
+              Tính năng AI, hạn mức và giá có thể thay đổi theo gói, tài khoản và khu vực. Hãy xác nhận quyền
+              lợi, thời hạn và điều kiện gia hạn với tôi trước khi đặt mua.
+            </p>
           </section>
           <section id="nganh-hang" aria-labelledby="industry-title">
             <div class="sector-heading">
