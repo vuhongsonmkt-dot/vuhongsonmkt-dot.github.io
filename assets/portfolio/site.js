@@ -182,6 +182,9 @@
   let selectedChat = 0;
   function showChat(i) {
     selectedChat = i;
+    document.querySelector(".chat-count").textContent = [i + 1, chats.length]
+      .map((n) => String(n).padStart(2, "0"))
+      .join(" / ");
     topics.forEach((button, j) => {
       button.setAttribute("aria-pressed", String(i === j));
       chats[j].hidden = i !== j;
