@@ -177,50 +177,227 @@
     },
     true,
   );
-  const topics = [...document.querySelectorAll(".topics button")];
-  const chats = topics.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
-  let selectedChat = 0;
-  function showChat(i) {
-    selectedChat = i;
-    document.querySelector(".chat-count").textContent = [i + 1, chats.length]
-      .map((n) => String(n).padStart(2, "0"))
-      .join(" / ");
-    topics.forEach((button, j) => {
-      button.setAttribute("aria-pressed", String(i === j));
-      chats[j].hidden = i !== j;
+  // Keep one copy of each photo. Positions wrap outside the visible part of the rail.
+  const rail = document.querySelector(".voice-rail");
+  const photos = [...rail.querySelectorAll(".voice-photo")];
+  const viewer = document.querySelector(".viewer");
+  const stage = viewer.querySelector(".photo-stage");
+  const full = stage.querySelector("img");
+  const play = document.querySelector(".play-toggle");
+  const counter = document.querySelector(".voice-count b");
+  const zoom = viewer.querySelector(".photo-zoom");
+  const total = photos.length;
+  const wrap = (n) => ((n % total) + total) % total;
+  const number = (n) => String(n + 1).padStart(2, "0");
+  let position = 0,
+    target = 0,
+    step = 1,
+    half = 0,
+    timer,
+    frame;
+  let playing = !reduced.matches,
+    visible = false,
+    held = false,
+    hovered = false;
+  function draw(next) {
+    position = next;
+    photos.forEach((card, i) => {
+      const distance = wrap(i - position + total / 2) - total / 2;
+      card.style.transform = "translate3d(" + distance * step + "px,0,0)";
+      card.tabIndex = Math.abs(distance) <= half + 0.02 ? 0 : -1;
     });
   }
-  showChat(0);
-  topics.forEach((button, i) =>
-    button.addEventListener("click", () => {
-      showChat(i);
-      if (!reduced.matches)
-        chats[i].animate?.(
-          [
-            { opacity: 0.3, transform: "translateY(6px)" },
-            { opacity: 1, transform: "none" },
-          ],
-          { duration: 220 },
-        );
+  function sizeRail() {
+    const w = photos[0].getBoundingClientRect().width;
+    step = w + parseFloat(getComputedStyle(rail).columnGap);
+    half = Math.floor((rail.clientWidth - w + 2) / (2 * step));
+    draw(position);
+  }
+  function schedule() {
+    clearTimeout(timer);
+    if (playing && visible && !held && !hovered && !document.hidden && !viewer.open && !dialog.open) {
+      timer = setTimeout(() => go(target + 1, 780), 4400);
+    }
+  }
+  function go(next, duration = 410) {
+    cancelAnimationFrame(frame);
+    target = next;
+    counter.textContent = number(wrap(target));
+    const start = position,
+      time = performance.now();
+    function tick(now) {
+      const t = reduced.matches ? 1 : Math.max(0, Math.min(1, (now - time) / duration));
+      draw(start + (next - start) * (1 - Math.pow(1 - t, 3)));
+      if (t < 1) frame = requestAnimationFrame(tick);
+      else {
+        target = wrap(next);
+        draw(target);
+      }
+    }
+    tick(time);
+    schedule();
+  }
+  function setPlaying(on) {
+    playing = on;
+    play.setAttribute("aria-pressed", String(on));
+    play.setAttribute("aria-label", on ? "Tạm dừng dải phản hồi" : "Tự động chạy dải phản hồi");
+    schedule();
+  }
+  setPlaying(playing);
+  play.addEventListener("click", () => setPlaying(!playing));
+  reduced.addEventListener("change", () => setPlaying(!reduced.matches));
+  document.addEventListener("visibilitychange", schedule);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      schedule();
+    }).observe(rail);
+  } else visible = true;
+  if ("ResizeObserver" in window) new ResizeObserver(sizeRail).observe(rail);
+  window.addEventListener("resize", sizeRail);
+  rail.addEventListener("pointerenter", (e) => {
+    if (e.pointerType === "mouse") {
+      hovered = true;
+      schedule();
+    }
+  });
+  rail.addEventListener("pointerleave", () => {
+    hovered = false;
+    schedule();
+  });
+  rail.addEventListener("focusin", (e) => {
+    if (e.target.matches(":focus-visible")) setPlaying(false);
+  });
+  dialog.addEventListener("close", schedule);
+  document.querySelector(".voice-prev").addEventListener("click", () => go(target - 1));
+  document.querySelector(".voice-next").addEventListener("click", () => go(target + 1));
+  rail.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.preventDefault();
+    const next = photos.indexOf(e.target) + (e.key === "ArrowRight" ? 1 : -1);
+    go(target + wrap(next - target + total / 2) - total / 2);
+    photos[wrap(next)].focus({ preventScroll: true });
+  });
+  // Capture only horizontal drags, leaving vertical scrolling and pinch gestures to the browser.
+  function swipe(surface, isViewer) {
+    let gesture,
+      moved = false;
+    surface.addEventListener("pointerdown", (e) => {
+      if (!e.isPrimary || e.button !== 0 || gesture) return;
+      moved = false;
+      if (isViewer && stage.classList.contains("zoomed")) return;
+      gesture = { id: e.pointerId, x: e.clientX, y: e.clientY };
+      if (!isViewer) {
+        held = true;
+        schedule();
+      }
+    });
+    surface.addEventListener("pointermove", (e) => {
+      if (!gesture || gesture.id !== e.pointerId) return;
+      const dx = e.clientX - gesture.x;
+      if (!moved) {
+        if (Math.abs(dx) < 7 || Math.abs(dx) < Math.abs(e.clientY - gesture.y)) return;
+        moved = true;
+        gesture.start = position;
+        surface.setPointerCapture(e.pointerId);
+        surface.classList.add("dragging");
+        if (!isViewer) cancelAnimationFrame(frame);
+      }
+      if (!isViewer) draw(gesture.start - dx / step);
+    });
+    function finish(e) {
+      if (!gesture || (e.pointerId != null && gesture.id !== e.pointerId)) return;
+      const g = gesture;
+      gesture = null;
+      surface.classList.remove("dragging");
+      if (!isViewer) held = false;
+      if (!moved) {
+        schedule();
+        return;
+      }
+      const dx = e.type === "pointerup" ? e.clientX - g.x : 0;
+      if (isViewer) {
+        if (Math.abs(dx) > 36) showPhoto(selected - Math.sign(dx));
+      } else {
+        const delta =
+          Math.abs(dx) > Math.min(50, step / 4)
+            ? Math.sign(dx) * Math.max(1, Math.round(Math.abs(dx) / step))
+            : 0;
+        go(Math.round(g.start) - delta);
+      }
+    }
+    ["pointerup", "pointercancel"].forEach((name) => window.addEventListener(name, finish));
+    surface.addEventListener("lostpointercapture", (e) => {
+      if (e.target === surface) finish(e);
+    });
+    window.addEventListener("blur", finish);
+    surface.addEventListener(
+      "click",
+      (e) => {
+        if (moved && e.detail) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      },
+      true,
+    );
+  }
+  swipe(rail, false);
+  swipe(stage, true);
+  let selected = 0;
+  function setZoom(on, event) {
+    const r = full.getBoundingClientRect();
+    const x = event ? (event.clientX - r.left) / r.width : 0.5;
+    const y = event ? (event.clientY - r.top) / r.height : 0.5;
+    stage.classList.toggle("zoomed", on);
+    zoom.setAttribute("aria-pressed", String(on));
+    zoom.setAttribute("aria-label", on ? "Thu nhỏ ảnh" : "Phóng to ảnh");
+    stage.scrollLeft = on ? x * full.offsetWidth - stage.clientWidth / 2 : 0;
+    stage.scrollTop = on ? y * full.offsetHeight - stage.clientHeight / 2 : 0;
+  }
+  function showPhoto(index) {
+    selected = wrap(index);
+    const link = photos[selected];
+    const preview = link.querySelector("img");
+    viewer.querySelector("h2").textContent = link.dataset.title;
+    viewer.querySelector(".photo-number").textContent = number(selected) + " / " + number(total);
+    full.alt = preview.alt;
+    full.src = preview.src;
+    const large = new Image();
+    large.onload = () => {
+      if (viewer.open && photos[selected] === link) full.src = large.src;
+    };
+    large.src = link.href;
+    setZoom(false);
+  }
+  photos.forEach((card, i) =>
+    card.addEventListener("click", (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      viewer.showModal();
+      showPhoto(i);
+      schedule();
     }),
   );
-  document.querySelector(".enlarge").addEventListener("click", () => {
-    const box = document.createElement("div");
-    box.className = "chat-zoom";
-    const heading = document.createElement("h2");
-    heading.id = "modal-title";
-    heading.textContent = topics[selectedChat].textContent;
-    const img = chats[selectedChat].querySelector("img").cloneNode();
-    img.loading = "eager";
-    img.removeAttribute("width");
-    img.removeAttribute("height");
-    box.append(heading, img);
-    content.replaceChildren(box);
-    dialog.showModal();
-    dialog.scrollTop = 0;
+  viewer.addEventListener("close", () => {
+    const delta = wrap(selected - target + total / 2) - total / 2;
+    if (delta) go(target + delta);
+    if (rail.contains(document.activeElement)) photos[selected].focus({ preventScroll: true });
+    schedule();
   });
-  document.querySelector(".chat-images").addEventListener("click", (event) => {
-    if (event.target.matches("img")) document.querySelector(".enlarge").click();
+  viewer.querySelector(".photo-close").addEventListener("click", () => viewer.close());
+  viewer.querySelector(".photo-prev").addEventListener("click", () => showPhoto(selected - 1));
+  viewer.querySelector(".photo-next").addEventListener("click", () => showPhoto(selected + 1));
+  viewer.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+      e.preventDefault();
+      showPhoto(selected + (e.key === "ArrowLeft" ? -1 : 1));
+    }
+  });
+  zoom.addEventListener("click", () => setZoom(!stage.classList.contains("zoomed")));
+  full.addEventListener("click", (e) => setZoom(!stage.classList.contains("zoomed"), e));
+  viewer.addEventListener("click", (e) => {
+    if (e.target === stage || e.target === viewer) viewer.close();
   });
 
   // Keep the labels in place while the dial points to the current service.
@@ -352,6 +529,8 @@
   }
   showProjects();
   root.classList.add("ready");
+  sizeRail();
+  schedule();
   measureSections();
   if ("ResizeObserver" in window) {
     const sizes = new ResizeObserver(measureSections);
