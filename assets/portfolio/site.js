@@ -6,7 +6,7 @@
   const more = document.getElementById("xem-them");
   const feedback = document.getElementById("activity");
   const dialog = document.getElementById("specialty");
-  const initial = 6;
+  const initial = 7;
   let active = "all",
     expanded = false;
   function showProjects() {
@@ -23,7 +23,10 @@
       });
     }
     const visible = active === "all" && !expanded ? matches.slice(0, initial) : matches;
+    // Keep the remaining cards in complete pairs when a filter returns an odd count.
+    const lead = visible.length % 2 ? ordered.find((card) => visible.includes(card)) : null;
     cards.forEach((c) => {
+      c.classList.toggle("wide-case", c === lead);
       c.hidden = !visible.includes(c);
     });
     filters.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === active)));
@@ -964,7 +967,7 @@
     document.addEventListener("click", (event) => {
       const trigger = event.target.closest("[data-open]");
       if (!trigger) return;
-      // The full catalog is browsable even before the visitor expands its initial six cards.
+      // The full catalog is browsable even before the visitor expands the first rows.
       // Brand logos are independent of the catalog's current filter.
       const list =
         work.contains(trigger) && active !== "all"

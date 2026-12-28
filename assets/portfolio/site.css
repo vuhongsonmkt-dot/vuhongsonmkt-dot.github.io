@@ -1620,28 +1620,6 @@ body:has(dialog[open]) {
 .filters button {
   transition: border-color 0.25s;
 }
-@media (min-width: 711px) {
-  .work:is([data-view="shop"], [data-view="own"]) .project {
-    grid-column: 1/-1;
-    display: grid;
-    grid-template-columns: 40% auto;
-  }
-  .work:is([data-view="shop"], [data-view="own"]) .cover {
-    aspect-ratio: auto;
-    min-height: 245px;
-    position: relative;
-  }
-  .work:is([data-view="shop"], [data-view="own"]) .cardbody {
-    justify-content: center;
-    padding: clamp(24px, 3vw, 50px);
-  }
-  .work:is([data-view="shop"], [data-view="own"]) .focus-note {
-    font-size: 16px;
-  }
-  .work:is([data-view="seo"], [data-view="off"]) .catalog {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
 .lineup {
   background: #071f49;
 }
@@ -4919,40 +4897,36 @@ html:has(#specialty[open]) {
   }
 }
 
-/* The lead case and two supporting stories remain in catalog order. */
+/* Shared photo treatment for every project, including filtered results. */
 .case-kicker,
 .case-open,
 .case-highlight {
   display: none;
 }
-.work[data-view="all"] :is(#pr-core, #pr-pynt, #pr-clc) {
+.work .project {
   background: #082551;
   color: white;
   isolation: isolate;
   border-color: transparent;
   box-shadow: 0 16px 36px -24px #092a6766;
+  justify-content: flex-end;
+  min-height: clamp(340px, 25vw, 380px);
 }
-.work[data-view="all"] :is(#pr-core, #pr-pynt, #pr-clc) .project-top p {
-  color: #bfdcff;
-}
-.work[data-view="all"] :is(#pr-core, #pr-pynt, #pr-clc) .caption {
-  color: #f1f6ff;
-}
-.work[data-view="all"] :is(#pr-core, #pr-pynt, #pr-clc) .tags {
+.work .project .tags {
   margin: 0;
 }
-.work[data-view="all"] :is(#pr-core, #pr-pynt, #pr-clc) .tags span {
+.work .project .tags span {
   color: #e7f3ff;
   background: #ffffff17;
 }
-.work[data-view="all"] :is(#pr-core, #pr-pynt, #pr-clc) .project-button {
+.work .project .project-button {
   color: white;
   border-color: #ffffff80;
-  background: #ffffff13;
+  background: #061f494d;
   width: 44px;
   height: 44px;
 }
-.work[data-view="all"] :is(#pr-core, #pr-pynt, #pr-clc):hover .project-button {
+.work .project:hover .project-button {
   color: #0d50c6;
   background: white;
 }
@@ -4990,32 +4964,50 @@ html:has(#specialty[open]) {
 .work[data-view="all"] #pr-core .stamp {
   box-shadow: 0 0 0 1px #ffffff40;
 }
+
+.work .project .cover {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  z-index: -1;
+}
+.work .project .cover:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #061c41 1%, #041d43f5 29%, #031c4099 58%, #031c4005 95%);
+}
+.work .project .cardbody {
+  flex: none;
+  padding: clamp(20px, 2vw, 34px);
+  gap: 14px;
+}
+.work .project h3 {
+  font-size: clamp(22px, 1.9vw, 30px);
+  line-height: 1.22;
+}
+.work .project :is(.caption, .focus-note) {
+  color: #f1f6ff;
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 3.2em;
+}
+.work .project .project-top {
+  text-shadow: 0 1px 6px #02173480;
+}
+.work .project .project-top p {
+  color: #d8eaff;
+}
+
+.work .project:has(:focus-visible) {
+  outline: 3px solid var(--accent);
+}
 @media (min-width: 711px) {
-  .work[data-view="all"] .catalog {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+  .work .catalog {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .work[data-view="all"] .project {
-    grid-column: span 2;
-  }
-  .work[data-view="all"] #pr-core {
+  .work .wide-case {
     grid-column: 1/-1;
-  }
-  .work[data-view="all"] :is(#pr-clc, #pr-pynt) {
-    grid-column: span 3;
-    justify-content: end;
-    min-height: clamp(315px, 25vw, 380px);
-  }
-  .work[data-view="all"] :is(#pr-core, #pr-pynt, #pr-clc) .cover {
-    position: absolute;
-    inset: 0;
-    aspect-ratio: auto;
-    z-index: -1;
-  }
-  .work[data-view="all"] :is(#pr-core, #pr-pynt, #pr-clc) .cover:after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(0deg, #061c41 2%, #041d43eb 30%, #031c4080 62%, #031c4000);
   }
   .work[data-view="all"] #pr-core .cover {
     left: 39%;
@@ -5069,35 +5061,24 @@ html:has(#specialty[open]) {
   .work[data-view="all"] #pr-core .tags {
     order: 4;
   }
-  .work[data-view="all"] :is(#pr-pynt, #pr-clc) .cardbody {
-    flex: none;
-    padding: clamp(20px, 2vw, 34px);
-    gap: 14px;
-  }
-  .work[data-view="all"] :is(#pr-pynt, #pr-clc) h3 {
-    font-size: clamp(22px, 1.9vw, 30px);
-    line-height: 1.22;
-  }
-  .work[data-view="all"] :is(#pr-pynt, #pr-clc) .caption {
-    font-size: 15px;
-    line-height: 1.6;
-    min-height: 3.2em;
-  }
 }
 @media (min-width: 711px) and (max-width: 1000px) {
-  .work[data-view="all"] .project {
-    grid-column: span 3;
-  }
   .work[data-view="all"] #pr-core .cardbody {
     width: 60%;
     gap: 16px;
   }
-  .work[data-view="all"] :is(#pr-pynt, #pr-clc) .caption {
-    font-size: 14px;
-  }
+
 }
 @media (max-width: 710px) {
+  .work[data-view="all"] #pr-core .cover {
+    position: relative;
+    aspect-ratio: 1.8;
+  }
+  .work[data-view="all"] #pr-core .cover:after {
+    background: linear-gradient(transparent 58%, #082551);
+  }
   .work[data-view="all"] #pr-core .cardbody {
+    padding-top: 0;
     gap: 17px;
   }
   .work[data-view="all"] #pr-core .case-kicker {
@@ -5119,8 +5100,28 @@ html:has(#specialty[open]) {
   .work[data-view="all"] #pr-core h3 {
     font-size: clamp(16px, 5.4vw, 24px);
   }
-  .work[data-view="all"] :is(#pr-core, #pr-pynt, #pr-clc) .project-button {
+  .work .project .project-button {
     width: 36px;
     height: 36px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .work .project .cover:after {
+    background: linear-gradient(0deg, #061c41 3%, #041d43f5 37%, #031c40b8 60%, #031c4000 95%);
+  }
+  .work .project .cardbody {
+    padding: clamp(15px, 4vw, 21px);
+    gap: 12px;
+  }
+  .work .project :is(.caption, .focus-note) {
+    font-size: 14px;
+    min-height: 0;
+  }
+  .work .project h3 {
+    font-size: clamp(18px, 5.3vw, 22px);
+  }
+  .work .project .project-top {
+    gap: 10px;
   }
 }
