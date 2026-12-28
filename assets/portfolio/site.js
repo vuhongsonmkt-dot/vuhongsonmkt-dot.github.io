@@ -931,18 +931,34 @@
     }
     function bindDetails(selector, kind) {
       const entries = [...document.querySelectorAll(selector)];
-      entries.forEach((item, i) => {
+      entries.forEach((item) => {
         const trigger = item.querySelector("summary");
         trigger.setAttribute("aria-haspopup", "dialog");
         trigger.setAttribute("aria-controls", dialog.id);
         trigger.addEventListener("click", (event) => {
           event.preventDefault();
-          openReader(trigger, kind, entries, i);
+          const visibleEntries = entries.filter((entry) => !entry.hidden);
+          openReader(trigger, kind, visibleEntries, visibleEntries.indexOf(item));
         });
       });
     }
     bindDetails(".skills-grid details", "specialty");
     bindDetails(".networks .network", "network");
+    const products = [...document.querySelectorAll("#tools-grid .product")];
+    const productFilters = document.querySelectorAll(".product-filters button");
+    const count = document.querySelector(".tool-count");
+    productFilters.forEach((button) =>
+      button.addEventListener("click", () => {
+        const category = button.dataset.category;
+        productFilters.forEach((option) => option.setAttribute("aria-pressed", String(option === button)));
+        let shown = 0;
+        products.forEach((product) => {
+          product.hidden = category !== "all" && product.dataset.category !== category;
+          if (!product.hidden) shown++;
+        });
+        count.textContent = shown + " sản phẩm trong nhóm " + button.textContent;
+      }),
+    );
     bindDetails(".products .product", "product");
 
     document.addEventListener("click", (event) => {
