@@ -765,6 +765,7 @@
     const [back, forward] = dialog.querySelectorAll(".special-bottom button");
     const dismiss = dialog.querySelector(".special-close");
     const groups = {
+      model: { title: "Cheap Toy’s", unit: "Mẫu", render: renderModel },
       toys: { title: "Cheap Toy’s", unit: "Danh mục", render: renderToy },
       product: { title: "AI & phần mềm", unit: "Sản phẩm", render: renderProduct },
       project: { title: "Hồ sơ dự án", unit: "Dự án", render: renderCase },
@@ -797,6 +798,25 @@
       copy.append(fragment);
       page.append(identity, copy);
       page.querySelectorAll("img").forEach((img) => (img.loading = "eager"));
+      return page;
+    }
+
+    function renderModel(item) {
+      const page = document.createElement("article");
+      page.className = "special-wrap model-page";
+      const photo = item.querySelector("img").cloneNode(true);
+      photo.loading = "eager";
+      photo.alt = item.querySelector("strong").textContent + " · " + item.querySelector(".model-spec").textContent;
+      const figure = document.createElement("figure");
+      const caption = document.createElement("figcaption");
+      caption.textContent = "Ảnh minh họa bằng AI. Chi tiết thực tế có thể khác.";
+      figure.append(photo, caption);
+      const info = item.querySelector(".model-info").cloneNode(true);
+      const title = document.createElement("h2");
+      title.id = "model-title";
+      title.textContent = item.querySelector("strong").textContent;
+      info.querySelector("h3").before(title);
+      page.append(figure, info);
       return page;
     }
 
@@ -949,7 +969,7 @@
         exit.onfinish = exit.oncancel = done;
       } else done();
     }
-    function bindDetails(selector, kind) {
+    function bindDetails(selector, kind, getList) {
       const entries = [...document.querySelectorAll(selector)];
       entries.forEach((item) => {
         const trigger = item.querySelector("summary");
@@ -957,11 +977,55 @@
         trigger.setAttribute("aria-controls", dialog.id);
         trigger.addEventListener("click", (event) => {
           event.preventDefault();
-          const visibleEntries = entries.filter((entry) => !entry.hidden);
+          const visibleEntries = getList ? getList() : entries.filter((entry) => !entry.hidden);
           openReader(trigger, kind, visibleEntries, visibleEntries.indexOf(item));
         });
       });
     }
+    // Keep the full filtered list available to the reader even when the grid is collapsed.
+    const modelGrid = document.getElementById("model-grid");
+    const models = [...modelGrid.querySelectorAll(".model")];
+    const modelTabs = document.querySelector(".model-tabs");
+    const modelMore = document.querySelector(".model-more");
+    const modelStatus = document.querySelector(".model-status");
+    const previewSize = 8;
+    let matching = models;
+    function showModels(expanded) {
+      models.forEach((model) => {
+        const position = matching.indexOf(model);
+        model.hidden = position < 0 || (!expanded && position >= previewSize);
+      });
+      modelMore.hidden = matching.length <= previewSize;
+      modelMore.setAttribute("aria-expanded", String(expanded));
+      modelMore.querySelector("span").textContent = expanded
+        ? "Thu gọn"
+        : "Xem tất cả " + matching.length + " mẫu";
+      const visible = expanded ? matching.length : Math.min(previewSize, matching.length);
+      modelStatus.textContent = "Đang hiện " + visible + " trong " + matching.length + " mẫu.";
+    }
+    modelTabs.hidden = false;
+    modelTabs.querySelectorAll("button").forEach((button) => {
+      button.addEventListener("click", () => {
+        modelTabs.querySelectorAll("button").forEach((tab) => tab.setAttribute("aria-pressed", String(tab === button)));
+        const kind = button.dataset.kind;
+        matching = models.filter((model) => kind === "all" || model.dataset.kind === kind);
+        showModels(false);
+      });
+    });
+    modelMore.addEventListener("click", () => {
+      const expand = modelMore.getAttribute("aria-expanded") === "false";
+      showModels(expand);
+      if (expand) {
+        const next = matching[previewSize].querySelector("summary");
+        next.focus({ preventScroll: true });
+        next.scrollIntoView({ block: "start" });
+      } else {
+        modelTabs.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+        document.getElementById("mau-cheap-toys").scrollIntoView({ block: "start" });
+      }
+    });
+    showModels(false);
+    bindDetails(".model-grid .model", "model", () => matching);
     bindDetails(".toy-shelf details", "toys");
     bindDetails(".skills-grid details", "specialty");
     bindDetails(".networks .network", "network");
@@ -1005,7 +1069,8 @@
       event.preventDefault();
       collapse();
     });
-    dialog.addEventListener("keydown", (event) => {
+    document.addEventListener("keydown", (event) => {
+      if (!dialog.open) return;
       const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
       if (!step || event.metaKey || event.ctrlKey || event.altKey) return;
       event.preventDefault();
@@ -1114,14 +1179,15 @@
   window.addEventListener("resize", measureSections);
 
   // Resolve shared links after the project grid, feedback rail and fonts settle.
-  if (location.hash === "#cheap-toys" && performance.getEntriesByType("navigation")[0]?.type === "navigate") {
+  const toyAnchor = ["#cheap-toys", "#mau-cheap-toys"].includes(location.hash) ? location.hash : null;
+  if (toyAnchor && performance.getEntriesByType("navigation")[0]?.type === "navigate") {
     const guard = new AbortController();
     for (const type of ["pointerdown", "wheel", "keydown"]) {
       window.addEventListener(type, () => guard.abort(), { once: true, passive: true, signal: guard.signal });
     }
     const align = () => {
-      if (!guard.signal.aborted && location.hash === "#cheap-toys") {
-        document.getElementById("cheap-toys").scrollIntoView({ behavior: "instant" });
+      if (!guard.signal.aborted && location.hash === toyAnchor) {
+        document.querySelector(toyAnchor).scrollIntoView({ behavior: "instant" });
         measureSections();
       }
     };
