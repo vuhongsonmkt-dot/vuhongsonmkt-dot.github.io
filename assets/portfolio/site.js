@@ -765,6 +765,7 @@
     const [back, forward] = dialog.querySelectorAll(".special-bottom button");
     const dismiss = dialog.querySelector(".special-close");
     const groups = {
+      toys: { title: "Cheap Toy’s", unit: "Danh mục", render: renderToy },
       product: { title: "AI & phần mềm", unit: "Sản phẩm", render: renderProduct },
       project: { title: "Hồ sơ dự án", unit: "Dự án", render: renderCase },
       specialty: { title: "Hạng mục chuyên sâu", unit: "Hạng mục", render: renderService },
@@ -796,6 +797,22 @@
       copy.append(fragment);
       page.append(identity, copy);
       page.querySelectorAll("img").forEach((img) => (img.loading = "eager"));
+      return page;
+    }
+
+    function renderToy(item) {
+      const page = document.createElement("article");
+      page.className = "special-wrap toy-page";
+      const title = document.createElement("h2");
+      title.id = "toy-page-title";
+      title.textContent = item.querySelector("strong").textContent;
+      const photos = document.createElement("figure");
+      photos.append(item.querySelector("summary img").cloneNode(true));
+      const pair = item.querySelector(".toy-pair");
+      if (pair) photos.append(pair.cloneNode(true));
+      photos.append(item.querySelector("small").cloneNode(true));
+      photos.querySelectorAll("img").forEach((img) => (img.loading = "eager"));
+      page.append(title, photos, item.querySelector(".toy-info").cloneNode(true));
       return page;
     }
 
@@ -945,6 +962,7 @@
         });
       });
     }
+    bindDetails(".toy-shelf details", "toys");
     bindDetails(".skills-grid details", "specialty");
     bindDetails(".networks .network", "network");
     const products = [...document.querySelectorAll("#tools-grid .product")];
@@ -1104,6 +1122,7 @@
     const align = () => {
       if (!guard.signal.aborted && location.hash === "#cheap-toys") {
         document.getElementById("cheap-toys").scrollIntoView({ behavior: "instant" });
+        measureSections();
       }
     };
     window.addEventListener("load", async () => {

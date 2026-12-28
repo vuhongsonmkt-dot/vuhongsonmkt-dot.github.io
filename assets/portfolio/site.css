@@ -5151,7 +5151,7 @@ html:has(#specialty[open]) {
 .toy-scene figcaption {
   position: absolute;
   bottom: 3%;
-  right: 4%;
+  left: 4%;
   font-size: 11px;
   color: #173251;
 }
@@ -5326,5 +5326,148 @@ html:has(#specialty[open]) {
   }
   .toy-title h2 {
     font-size: clamp(40px, 12vw, 54px);
+  }
+}
+
+.toy-shelf {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.2vw, 36px);
+  margin-top: clamp(40px, 5vw, 76px);
+}
+.toy-shelf summary {
+  list-style: none;
+  border-radius: 18px;
+}
+.toy-shelf summary::-webkit-details-marker {
+  display: none;
+}
+.toy-shelf strong, .toy-shelf small, .toy-page small {
+  display: block;
+}
+.toy-shelf small, .toy-page small {
+  font-size: 12px;
+  margin-top: 10px;
+  color: var(--quiet);
+}
+.toy-shelf strong {
+  font-size: clamp(21px, 1.85vw, 28px);
+  letter-spacing: -.045em;
+  margin: 6px 0;
+  line-height: 1.35;
+}
+.toy-shelf summary:hover strong {
+  color: var(--accent);
+}
+.toy-shelf img, .toy-page img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: center 46%;
+  border-radius: 18px;
+}
+.toy-shelf .textlink .icon {
+  width: 16px;
+  height: 16px;
+}
+.toy-page {
+  display: grid;
+  grid-template-columns: 50% minmax(0, 1fr);
+  column-gap: 6%;
+  grid-template-rows: auto auto;
+  align-self: flex-start;
+  margin-block: auto;
+  padding-block: clamp(26px, 5vh, 68px);
+}
+.toy-page h2 {
+  align-self: end;
+  font-weight: 700;
+  font-size: clamp(32px, 3vw, 48px);
+}
+.toy-page figure {
+  grid-area: 1 / 1 / 3 / 2;
+  margin: 0;
+  align-self: center;
+}
+.toy-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+.toy-pair img {
+  object-position: center 48%;
+  border-radius: 12px;
+}
+.toy-pair img:last-child {
+  object-position: center 56%;
+}
+.toy-info {
+  margin-top: 20px;
+}
+.toy-info dl {
+  margin: 0;
+}
+.toy-info dt, .toy-info h3 {
+  color: var(--accent);
+  font-size: 18px;
+  font-weight: 600;
+}
+.toy-info dd, .toy-info p {
+  color: var(--quiet);
+  margin: 5px 0 16px;
+}
+.toy-info .btn {
+  margin-top: 8px;
+  font-size: 14px;
+  max-width: 100%;
+  text-align: center;
+  white-space: normal;
+}
+@media (max-width: 850px) {
+  .toy-page {
+    grid-template-columns: 1fr;
+    max-width: 590px;
+  }
+  .toy-page figure {
+    grid-area: auto;
+    margin-top: 20px;
+  }
+  .toy-info dd, .toy-info p {
+    font-size: 15px;
+  }
+  .toy-shelf strong {
+    font-size: 18px;
+  }
+}
+@media (max-width: 740px) {
+  .toy-shelf {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .toy-shelf summary {
+    display: grid;
+    grid-template-columns: 38% 1fr;
+    align-content: center;
+    column-gap: 4%;
+  }
+  .toy-shelf summary img {
+    grid-area: 1 / 1 / 4 / 2;
+    align-self: center;
+    border-radius: 12px;
+  }
+  .toy-shelf small {
+    font-size: 11px;
+    margin-top: auto;
+  }
+  .toy-shelf strong {
+    margin: 4px 0 0;
+    font-size: clamp(16px, 4.6vw, 22px);
+  }
+  .toy-shelf .textlink {
+    font-size: 12px;
+    gap: 4px;
+    margin-bottom: auto;
   }
 }
