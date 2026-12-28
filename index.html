@@ -37,7 +37,7 @@
       imagesrcset="assets/portfolio/fast/son-600.webp 600w, assets/portfolio/fast/son-960.webp 960w"
       imagesizes="(max-width: 710px) min(73vw, 350px), min(33vw, 470px)"
     />
-    <link rel="stylesheet" href="assets/portfolio/site.css?v=platform6" />
+    <link rel="stylesheet" href="assets/portfolio/site.css?v=rail7" />
     <script src="assets/portfolio/site.js?v=gallery5" defer></script>
   </head>
   <body id="dau-trang">
@@ -133,6 +133,48 @@
         </div>
       </section>
       <section class="brands" aria-labelledby="brand-title">
+        <!-- Keep the original project marks. Only the navy strip uses these contrast and alpha masks. -->
+        <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+          <defs>
+            <filter id="mark-paper" color-interpolation-filters="sRGB">
+              <feColorMatrix values="1 0 0 0 0
+                                     0 1 0 0 0
+                                     0 0 1 0 0
+                                    -2 -2 -1 0 4.65" />
+            </filter>
+            <filter id="mark-cream" color-interpolation-filters="sRGB">
+              <feColorMatrix values="0 0 0 0 1
+                                     0 0 0 0 .82
+                                     0 0 0 0 .44
+                                     0 0 -1.85 0 1.55" />
+            </filter>
+            <filter id="mark-gold" color-interpolation-filters="sRGB">
+              <feColorMatrix values="0 0 0 0 1
+                                     0 0 0 0 .85
+                                     0 0 0 0 .5
+                                     3.15 0 0 0 -.53" />
+            </filter>
+            <filter id="mark-festival" color-interpolation-filters="sRGB">
+              <feColorMatrix values="1 0 0 0 0
+                                     0 1 0 0 0
+                                     0 0 1 0 0
+                                     0 2.2 0 0 -.55" />
+            </filter>
+            <filter id="mark-ink" color-interpolation-filters="sRGB">
+              <feColorMatrix values="0 0 0 0 1
+                                     -1 1 0 0 1
+                                     -1 0 1 0 1
+                                     0 -2 0 1 .86" />
+              <feComposite in2="SourceAlpha" operator="in" />
+            </filter>
+            <filter id="mark-blue" color-interpolation-filters="sRGB">
+              <feColorMatrix values="1 0 .8 0 0
+                                     0 1 1 0 0
+                                     0 0 2.4 0 0
+                                     0 0 0 1 0" />
+            </filter>
+          </defs>
+        </svg>
         <div class="wrap rail-head">
           <h2 id="brand-title">Thương hiệu đã đồng hành</h2>
         </div>

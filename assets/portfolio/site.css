@@ -644,11 +644,17 @@ body:has(dialog[open]) .belt {
 .mark-core .emblem {
   width: 100%;
 }
-.mark-yola {
-  width: 90px;
+/* The rail renders directly on navy. Only crop whitespace around the artwork. */
+.mark-yola .emblem {
+  width: 96px;
+  filter: brightness(1.25);
 }
-.mark-clc {
-  width: 113px;
+.mark-clc .emblem {
+  width: 124px;
+}
+.mark-clc img,
+.mark-ngoc-phuoc img {
+  filter: url(#mark-blue);
 }
 .mark-asoft .emblem {
   width: 35px;
@@ -659,60 +665,96 @@ body:has(dialog[open]) .belt {
   line-height: 1.1;
 }
 .mark-pynt .emblem {
-  width: 37px;
-  height: 56px;
-  border-radius: 50% / 32%;
+  width: 36px;
+  height: 52px;
 }
 .mark-pynt img {
   width: 114px;
   max-width: none;
   position: absolute;
   height: auto;
+  clip-path: inset(31% 35% 40%);
+  filter: url(#mark-gold);
 }
 .mark-pynt > span + span {
   font-family: Georgia, serif;
   font-size: 19px;
   letter-spacing: 0.04em;
 }
-.mark-hino {
-  width: 79px;
+.mark-hino .emblem {
+  width: 74px;
 }
 .mark-hino img {
-  height: 63px;
+  height: 69px;
+  filter: invert(1) hue-rotate(180deg);
 }
 .mark-vuitet .emblem {
-  width: 130px;
-  height: 38px;
+  width: 138px;
+  height: 50px;
 }
 .mark-vuitet img {
   height: auto;
   position: absolute;
-  top: -55px;
-  width: 173px;
+  top: -53px;
+  width: 174px;
   max-width: none;
+  filter: url(#mark-festival);
 }
 .mark-kgs .emblem {
-  width: 79px;
+  width: 78px;
+}
+.mark-kgs img {
+  height: 66px;
+  width: auto;
+  filter: url(#mark-ink);
+}
+.mark-kgs .emblem::before {
+  content: "";
+  position: absolute;
+  top: 18%;
+  left: 10%;
+  width: 70%;
+  height: 54%;
+  background: white;
+  border-radius: 50%;
 }
 .mark-gskin .emblem {
-  width: 100px;
-  height: 58px;
+  width: 74px;
+  height: 62px;
 }
 .mark-gskin img {
-  width: 160px;
+  width: 124px;
   max-width: none;
   height: auto;
   position: absolute;
+  top: -30px;
+  filter: url(#mark-cream);
 }
 .mark-galaxy .emblem {
-  width: 70px;
-  height: 60px;
+  width: 53px;
+  height: 62px;
 }
 .mark-galaxy img {
-  height: 73px;
+  height: 72px;
   max-width: none;
   width: auto;
   position: absolute;
+  filter: url(#mark-gold);
+}
+.mark-ngoc-phuoc .emblem {
+  width: 65px;
+}
+.mark-namduc .emblem {
+  width: 95px;
+  height: 62px;
+}
+.mark-namduc img {
+  position: absolute;
+  height: 105px;
+  width: 105px;
+  max-width: none;
+  top: -18px;
+  filter: url(#mark-paper) url(#mark-blue);
 }
 h1 em {
   word-spacing: 0.06em;
@@ -1637,57 +1679,11 @@ body:has(dialog[open]) {
 .filters button {
   transition: border-color 0.25s;
 }
-.lineup {
-  background: #071f49;
-}
-.mark-gskin .emblem {
-  width: 74px;
-  height: 62px;
-}
-.mark-gskin img {
-  width: 135px;
-  top: -33px;
-}
-.mark-galaxy .emblem {
-  width: 60px;
-  clip-path: ellipse(44% 50%);
-}
-.mark-galaxy img {
-  height: 80px;
-}
-.mark-vuitet .emblem {
-  width: 146px;
-  height: 50px;
-  clip-path: inset(0 2px 1px 0 round 10px);
-}
-.mark-vuitet img {
-  top: -52px;
-}
-.mark-pynt .emblem {
-  clip-path: inset(0 0 0 0 round 48% / 33%);
-}
-.mark-yola .emblem {
-  width: 91px;
-}
 @media (min-width: 951px) {
   .intro p {
     max-width: min(91%, 565px);
     text-wrap: balance;
   }
-}
-.mark-gskin img {
-  width: 124px;
-  top: -30px;
-}
-.mark-galaxy .emblem {
-  width: 51px;
-  clip-path: inset(0 0 0 0 round 5px);
-}
-.mark-galaxy img {
-  height: 72px;
-}
-.mark-vuitet .emblem {
-  width: 142px;
 }
 @media (min-width: 1101px) and (max-height: 850px) {
   :root {
@@ -2182,37 +2178,6 @@ html:not(.ready) .offer {
 .mark-pynt {
   color: #e6c679;
 }
-.mark-clc .emblem,
-.mark-hino .emblem,
-.mark-kgs .emblem,
-.mark-ngoc-phuoc .emblem,
-.mark-namduc .emblem {
-  background: #fffcf7;
-  border-radius: 12px;
-  padding: 4px 8px;
-  height: 60px;
-}
-.mark-clc .emblem {
-  width: 128px;
-}
-.mark-hino .emblem {
-  width: 70px;
-}
-.mark-ngoc-phuoc .emblem {
-  width: 112px;
-}
-.mark-namduc .emblem {
-  width: 82px;
-}
-.mark-gskin .emblem {
-  border-radius: 12px;
-}
-.mark-hino img,
-.mark-kgs img,
-.mark-ngoc-phuoc img,
-.mark-namduc img {
-  height: 52px;
-}
 .stamp.ngoc-phuoc img {
   width: 90%;
 }
@@ -2650,16 +2615,6 @@ header {
 .brands .mark-pynt {
   color: #ffe0a5;
 }
-.mark-yola .emblem,
-.mark-asoft .emblem {
-  background: #fff;
-  border-radius: 9px;
-  padding: 4px;
-}
-.mark-asoft .emblem {
-  background: transparent;
-  padding: 0;
-}
 .mark-asoft {
   color: white;
 }
@@ -2870,13 +2825,13 @@ header {
   white-space: nowrap;
 }
 .mark-cheaptoy .emblem {
-  width: 61px;
-  height: 61px;
-  background: white;
-  border-radius: 14px;
+  width: 75px;
+  height: 64px;
 }
 .mark-cheaptoy img {
-  height: 100%;
+  height: 76px;
+  position: absolute;
+  filter: url(#mark-paper) brightness(1.3);
 }
 .work[data-view="own"] .for-own {
   display: block;
