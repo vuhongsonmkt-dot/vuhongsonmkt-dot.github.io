@@ -63,7 +63,7 @@
   const row = belt.firstElementChild;
   const copy = row.cloneNode(true);
   copy.setAttribute("aria-hidden", "true");
-  copy.querySelectorAll("button").forEach((b) => (b.tabIndex = -1));
+  copy.querySelectorAll(".mark").forEach((b) => (b.tabIndex = -1));
   belt.append(copy);
   if ("IntersectionObserver" in window) {
     const watchBelt = new IntersectionObserver(
@@ -1028,7 +1028,7 @@
     );
     document
       .querySelectorAll(
-        ".rail-head,.heading,.section-copy,.filters,.project,.service-map,.sector-heading,.finder,.channel-bar,.skills-grid details,.network,.products .product,.voice-intro,.about h2,.about-photo,.story p,.roadmap h2,.roadmap article,.contact h2,.contact p,.contact .actions,.footline",
+        ".rail-head,.heading,.section-copy,.filters,.project,.service-map,.sector-heading,.finder,.channel-bar,.skills-grid details,.network,.products .product,.voice-intro,.toy-title,.toy-scene,.toy-story,.toy-choice,.toy-levels > div,.toy-future,.about h2,.about-photo,.story p,.roadmap h2,.roadmap article,.contact h2,.contact p,.contact .actions,.footline",
       )
       .forEach((el) => revealBlocks.observe(el));
     reduced.addEventListener("change", () => {
@@ -1094,4 +1094,23 @@
     window.addEventListener("scroll", measureSections, { passive: true });
   }
   window.addEventListener("resize", measureSections);
+
+  // Resolve shared links after the project grid, feedback rail and fonts settle.
+  if (location.hash === "#cheap-toys" && performance.getEntriesByType("navigation")[0]?.type === "navigate") {
+    const guard = new AbortController();
+    for (const type of ["pointerdown", "wheel", "keydown"]) {
+      window.addEventListener(type, () => guard.abort(), { once: true, passive: true, signal: guard.signal });
+    }
+    const align = () => {
+      if (!guard.signal.aborted && location.hash === "#cheap-toys") {
+        document.getElementById("cheap-toys").scrollIntoView({ behavior: "instant" });
+      }
+    };
+    window.addEventListener("load", async () => {
+      align();
+      await document.fonts.ready;
+      align();
+      guard.abort();
+    }, { once: true });
+  }
 })();
