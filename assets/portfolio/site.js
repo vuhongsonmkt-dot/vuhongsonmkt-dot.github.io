@@ -55,8 +55,7 @@
   });
   // The second copy keeps the moving row seamless. Keyboard users navigate the original list.
   const brands = document.querySelector(".brands"),
-    belt = brands.querySelector(".belt"),
-    motion = brands.querySelector(".motion");
+    belt = brands.querySelector(".belt");
   const marquee = brands.querySelector(".marquee");
   const row = belt.firstElementChild;
   const copy = row.cloneNode(true);
@@ -73,22 +72,8 @@
     watchBelt.observe(brands);
   }
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  function setPaused(paused) {
-    brands.classList.toggle("paused", paused);
-    if (!paused) marquee.scrollLeft = 0;
-    const label = paused ? "Chạy dải thương hiệu" : "Tạm dừng dải thương hiệu";
-    motion.setAttribute("aria-label", label);
-    motion.title = label;
-  }
-  setPaused(reduced.matches);
-  motion.addEventListener("click", () => {
-    const paused = !brands.classList.contains("paused");
-    if (!paused && reduced.matches) brands.classList.add("opt-in");
-    setPaused(paused);
-  });
   reduced.addEventListener("change", () => {
-    brands.classList.remove("opt-in");
-    setPaused(reduced.matches);
+    marquee.scrollLeft = 0;
   });
   row.addEventListener("focusin", (e) => {
     if (e.target.matches(":focus-visible")) {
@@ -99,7 +84,7 @@
   row.addEventListener("focusout", (e) => {
     if (!row.contains(e.relatedTarget) && brands.classList.contains("keyboard")) {
       brands.classList.remove("keyboard");
-      if (!brands.classList.contains("paused")) marquee.scrollLeft = 0;
+      if (!reduced.matches) marquee.scrollLeft = 0;
     }
   });
   // Seek within the native CSS loop. Vertical gestures still scroll the page.
@@ -166,7 +151,7 @@
   const viewer = document.querySelector(".viewer");
   const stage = viewer.querySelector(".photo-stage");
   const full = stage.querySelector("img");
-  const play = document.querySelector(".play-toggle");
+
   const counter = document.querySelector(".voice-count b");
   const zoom = viewer.querySelector(".photo-zoom");
   const total = photos.length;
@@ -238,12 +223,10 @@
       transition = null;
       target = Math.round(position);
     }
-    play.setAttribute("aria-pressed", String(on));
-    play.setAttribute("aria-label", on ? "Tạm dừng dải phản hồi" : "Tự động chạy dải phản hồi");
     schedule();
   }
   setPlaying(playing);
-  play.addEventListener("click", () => setPlaying(!playing));
+
   reduced.addEventListener("change", () => setPlaying(!reduced.matches));
   document.addEventListener("visibilitychange", schedule);
   if ("IntersectionObserver" in window) {
@@ -256,6 +239,9 @@
   window.addEventListener("resize", sizeRail);
   rail.addEventListener("focusin", (e) => {
     if (e.target.matches(":focus-visible")) setPlaying(false);
+  });
+  rail.addEventListener("focusout", (e) => {
+    if (!rail.contains(e.relatedTarget)) setPlaying(!reduced.matches);
   });
   new MutationObserver(schedule).observe(dialog, { attributes: true, attributeFilter: ["open"] });
   document.querySelector(".voice-prev").addEventListener("click", () => go(target - 1));
@@ -776,6 +762,7 @@
     const [back, forward] = dialog.querySelectorAll(".special-bottom button");
     const dismiss = dialog.querySelector(".special-close");
     const groups = {
+      product: { title: "AI & phần mềm", unit: "Sản phẩm", render: renderProduct },
       project: { title: "Hồ sơ dự án", unit: "Dự án", render: renderCase },
       specialty: { title: "Hạng mục chuyên sâu", unit: "Hạng mục", render: renderService },
       network: { title: "Tăng tương tác", unit: "Nền tảng", render: renderNetwork },
@@ -806,6 +793,29 @@
       copy.append(fragment);
       page.append(identity, copy);
       page.querySelectorAll("img").forEach((img) => (img.loading = "eager"));
+      return page;
+    }
+
+    function renderProduct(item) {
+      const page = document.getElementById("tool-reader").content.firstElementChild.cloneNode(true);
+      const icon = item.querySelector(".product-icon").cloneNode(true);
+      const img = icon.querySelector("img");
+      if (img) img.loading = "eager";
+      page.querySelector(".tool-heading").prepend(icon);
+      page.querySelector("h2").textContent = item.querySelector("strong").textContent;
+      page.querySelector("h3").textContent = item.querySelector("h3").textContent;
+      page.querySelector("p").textContent = item.querySelector("p").textContent;
+      page
+        .querySelector(".deliver")
+        .append(item.querySelector("ul").cloneNode(true), item.querySelector(".check").cloneNode(true));
+      const quote = document.getElementById(item.dataset.quote);
+      if (quote.checked) page.querySelector(".add-product span").textContent = "Xem yêu cầu";
+      page.querySelector(".add-product").addEventListener("click", (e) => {
+        e.preventDefault();
+        quote.checked = true;
+        updateRequest();
+        collapse(true);
+      });
       return page;
     }
 
@@ -899,6 +909,10 @@
           const modeIndex = platformButtons.includes(target) ? 0 : 1;
           current[modeIndex] = target;
           switchMode(modeIndex);
+          if (group === groups.product) {
+            jump.click();
+            return;
+          }
           booking.scrollIntoView({ block: "start", behavior: reduced.matches ? "instant" : "smooth" });
           target.focus({ preventScroll: true });
         } else opener.focus({ preventScroll: true });
@@ -929,6 +943,7 @@
     }
     bindDetails(".skills-grid details", "specialty");
     bindDetails(".networks .network", "network");
+    bindDetails(".products .product", "product");
 
     document.addEventListener("click", (event) => {
       const trigger = event.target.closest("[data-open]");
@@ -975,7 +990,7 @@
           revealBlocks.unobserve(el);
           if (reduced.matches || el.contains(document.activeElement) || entry.boundingClientRect.top < 0)
             continue;
-          const lift = el.matches(".about-photo,.project,.products article") ? 24 : 14;
+          const lift = el.matches(".about-photo,.project,.products .product") ? 24 : 14;
           el.animate(
             [
               { opacity: 0.38, translate: "0 " + lift + "px" },
@@ -994,7 +1009,7 @@
     );
     document
       .querySelectorAll(
-        ".rail-head,.heading,.section-copy,.filters,.project,.service-map,.sector-heading,.finder,.channel-bar,.skills-grid details,.network,.products article,.voice-intro,.about h2,.about-photo,.story p,.roadmap h2,.roadmap article,.contact h2,.contact p,.contact .actions,.footline",
+        ".rail-head,.heading,.section-copy,.filters,.project,.service-map,.sector-heading,.finder,.channel-bar,.skills-grid details,.network,.products .product,.voice-intro,.about h2,.about-photo,.story p,.roadmap h2,.roadmap article,.contact h2,.contact p,.contact .actions,.footline",
       )
       .forEach((el) => revealBlocks.observe(el));
     reduced.addEventListener("change", () => {
