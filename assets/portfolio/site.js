@@ -5,8 +5,7 @@
   const cards = [...work.querySelectorAll("[data-skills]")];
   const more = document.getElementById("xem-them");
   const feedback = document.getElementById("activity");
-  const dialog = document.getElementById("thong-tin");
-  const content = dialog.querySelector(".modal-body");
+  const dialog = document.getElementById("specialty");
   const initial = 6;
   let active = "all",
     expanded = false;
@@ -53,22 +52,6 @@
       filters[0].focus({ preventScroll: true });
       work.scrollIntoView({ block: "start" });
     }
-  });
-  document.addEventListener("click", (event) => {
-    const trigger = event.target.closest("[data-open]");
-    if (!trigger) return;
-    const template = document.getElementById("tpl-" + trigger.dataset.open);
-    content.replaceChildren(template.content.cloneNode(true));
-    content.querySelectorAll("img").forEach((img) => (img.loading = "eager"));
-    if (dialog.open) dialog.querySelector(".modal-close").focus({ preventScroll: true });
-    else dialog.showModal();
-    dialog.scrollTop = 0;
-  });
-  dialog.querySelector(".modal-close").addEventListener("click", () => dialog.close());
-  dialog.addEventListener("click", (e) => {
-    if (e.target !== dialog) return;
-    const r = dialog.getBoundingClientRect();
-    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
   });
   // The second copy keeps the moving row seamless. Keyboard users navigate the original list.
   const brands = document.querySelector(".brands"),
@@ -523,7 +506,20 @@
   // Let native scrolling take vertical gestures. Only a deliberate horizontal swipe switches offers.
   function enablePanelSwipe(surface, panel, onStep) {
     let offerSwipe;
+    // A horizontal drag beginning on a link must not also activate that link.
+    let ignoreTap = false;
+    surface.addEventListener(
+      "click",
+      (e) => {
+        if (ignoreTap && e.detail) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      },
+      true,
+    );
     surface.addEventListener("pointerdown", (e) => {
+      ignoreTap = false;
       offerSwipe =
         panel.open && e.isPrimary && e.pointerType === "touch" && e.clientX > 20 && e.clientX < innerWidth - 20
           ? { id: e.pointerId, x: e.clientX, y: e.clientY }
@@ -544,6 +540,7 @@
       offerSwipe = null;
       if (!panel.open || Math.abs(dx) < 48 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
       const step = dx < 0 ? 1 : -1;
+      ignoreTap = true;
       onStep(step);
     });
   }
@@ -769,34 +766,95 @@
   updateRequest();
   updateRail();
 
-  // Retain native details as the fallback when scripting or modal dialogs are unavailable.
-  const fullPanel = document.getElementById("specialty");
-  const modules = [...document.querySelectorAll(".skills-grid details")];
-  if (typeof fullPanel.showModal === "function") {
-    const inner = fullPanel.querySelector(".special-scroll");
+  // One reader for the project gallery, specialist services and social platforms.
+  // Leave the native details available when the browser lacks modal support.
+  if (typeof dialog.showModal === "function") {
+    const inner = dialog.querySelector(".special-scroll");
     const spread = inner.querySelector(".special-content");
-    const [back, forward] = fullPanel.querySelectorAll(".special-bottom button");
-    const dismiss = fullPanel.querySelector(".special-close");
-    let activeModule = 0,
+    const badge = spread.querySelector(".net-badge");
+    const related = spread.querySelector(".special-actions .textlink");
+    const [back, forward] = dialog.querySelectorAll(".special-bottom button");
+    const dismiss = dialog.querySelector(".special-close");
+    const groups = {
+      project: { title: "Hồ sơ dự án", unit: "Dự án", render: renderCase },
+      specialty: { title: "Hạng mục chuyên sâu", unit: "Hạng mục", render: renderService },
+      network: { title: "Tăng tương tác", unit: "Nền tảng", render: renderNetwork },
+    };
+    let group,
+      items,
+      index,
       opener,
       zoom,
+      slide,
       closing = false;
-    function showModule(idx, step = 0) {
-      activeModule = (idx + modules.length) % modules.length;
-      const item = modules[activeModule];
+
+    function renderCase(card) {
+      const key = card.querySelector("[data-open]").dataset.open;
+      const fragment = document.getElementById("tpl-" + key).content.cloneNode(true);
+      const page = document.createElement("article");
+      page.className = "special-wrap case-layout";
+      page.dataset.project = key;
+      const identity = document.createElement("div");
+      identity.className = "case-identity";
+      const cover = card.querySelector(".cover").cloneNode(true);
+      const photo = cover.querySelector("img");
+      photo.sizes = "(max-width:850px) 90vw, min(36vw, 520px)";
+      photo.removeAttribute("fetchpriority");
+      identity.append(fragment.querySelector(".detail-top"), cover, fragment.querySelector(".linkrow"));
+      const copy = document.createElement("div");
+      copy.className = "case-copy";
+      copy.append(fragment);
+      page.append(identity, copy);
+      page.querySelectorAll("img").forEach((img) => (img.loading = "eager"));
+      return page;
+    }
+
+    function renderService(item) {
+      badge.hidden = true;
+      related.hidden = false;
+      spread.querySelector(".eyebrow").hidden = false;
       spread.querySelector(".eyebrow").textContent = item.dataset.term;
       spread.querySelector("h2").textContent = item.querySelector("summary").textContent.trim();
       spread.querySelector("h3").textContent = item.querySelector("h3").textContent;
       spread.querySelector("p").textContent = item.querySelector("p").textContent;
-      spread
-        .querySelector("ul")
-        .replaceChildren(...[...item.querySelectorAll("li")].map((li) => li.cloneNode(true)));
-      fullPanel.querySelector(".special-num").textContent =
-        number(activeModule) + " / " + number(modules.length - 1);
-      fullPanel.style.setProperty("--progress", (activeModule + 1) / modules.length);
+      spread.querySelector(".deliver h3").textContent = "Phần bàn giao dự kiến";
+      spread.querySelector("ul").replaceWith(item.querySelector("ul").cloneNode(true));
+      return spread;
+    }
+
+    function renderNetwork(item) {
+      badge.hidden = false;
+      badge.className = "net-badge n" + index;
+      badge.replaceChildren(item.querySelector("i").cloneNode(true));
+      related.hidden = true;
+      spread.querySelector(".eyebrow").hidden = true;
+      const label = item.querySelector("summary span");
+      spread.querySelector("h2").textContent = label.firstChild.textContent.trim();
+      spread.querySelector("h3").textContent = label.querySelector("small").textContent;
+      spread.querySelector("p").textContent = document
+        .querySelector("#tuong-tac .consult p span")
+        .textContent.trim();
+      spread.querySelector(".deliver h3").textContent = "Các gói tương tác";
+      spread.querySelector("ul").replaceWith(item.querySelector("ul").cloneNode(true));
+      return spread;
+    }
+
+    function showItem(idx, step = 0) {
+      if (closing) return;
+      index = (idx + items.length) % items.length;
+      slide?.cancel();
+      const page = group.render(items[index]);
+      if (inner.firstElementChild !== page) inner.replaceChildren(page);
+      const title = page.querySelector("h2");
+      dialog.setAttribute("aria-labelledby", title.id);
+      const position = number(index) + " / " + number(items.length - 1);
+      dialog.querySelector(".special-num").textContent = position;
+      dialog.querySelector(".reader-status").textContent =
+        group.unit + " " + position + ", " + title.textContent;
+      dialog.style.setProperty("--progress", (index + 1) / items.length);
       inner.scrollTop = 0;
       if (step && !reduced.matches)
-        spread.animate?.(
+        slide = page.animate?.(
           [
             { opacity: 0.35, transform: "translateX(" + step * 35 + "px)" },
             { opacity: 1, transform: "none" },
@@ -804,24 +862,50 @@
           { duration: 280, easing: "ease-out" },
         );
     }
+
+    function openReader(trigger, kind, list, start) {
+      if (dialog.open || start < 0) return;
+      opener = trigger;
+      group = groups[kind];
+      items = list;
+      dialog.querySelector(".reader-label").textContent = group.title;
+      dismiss.setAttribute("aria-label", "Đóng " + group.unit.toLowerCase());
+      back.setAttribute("aria-label", group.unit + " trước");
+      forward.setAttribute("aria-label", group.unit + " tiếp theo");
+      dialog.querySelector(".special-bottom").hidden = items.length === 1;
+      showItem(start);
+      const r = (trigger.closest(".project") || trigger).getBoundingClientRect();
+      dialog.style.transformOrigin = r.left + r.width / 2 + "px " + (r.top + r.height / 2) + "px";
+      dialog.showModal();
+      if (!reduced.matches) {
+        zoom = dialog.animate?.(
+          [
+            { transform: "scale(.7)", opacity: 0.25, borderRadius: "32px" },
+            { transform: "scale(1.012)", opacity: 1, borderRadius: 0, offset: 0.76 },
+            { transform: "none", opacity: 1, borderRadius: 0 },
+          ],
+          { duration: 375, easing: "cubic-bezier(.19,.82,.3,1)" },
+        );
+      }
+    }
     function collapse(jumpToJobs = false) {
-      if (closing || !fullPanel.open) return;
+      if (closing || !dialog.open) return;
       closing = true;
       function done() {
-        fullPanel.close();
+        dialog.close();
         closing = false;
         if (jumpToJobs) {
-          const target = document.getElementById("pick-" + modules[activeModule].dataset.area);
-          const group = platformButtons.includes(target) ? 0 : 1;
-          current[group] = target;
-          switchMode(group);
+          const target = document.getElementById("pick-" + items[index].dataset.area);
+          const modeIndex = platformButtons.includes(target) ? 0 : 1;
+          current[modeIndex] = target;
+          switchMode(modeIndex);
           booking.scrollIntoView({ block: "start", behavior: reduced.matches ? "instant" : "smooth" });
           target.focus({ preventScroll: true });
         } else opener.focus({ preventScroll: true });
       }
-      if (!reduced.matches && !jumpToJobs && fullPanel.animate) {
-        zoom?.cancel();
-        const exit = fullPanel.animate(
+      zoom?.cancel();
+      if (!reduced.matches && !jumpToJobs && dialog.animate) {
+        const exit = dialog.animate(
           [
             { opacity: 1, transform: "none" },
             { opacity: 0, transform: "scale(.95)" },
@@ -831,50 +915,55 @@
         exit.onfinish = exit.oncancel = done;
       } else done();
     }
-    modules.forEach((item, i) => {
-      const trigger = item.querySelector("summary");
-      trigger.setAttribute("aria-haspopup", "dialog");
-      trigger.setAttribute("aria-controls", fullPanel.id);
-      trigger.addEventListener("click", (event) => {
-        event.preventDefault();
-        if (fullPanel.open) return;
-        opener = trigger;
-        const r = trigger.getBoundingClientRect();
-        fullPanel.style.transformOrigin = r.left + r.width / 2 + "px " + (r.top + r.height / 2) + "px";
-        fullPanel.showModal();
-        showModule(i);
-        if (!reduced.matches) {
-          zoom = fullPanel.animate?.(
-            [
-              { transform: "scale(.7)", opacity: 0.25, borderRadius: "32px" },
-              { transform: "scale(1.012)", opacity: 1, borderRadius: 0, offset: 0.76 },
-              { transform: "none", opacity: 1, borderRadius: 0 },
-            ],
-            { duration: 375, easing: "cubic-bezier(.19,.82,.3,1)" },
-          );
-        }
+    function bindDetails(selector, kind) {
+      const entries = [...document.querySelectorAll(selector)];
+      entries.forEach((item, i) => {
+        const trigger = item.querySelector("summary");
+        trigger.setAttribute("aria-haspopup", "dialog");
+        trigger.setAttribute("aria-controls", dialog.id);
+        trigger.addEventListener("click", (event) => {
+          event.preventDefault();
+          openReader(trigger, kind, entries, i);
+        });
       });
+    }
+    bindDetails(".skills-grid details", "specialty");
+    bindDetails(".networks .network", "network");
+
+    document.addEventListener("click", (event) => {
+      const trigger = event.target.closest("[data-open]");
+      if (!trigger) return;
+      // The full catalog is browsable even before the visitor expands its initial six cards.
+      // Brand logos are independent of the catalog's current filter.
+      const list =
+        work.contains(trigger) && active !== "all"
+          ? [...work.querySelectorAll(".catalog [data-skills]:not([hidden])")]
+          : cards;
+      const start = list.indexOf(document.getElementById("pr-" + trigger.dataset.open));
+      openReader(trigger, "project", list, start);
     });
-    enablePanelSwipe(inner, fullPanel, (step) => showModule(activeModule + step, step));
-    back.addEventListener("click", () => showModule(activeModule - 1, -1));
-    forward.addEventListener("click", () => showModule(activeModule + 1, 1));
+    function move(step) {
+      if (items.length > 1) showItem(index + step, step);
+    }
+    enablePanelSwipe(inner, dialog, move);
+    back.addEventListener("click", () => move(-1));
+    forward.addEventListener("click", () => move(1));
     dismiss.addEventListener("click", () => collapse());
-    fullPanel.addEventListener("cancel", (e) => {
-      e.preventDefault();
+    dialog.addEventListener("cancel", (event) => {
+      event.preventDefault();
       collapse();
     });
-    fullPanel.addEventListener("keydown", (e) => {
-      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-      if (!step || e.metaKey || e.ctrlKey || e.altKey) return;
-      e.preventDefault();
-      showModule(activeModule + step, step);
+    dialog.addEventListener("keydown", (event) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+      if (!step || event.metaKey || event.ctrlKey || event.altKey) return;
+      event.preventDefault();
+      move(step);
     });
-    spread.querySelector(".textlink").addEventListener("click", (e) => {
-      e.preventDefault();
+    related.addEventListener("click", (event) => {
+      event.preventDefault();
       collapse(true);
     });
   }
-
   // Animate each block on entry only. All content remains visible before observation.
   if ("IntersectionObserver" in window && Element.prototype.animate && !reduced.matches) {
     const revealBlocks = new IntersectionObserver(

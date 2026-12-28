@@ -37,8 +37,8 @@
       imagesrcset="assets/portfolio/fast/son-600.webp 600w, assets/portfolio/fast/son-960.webp 960w"
       imagesizes="(max-width: 710px) min(73vw, 350px), min(33vw, 470px)"
     />
-    <link rel="stylesheet" href="assets/portfolio/site.css?v=motion1" />
-    <script src="assets/portfolio/site.js?v=motion1" defer></script>
+    <link rel="stylesheet" href="assets/portfolio/site.css?v=reader2" />
+    <script src="assets/portfolio/site.js?v=reader2" defer></script>
   </head>
   <body id="dau-trang">
     <a class="skip" href="#main">Đi đến nội dung chính</a>
@@ -1503,17 +1503,6 @@
           </svg>
         </button>
       </section>
-      <dialog id="thong-tin" class="modal" aria-labelledby="modal-title">
-        <div class="modal-bar">
-          <span aria-hidden="true"></span
-          ><button type="button" autofocus class="modal-close" aria-label="Đóng chi tiết">
-            <svg class="icon i-close" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M5 5l14 14M5 19 19 5" />
-            </svg>
-          </button>
-        </div>
-        <div class="modal-body"></div>
-      </dialog>
       <template id="tpl-core"
         ><div class="detail-top">
           <span class="stamp core" aria-hidden="true"
@@ -5514,9 +5503,12 @@
             </div>
             <div class="consult">
               <p>
-                <b>Để nhận báo giá</b> Gửi tôi đường dẫn công khai, mục tiêu và thời gian dự kiến. Tôi sẽ trao
-                đổi về phương thức, chi phí và giới hạn theo chính sách từng nền tảng. Lượt tương tác không bảo
-                đảm đơn hàng. Bạn không cần gửi mật khẩu hay mã xác thực.
+                <b>Để nhận báo giá</b>
+                <span
+                  >Gửi tôi đường dẫn công khai, mục tiêu và thời gian dự kiến. Tôi sẽ trao đổi về phương thức,
+                  chi phí và giới hạn theo chính sách từng nền tảng. Lượt tương tác không bảo đảm đơn hàng. Bạn
+                  không cần gửi mật khẩu hay mã xác thực.</span
+                >
               </p>
               <a target="_blank" rel="noopener noreferrer" class="textlink" href="https://zalo.me/0866397978"
                 >Trao đổi qua Zalo
@@ -5890,8 +5882,8 @@
         <div class="special-top">
           <div class="special-wrap">
             <div>
-              <svg class="lion" aria-hidden="true" viewBox="262 188 752 890"><use href="#son-lion" /></svg>Hạng
-              mục chuyên sâu
+              <svg class="lion" aria-hidden="true" viewBox="262 188 752 890"><use href="#son-lion" /></svg
+              ><span class="reader-label">Hạng mục chuyên sâu</span>
             </div>
             <button type="button" class="special-close" aria-label="Đóng hạng mục" autofocus>
               <span>Đóng</span
@@ -5899,11 +5891,13 @@
             </button>
           </div>
         </div>
-        <div class="special-scroll" tabindex="0" role="region" aria-label="Nội dung hạng mục">
+        <span class="sr reader-status" role="status" aria-atomic="true"></span>
+        <div class="special-scroll" tabindex="0" role="region" aria-label="Nội dung chi tiết">
           <div class="special-wrap special-content">
             <div>
+              <div class="net-badge" hidden></div>
               <div class="eyebrow" lang="en"></div>
-              <h2 id="special-title" aria-live="polite" aria-atomic="true"></h2>
+              <h2 id="special-title"></h2>
               <h3></h3>
               <p></p>
             </div>
