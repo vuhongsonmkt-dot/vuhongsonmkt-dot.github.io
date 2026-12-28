@@ -831,6 +831,23 @@ h1 em {
 .project:hover .cover img {
   transform: scale(1.05);
 }
+.case-copy .photo-credit a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+#pr-asoft .cover {
+  background: #fffaf5;
+}
+#pr-asoft .cover img {
+  height: 58%;
+  object-position: left 53%;
+}
+#pr-asoft .cover:after {
+  background: linear-gradient(0deg, #061c41 18%, #041d43 44%, #031c4099 60%, transparent 70%);
+}
+[data-project="asoft"] .cover {
+  aspect-ratio: 1200 / 630;
+}
 :is(#pr-clc, [data-project="clc"]) .cover img {
   object-position: center top;
 }
@@ -838,7 +855,7 @@ h1 em {
   object-position: center 54%;
 }
 :is(#pr-hino, [data-project="hino"]) .cover img {
-  object-position: center 35%;
+  object-position: center 57%;
 }
 :is(#pr-pyntspa, [data-project="pyntspa"]) .cover img {
   object-position: center 44%;
@@ -3056,9 +3073,23 @@ header {
   background: #e70019;
   font-size: 18px;
 }
-.n6 {
-  --social: #545ee7;
-  grid-column: 1/-1;
+.logo-shopee {
+  --social: #ee4d2d;
+}
+:is(.channel-row, .network, .net-badge) :is(.logo-telegram, .logo-lazada, .logo-googlemaps) {
+  background: transparent;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  overflow: hidden;
+}
+:is(.channel-row, .network, .net-badge) i img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+:is(.network, .net-badge) .logo-googlemaps img {
+  height: 88%;
+  width: 66%;
 }
 .network small {
   font-size: 14px;
