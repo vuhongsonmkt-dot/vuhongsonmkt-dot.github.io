@@ -1390,3 +1390,74 @@
     nums.forEach((el) => (el.textContent = formatVal(el, Number(el.dataset.count) || 0)));
   }
 })();
+// Animate KPI & funnel numbers inside project dossier modals whenever opened or switched.
+(() => {
+  const modal = document.querySelector("dialog.special");
+  if (!modal) return;
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const numTokenRe = /([~]?)(\d+(?:[.,]\d+)?)([kKmMnN%+]*)/g;
+
+  function animateTextNode(el) {
+    if (el.dataset.counted === "1") return;
+    const raw = (el.dataset.rawVal || el.textContent || "").trim();
+    if (!raw) return;
+    el.dataset.rawVal = raw;
+
+    // Collect numeric tokens inside this label (supports "~20k → ~14k", "~8,4K", "~1,8%", "300+", "2/2")
+    if (raw.includes("/") || !/\d/.test(raw)) return;
+    const matches = [...raw.matchAll(numTokenRe)];
+    if (!matches.length) return;
+    el.dataset.counted = "1";
+    if (reduced) return;
+
+    const parts = matches.map((m) => {
+      const sep = m[2].includes(",") ? "," : m[2].includes(".") ? "." : "";
+      const decimals = sep ? m[2].split(sep)[1].length : 0;
+      const num = parseFloat(m[2].replace(",", "."));
+      return { start: m.index, len: m[0].length, prefix: m[1], target: num, sep, decimals, suffix: m[3] };
+    });
+
+    const duration = 900;
+    const t0 = performance.now();
+    function renderAt(progress) {
+      let out = "";
+      let cursor = 0;
+      for (const p of parts) {
+        out += raw.slice(cursor, p.start);
+        const cur = p.target * progress;
+        let numStr = p.decimals > 0 ? cur.toFixed(p.decimals) : String(Math.round(cur));
+        if (p.sep === ",") numStr = numStr.replace(".", ",");
+        out += p.prefix + numStr + p.suffix;
+        cursor = p.start + p.len;
+      }
+      out += raw.slice(cursor);
+      el.textContent = out;
+    }
+
+    renderAt(0);
+    function step(now) {
+      const t = Math.min(1, (now - t0) / duration);
+      const eased = 1 - Math.pow(1 - t, 3.2);
+      if (t < 1) {
+        renderAt(eased);
+        requestAnimationFrame(step);
+      } else {
+        el.textContent = raw;
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  function runModalCounters() {
+    if (!modal.open) return;
+    const targets = modal.querySelectorAll(".case-kpis .kpi strong, .funnel-cell strong");
+    targets.forEach((el, i) => {
+      setTimeout(() => animateTextNode(el), i * 35);
+    });
+  }
+
+  const mo = new MutationObserver(() => {
+    if (modal.open) requestAnimationFrame(runModalCounters);
+  });
+  mo.observe(modal, { attributes: true, attributeFilter: ["open"], childList: true, subtree: true });
+})();

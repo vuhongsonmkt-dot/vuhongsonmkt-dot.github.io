@@ -6529,3 +6529,104 @@ html:has(#specialty[open]) {
     transform: none !important;
   }
 }
+/* === Clean crisp brand logo tiles (no jagged SVG alpha masks) === */
+.brands .mark {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  height: 62px !important;
+  padding: 0 20px !important;
+  border-radius: 14px !important;
+  background: #ffffff !important;
+  color: #0b244d !important;
+  border: 1px solid #ffffff2b !important;
+  box-shadow: 0 10px 24px -16px #00000080 !important;
+  opacity: 1 !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+.brands .mark:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -14px #000000aa !important;
+}
+.brands .mark .emblem {
+  position: relative !important;
+  width: auto !important;
+  height: 40px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: visible !important;
+  filter: none !important;
+}
+.brands .mark .emblem::before {
+  display: none !important;
+}
+.brands .mark .emblem img {
+  position: static !important;
+  width: auto !important;
+  height: 36px !important;
+  max-width: 132px !important;
+  object-fit: contain !important;
+  clip-path: none !important;
+  filter: none !important;
+  top: auto !important;
+  left: auto !important;
+  transform: none !important;
+  border-radius: 6px;
+}
+.brands .mark .core-mark {
+  display: inline-flex !important;
+  align-items: center !important;
+  position: static !important;
+}
+.brands .mark .core-mark img:nth-child(2) {
+  display: none !important;
+}
+.brands .mark > span + span {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  color: inherit !important;
+  white-space: nowrap !important;
+}
+.brands .mark-asoft > span + span {
+  font-size: 26px !important;
+  letter-spacing: -0.04em !important;
+  color: #16263d !important;
+}
+.brands .mark-pynt > span + span {
+  font-family: Georgia, serif !important;
+  font-size: 14px !important;
+  letter-spacing: 0.08em !important;
+  color: #f4d28b !important;
+}
+/* Dark-native artwork stays crisp on rich dark tiles */
+.brands :is(.mark-core, .mark-pynt, .mark-vuitet, .mark-gskin, .mark-galaxy) {
+  background: #0d1526 !important;
+  color: #f7fafc !important;
+  border-color: #ffffff24 !important;
+}
+.brands .mark-vuitet .emblem img {
+  height: 44px !important;
+}
+.brands .mark-pynt .emblem img {
+  height: 42px !important;
+}
+.brands .mark-gskin .emblem img,
+.brands .mark-galaxy .emblem img {
+  height: 44px !important;
+}
+.brands .mark-hino .emblem img {
+  height: 40px !important;
+}
+.brands .mark-kgs .emblem img {
+  height: 38px !important;
+}
+.brands .mark-namduc .emblem img {
+  height: 42px !important;
+}
+.brands .mark-cheaptoy .emblem img {
+  height: 38px !important;
+  border-radius: 50% !important;
+}
