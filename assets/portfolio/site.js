@@ -1417,7 +1417,7 @@
       return { start: m.index, len: m[0].length, prefix: m[1], target: num, sep, decimals, suffix: m[3] };
     });
 
-    const duration = 900;
+    const duration = 1150;
     const t0 = performance.now();
     function renderAt(progress) {
       let out = "";
@@ -1460,4 +1460,20 @@
     if (modal.open) requestAnimationFrame(runModalCounters);
   });
   mo.observe(modal, { attributes: true, attributeFilter: ["open"], childList: true, subtree: true });
+})();
+// Extra hook: trigger modal counters immediately on open/next/prev clicks.
+(() => {
+  const modal = document.querySelector("dialog.special");
+  if (!modal) return;
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-open], .special-bottom button")) {
+      setTimeout(() => {
+        if (!modal.open) return;
+        modal.querySelectorAll(".case-kpis .kpi strong, .funnel-cell strong").forEach((el) => {
+          delete el.dataset.counted;
+        });
+        modal.dispatchEvent(new Event("transitionend"));
+      }, 90);
+    }
+  });
 })();
