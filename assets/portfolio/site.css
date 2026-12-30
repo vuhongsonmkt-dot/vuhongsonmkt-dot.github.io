@@ -7161,3 +7161,12 @@ html {
 .brands .mark-pynt > span + span {
   font-size: 13.5px !important;
 }
+/* Scale up padded ND (Nam Đức) & 3D CORETECH artwork to match YOLA / NP visual weight */
+.brands .mark-namduc .emblem img {
+  transform: scale(1.75) !important;
+  transform-origin: center !important;
+}
+.brands .mark-core .core-mark {
+  transform: scale(1.95) !important;
+  transform-origin: center !important;
+}
