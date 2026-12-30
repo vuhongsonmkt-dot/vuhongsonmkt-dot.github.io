@@ -6194,6 +6194,8 @@ html:has(#specialty[open]) {
 }
 .toy-toggle-card img {
   width: 100%;
+  height: auto;
+  max-height: 112px;
   aspect-ratio: 3 / 2;
   object-fit: cover;
   border-radius: 14px;
