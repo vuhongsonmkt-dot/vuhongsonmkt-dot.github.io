@@ -6655,3 +6655,219 @@ html:has(#specialty[open]) {
   background: #ffffff !important;
   border-color: #ffffff30 !important;
 }
+/* === Business Products Band (Tăng tương tác + AI & phần mềm) === */
+.business-band {
+  padding-block: clamp(48px, 6vw, 84px);
+  background: linear-gradient(180deg, #f7fbff 0%, #ffffff 100%);
+  border-top: 1px solid #e1ecfb;
+}
+.business-head {
+  margin-bottom: 24px;
+}
+.business-head h2 {
+  font-size: clamp(28px, 3vw, 42px);
+  letter-spacing: -0.035em;
+  color: #0b244d;
+  margin: 6px 0 10px;
+}
+.business-head p {
+  max-width: 640px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #466186;
+  margin: 0;
+}
+
+/* === Loader 3D Mascot === */
+.loader-mark .loader-mascot {
+  position: relative;
+  z-index: 2;
+  width: 78px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 18px #0d5be13a);
+  animation: mascot-bob 1.15s ease-in-out infinite;
+}
+
+/* === Upgraded Roadmap (#hop-tac) with connecting line + running 3D lion mascot === */
+.roadmap-v2 {
+  position: relative;
+}
+.roadmap-lead {
+  max-width: 660px;
+  margin: 10px 0 26px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #425e85;
+}
+.roadmap-track {
+  position: relative;
+  height: 76px;
+  margin: 0 0 -18px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  pointer-events: none;
+}
+.roadmap-line {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 14px;
+  height: 4px;
+  border-radius: 999px;
+  background: #d7e6fc;
+  overflow: hidden;
+}
+.roadmap-line span {
+  display: block;
+  width: 45%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #0d5be1 50%, #4fa0ff 80%, transparent);
+  animation: line-glide 4.8s linear infinite;
+}
+.roadmap-runner {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  width: 56px;
+  height: 72px;
+  animation: mascot-run-x 7.2s ease-in-out infinite;
+}
+.roadmap-runner img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 10px #082e6e2b);
+  animation: mascot-stride 0.42s ease-in-out infinite;
+}
+.roadmap-v2 .roadmap-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  position: relative;
+}
+.roadmap-v2 .roadmap-steps article {
+  position: relative;
+  padding: 26px 24px 24px;
+  border-radius: 20px;
+  border: 1px solid #d4e3fa;
+  background: linear-gradient(160deg, #ffffff 0%, #f3f8ff 100%);
+  box-shadow: 0 12px 30px -24px #0a367e55;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.roadmap-v2 .roadmap-steps article:hover {
+  transform: translateY(-4px);
+  border-color: #6ca4f5;
+}
+.step-dot {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0d5be1, #3587ff);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  box-shadow: 0 8px 18px -8px #0d5be199;
+}
+@media (max-width: 820px) {
+  .roadmap-v2 .roadmap-steps {
+    grid-template-columns: 1fr;
+  }
+  .roadmap-track {
+    height: 68px;
+    margin-bottom: 6px;
+  }
+}
+
+/* === Floating Mascot Buddy (bottom-right) === */
+.mascot-buddy {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 6px;
+  text-decoration: none;
+  filter: drop-shadow(0 10px 18px #072c6c33);
+  transition: transform 0.2s ease;
+}
+.mascot-buddy:hover {
+  transform: translateY(-4px) scale(1.04);
+}
+.mascot-buddy img {
+  width: 58px;
+  height: auto;
+  display: block;
+  animation: mascot-wave 2.8s ease-in-out infinite;
+  transform-origin: 50% 90%;
+}
+.mascot-bubble {
+  padding: 6px 11px;
+  margin-bottom: 34px;
+  border-radius: 999px;
+  background: #0b244d;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.mascot-buddy:hover .mascot-bubble,
+.mascot-buddy:focus-visible .mascot-bubble {
+  opacity: 1;
+  transform: translateX(0);
+}
+@media (max-width: 600px) {
+  .mascot-buddy {
+    right: 12px;
+    bottom: 12px;
+  }
+  .mascot-buddy img {
+    width: 48px;
+  }
+  .mascot-bubble {
+    display: none;
+  }
+}
+
+@keyframes mascot-run-x {
+  0%   { left: 2%; transform: scaleX(1); }
+  46%  { left: calc(100% - 62px); transform: scaleX(1); }
+  50%  { left: calc(100% - 62px); transform: scaleX(-1); }
+  96%  { left: 2%; transform: scaleX(-1); }
+  100% { left: 2%; transform: scaleX(1); }
+}
+@keyframes mascot-stride {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50%      { transform: translateY(-9px) rotate(3deg); }
+}
+@keyframes mascot-bob {
+  0%, 100% { transform: translateY(0) scale(0.98); }
+  50%      { transform: translateY(-5px) scale(1.04); }
+}
+@keyframes mascot-wave {
+  0%, 100% { transform: rotate(-2deg) translateY(0); }
+  50%      { transform: rotate(3deg) translateY(-4px); }
+}
+@keyframes line-glide {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(260%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .roadmap-runner,
+  .roadmap-runner img,
+  .roadmap-line span,
+  .mascot-buddy img,
+  .loader-mark .loader-mascot {
+    animation: none !important;
+  }
+}
