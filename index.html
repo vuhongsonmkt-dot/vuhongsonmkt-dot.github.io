@@ -37,8 +37,8 @@
       imagesrcset="assets/portfolio/fast/son-600.webp 600w, assets/portfolio/fast/son-960.webp 960w"
       imagesizes="(max-width: 710px) min(73vw, 350px), min(33vw, 470px)"
     />
-    <link rel="stylesheet" href="assets/portfolio/site.css?v=smooth36" />
-    <script src="assets/portfolio/site.js?v=smooth36" defer></script>
+    <link rel="stylesheet" href="assets/portfolio/site.css?v=final37" />
+    <script src="assets/portfolio/site.js?v=final37" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -6758,9 +6758,26 @@
         <svg class="icon i-up" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V4m-7 7 7-7 7 7" /></svg
       ></a>
     </footer>
-    <a class="mascot-buddy" href="#lien-he" aria-label="Nhắn tư vấn cùng Vũ Hồng Sơn">
-      <span class="mascot-bubble">Cần tư vấn?</span>
-      <img src="assets/portfolio/fast/mascot-lion.png" alt="" width="405" height="540" loading="lazy" decoding="async" />
-    </a>
+    <div class="mascot-widget" id="mascot-widget">
+      <div class="mascot-popover" id="mascot-popover" role="dialog" aria-label="Thông tin liên hệ Vũ Hồng Sơn" hidden>
+        <div class="mp-head">
+          <div>
+            <strong>Vũ Hồng Sơn</strong>
+            <span>Full Stack Digital Marketer</span>
+          </div>
+          <button type="button" class="mp-close" aria-label="Đóng hộp liên hệ">&times;</button>
+        </div>
+        <div class="mp-links">
+          <a class="mp-btn mp-primary" href="https://zalo.me/0866397978" target="_blank" rel="noopener noreferrer">Nhắn Zalo <span>08 66 39 79 78</span></a>
+          <a class="mp-btn" href="tel:+84866397978">Gọi điện <span>08 66 39 79 78</span></a>
+          <a class="mp-btn" href="mailto:vuhongsonmkt@gmail.com">Email <span>vuhongsonmkt@gmail.com</span></a>
+          <a class="mp-btn" href="cv-vu-hong-son-marketing.pdf" target="_blank" rel="noopener">Tải CV <span>PDF</span></a>
+        </div>
+      </div>
+      <button type="button" class="mascot-buddy" aria-expanded="false" aria-controls="mascot-popover" aria-label="Mở thông tin liên hệ Vũ Hồng Sơn">
+        <span class="mascot-bubble">Cần tư vấn?</span>
+        <img src="assets/portfolio/fast/mascot-lion.png" alt="" width="405" height="540" loading="lazy" decoding="async" />
+      </button>
+    </div>
   </body>
 </html>

@@ -1475,3 +1475,28 @@
     }
   });
 })();
+// Toggle quick-contact popover when clicking the floating 3D mascot buddy.
+(() => {
+  const widget = document.getElementById("mascot-widget");
+  const btn = widget?.querySelector(".mascot-buddy");
+  const pop = document.getElementById("mascot-popover");
+  const closeBtn = pop?.querySelector(".mp-close");
+  if (!widget || !btn || !pop) return;
+
+  function setOpen(open) {
+    pop.hidden = !open;
+    btn.setAttribute("aria-expanded", String(open));
+  }
+
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    setOpen(pop.hidden);
+  });
+  closeBtn?.addEventListener("click", () => setOpen(false));
+  document.addEventListener("click", (e) => {
+    if (!pop.hidden && !widget.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !pop.hidden) setOpen(false);
+  });
+})();

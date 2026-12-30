@@ -6994,3 +6994,170 @@ html:has(#specialty[open]) {
 html {
   scroll-behavior: smooth;
 }
+/* === Fix 1: Give running mascot plenty of headroom (never clip ears/mane!) === */
+.roadmap-track {
+  height: 108px !important;
+  overflow: visible !important;
+  margin-bottom: -10px !important;
+}
+.roadmap-runner {
+  bottom: 12px !important;
+  width: 66px !important;
+  height: 86px !important;
+}
+
+/* === Fix 2: Mascot quick-contact popover widget === */
+.mascot-widget {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+.mascot-widget .mascot-buddy {
+  position: static !important;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+.mascot-popover {
+  width: min(292px, calc(100vw - 32px));
+  padding: 16px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid #cfe0fa;
+  box-shadow: 0 22px 48px -20px #06214d66;
+}
+.mascot-popover[hidden] {
+  display: none !important;
+}
+.mp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.mp-head strong {
+  display: block;
+  font-size: 16px;
+  color: #0b244d;
+  line-height: 1.2;
+}
+.mp-head span {
+  display: block;
+  font-size: 12px;
+  color: #4f6f9c;
+  margin-top: 2px;
+}
+.mp-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid #dce8fa;
+  background: #f5f9ff;
+  color: #1c3f77;
+  font-size: 18px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.mp-close:hover {
+  background: #e6f0ff;
+}
+.mp-links {
+  display: grid;
+  gap: 8px;
+}
+.mp-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  border: 1px solid #dbe7f8;
+  background: #f6faff;
+  color: #0b244d;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+.mp-btn span {
+  font-weight: 500;
+  font-size: 12.5px;
+  color: #466186;
+}
+.mp-btn:hover {
+  border-color: #79aef7;
+  background: #eaf3ff;
+}
+.mp-btn.mp-primary {
+  background: #0d5be1;
+  border-color: #0d5be1;
+  color: #ffffff;
+}
+.mp-btn.mp-primary span {
+  color: #dcebff;
+}
+.mp-btn.mp-primary:hover {
+  background: #0a4cc0;
+}
+@media (max-width: 600px) {
+  .mascot-widget {
+    right: 12px;
+    bottom: 12px;
+  }
+}
+
+/* === Fix 3: Larger, visually balanced brand logos inside uniform 192x76 white tiles === */
+.brands .mark {
+  width: 192px !important;
+  min-width: 192px !important;
+  max-width: 192px !important;
+  height: 76px !important;
+  padding: 8px 14px !important;
+}
+.brands .mark .emblem {
+  height: 54px !important;
+}
+.brands .mark .emblem img {
+  height: 50px !important;
+  max-width: 162px !important;
+}
+.brands .mark-core .core-mark {
+  width: 162px !important;
+  height: 50px !important;
+}
+.brands .mark-hino .emblem img,
+.brands .mark-vuitet .emblem img,
+.brands .mark-kgs .emblem img,
+.brands .mark-gskin .emblem img,
+.brands .mark-galaxy .emblem img,
+.brands .mark-ngoc-phuoc .emblem img,
+.brands .mark-namduc .emblem img,
+.brands .mark-cheaptoy .emblem img {
+  height: 58px !important;
+  max-width: 164px !important;
+}
+.brands .mark-hino .emblem img,
+.brands .mark-kgs .emblem img,
+.brands .mark-namduc .emblem img {
+  transform: scale(1.12) !important;
+}
+.brands .mark-yola .emblem img,
+.brands .mark-clc .emblem img {
+  height: 54px !important;
+}
+.brands .mark-asoft > span + span {
+  font-size: 26px !important;
+}
+.brands .mark-pynt > span + span {
+  font-size: 13.5px !important;
+}
