@@ -6016,3 +6016,9 @@ html:has(#specialty[open]) {
 .proof-controls[hidden] {
   display: none;
 }
+.proof-note {
+  margin: 0 0 12px;
+  font-size: 13.5px !important;
+  line-height: 1.55 !important;
+  color: #466186;
+}
