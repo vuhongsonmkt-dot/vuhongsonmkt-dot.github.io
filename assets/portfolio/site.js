@@ -1281,3 +1281,91 @@
     panel.hidden = !open;
   });
 })();
+// Brand logo preloader (initial load + clicking logo / Home).
+(() => {
+  const loader = document.getElementById("brand-loader");
+  if (!loader) return;
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let timer;
+
+  function showLoader(ms) {
+    if (reduced) return;
+    clearTimeout(timer);
+    loader.classList.remove("is-hidden", "is-active");
+    void loader.offsetWidth;
+    loader.classList.add("is-active");
+    timer = setTimeout(() => {
+      loader.classList.add("is-hidden");
+    }, ms);
+  }
+
+  // Initial splash on entry
+  if (reduced) {
+    loader.classList.add("is-hidden");
+  } else {
+    loader.classList.add("is-active");
+    const hide = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => loader.classList.add("is-hidden"), 260);
+    };
+    if (document.readyState === "complete") {
+      timer = setTimeout(() => loader.classList.add("is-hidden"), 680);
+    } else {
+      window.addEventListener("load", hide, { once: true });
+      timer = setTimeout(() => loader.classList.add("is-hidden"), 1150);
+    }
+  }
+
+  // Replay motion when clicking the brand logo or "Trang chủ"
+  document.querySelectorAll('.brand, #nav-links a[href="#dau-trang"], #nav-links a[href="#top"]').forEach((link) => {
+    link.addEventListener("click", () => {
+      showLoader(680);
+    });
+  });
+})();
+
+// Animated Vietnamese dot-separated count-up numbers when scrolled into view.
+(() => {
+  const nums = [...document.querySelectorAll(".count-num[data-count]")];
+  if (!nums.length) return;
+  const fmt = new Intl.NumberFormat("vi-VN");
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function formatVal(el, val) {
+    return (el.dataset.prefix || "") + fmt.format(Math.round(val)) + (el.dataset.suffix || "");
+  }
+
+  function animate(el) {
+    const target = Number(el.dataset.count) || 0;
+    if (reduced || target <= 0) {
+      el.textContent = formatVal(el, target);
+      return;
+    }
+    const duration = target >= 100000 ? 1500 : target >= 1000 ? 1250 : 900;
+    const start = performance.now();
+    function step(now) {
+      const p = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - p, 3.2);
+      el.textContent = formatVal(el, target * eased);
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = formatVal(el, target);
+    }
+    requestAnimationFrame(step);
+  }
+
+  if ("IntersectionObserver" in window && !reduced) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        animate(entry.target);
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.35 });
+    nums.forEach((el) => {
+      el.textContent = formatVal(el, 0);
+      io.observe(el);
+    });
+  } else {
+    nums.forEach((el) => (el.textContent = formatVal(el, Number(el.dataset.count) || 0)));
+  }
+})();
