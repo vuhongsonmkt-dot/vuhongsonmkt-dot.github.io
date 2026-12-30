@@ -6871,3 +6871,4 @@ html:has(#specialty[open]) {
     animation: none !important;
   }
 }
+.roadmap-v2 .roadmap-steps article::before { content: none !important; display: none !important; }
