@@ -7217,3 +7217,5 @@ html {
     animation: none !important;
   }
 }
+.scroll-mascot { bottom: 0px !important; width: 26px !important; height: 34px !important; }
+@media (max-width: 600px) { .scroll-mascot { bottom: 0px !important; width: 22px !important; height: 28px !important; } }
