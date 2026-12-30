@@ -1325,23 +1325,21 @@
         rafId = requestAnimationFrame(tick);
       } else {
         setProgress(100);
-        loader.classList.add("is-leaving");
         hideTimer = setTimeout(() => {
           loader.classList.add("is-hidden");
-          loader.classList.remove("is-leaving");
-        }, 420);
+        }, 180);
       }
     }
     rafId = requestAnimationFrame(tick);
   }
 
   // Initial load splash
-  playLoader(1550);
+  playLoader(1250);
 
   // Replay splash when clicking brand logo or "Trang chủ"
   document.querySelectorAll('.brand, #nav-links a[href="#dau-trang"], #nav-links a[href="#top"]').forEach((link) => {
     link.addEventListener("click", () => {
-      playLoader(1150);
+      playLoader(850);
     });
   });
 })();
