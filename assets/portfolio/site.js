@@ -1270,3 +1270,14 @@
     }
   });
 })();
+// Collapsible single-card toggle for Cheap Toy's brand showcase.
+(() => {
+  const btn = document.querySelector(".toy-toggle-card");
+  const panel = document.getElementById("toy-panel");
+  if (!btn || !panel) return;
+  btn.addEventListener("click", () => {
+    const open = btn.getAttribute("aria-expanded") !== "true";
+    btn.setAttribute("aria-expanded", String(open));
+    panel.hidden = !open;
+  });
+})();

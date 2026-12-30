@@ -6167,3 +6167,147 @@ html:has(#specialty[open]) {
   font-size: 12px !important;
   color: #7489a8 !important;
 }
+/* === Single-card collapsible Cheap Toy's === */
+.toys {
+  padding-block: clamp(34px, 5vw, 60px);
+}
+.toy-toggle-card {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(110px, 168px) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(16px, 2.5vw, 28px);
+  padding: clamp(14px, 2vw, 20px);
+  border: 1px solid #cfe0fa;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #ffffff 0%, #f1f7ff 100%);
+  box-shadow: 0 14px 36px -26px #09357e66;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.toy-toggle-card:hover,
+.toy-toggle-card:focus-visible {
+  border-color: #5b98f2;
+  box-shadow: 0 18px 40px -24px #0b4dc080;
+  transform: translateY(-2px);
+}
+.toy-toggle-card img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
+}
+.toy-toggle-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.toy-toggle-meta .eyebrow {
+  margin: 0;
+  font-size: 11px;
+}
+.toy-toggle-meta strong {
+  font-size: clamp(22px, 2.4vw, 32px);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: #0b244d;
+}
+.toy-toggle-sub {
+  font-size: 14.5px;
+  color: #466186;
+}
+.toy-toggle-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: #0d5be1;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.toy-toggle-cta .icon {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.25s ease;
+}
+.toy-toggle-card[aria-expanded="false"] .lbl-close,
+.toy-toggle-card[aria-expanded="true"] .lbl-open {
+  display: none;
+}
+.toy-toggle-card[aria-expanded="true"] .toy-toggle-cta .icon {
+  transform: rotate(180deg);
+}
+.toy-panel {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid #d7e5fa;
+}
+.toy-panel[hidden] {
+  display: none;
+}
+@media (max-width: 640px) {
+  .toy-toggle-card {
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 14px;
+  }
+  .toy-toggle-cta {
+    grid-column: 1 / -1;
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+/* === Consultative Platform Playbook (#dat-dich-vu) === */
+.booking .job-grid input[type="checkbox"],
+.booking .selections,
+.booking .copy-request,
+.booking .copy-note,
+.booking .manual-copy,
+.booking .jump-request,
+.booking .request-count {
+  display: none !important;
+}
+.booking .job-grid label {
+  cursor: default !important;
+  padding: 18px 20px !important;
+  border-color: #dbe7f8 !important;
+  background: #ffffff !important;
+}
+.booking .job-grid label:hover {
+  border-color: #a9cbf8 !important;
+  background: #f8fbff !important;
+}
+.booking .job-grid label > span {
+  padding-left: 0 !important;
+}
+.how-i-work {
+  margin: 12px 0 18px;
+  padding: 14px 18px;
+  border-radius: 13px;
+  border-left: 3px solid #0d5be1;
+  background: linear-gradient(135deg, #eef5ff 0%, #f5f9ff 100%);
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #163a6e;
+}
+.how-i-work strong {
+  color: #0945a8;
+  font-weight: 700;
+}
+.approach-list {
+  margin: 14px 0 18px;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+}
+.approach-list li {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #214373;
+}
