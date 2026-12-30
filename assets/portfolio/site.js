@@ -1281,49 +1281,70 @@
     panel.hidden = !open;
   });
 })();
-// Brand logo preloader (initial load + clicking logo / Home).
+// Upgraded brand splash preloader with flying welcome text & real 0% -> 100% progress.
 (() => {
   const loader = document.getElementById("brand-loader");
   if (!loader) return;
+  const percentEl = document.getElementById("loader-percent");
+  const fillEl = document.getElementById("loader-bar-fill");
+  const statusEl = document.getElementById("loader-status");
   const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let timer;
+  let rafId = 0;
+  let hideTimer = 0;
 
-  function showLoader(ms) {
-    if (reduced) return;
-    clearTimeout(timer);
-    loader.classList.remove("is-hidden", "is-active");
-    void loader.offsetWidth;
-    loader.classList.add("is-active");
-    timer = setTimeout(() => {
-      loader.classList.add("is-hidden");
-    }, ms);
-  }
-
-  // Initial splash on entry
-  if (reduced) {
-    loader.classList.add("is-hidden");
-  } else {
-    loader.classList.add("is-active");
-    const hide = () => {
-      clearTimeout(timer);
-      timer = setTimeout(() => loader.classList.add("is-hidden"), 260);
-    };
-    if (document.readyState === "complete") {
-      timer = setTimeout(() => loader.classList.add("is-hidden"), 680);
-    } else {
-      window.addEventListener("load", hide, { once: true });
-      timer = setTimeout(() => loader.classList.add("is-hidden"), 1150);
+  function setProgress(pct) {
+    const p = Math.max(0, Math.min(100, Math.round(pct)));
+    if (percentEl) percentEl.textContent = p + "%";
+    if (fillEl) fillEl.style.transform = "scaleX(" + (p / 100) + ")";
+    if (statusEl) {
+      if (p < 35) statusEl.textContent = "Đang khởi tạo…";
+      else if (p < 80) statusEl.textContent = "Đang tải hồ sơ & chỉ số…";
+      else if (p < 100) statusEl.textContent = "Hoàn thiện hiển thị…";
+      else statusEl.textContent = "Sẵn sàng!";
     }
   }
 
-  // Replay motion when clicking the brand logo or "Trang chủ"
+  function playLoader(durationMs) {
+    if (reduced) {
+      loader.classList.add("is-hidden");
+      return;
+    }
+    cancelAnimationFrame(rafId);
+    clearTimeout(hideTimer);
+    loader.classList.remove("is-hidden", "is-leaving", "is-active");
+    setProgress(0);
+    void loader.offsetWidth;
+    loader.classList.add("is-active");
+
+    const start = performance.now();
+    function tick(now) {
+      const t = Math.min(1, (now - start) / durationMs);
+      const eased = 1 - Math.pow(1 - t, 2.35);
+      setProgress(eased * 100);
+      if (t < 1) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        setProgress(100);
+        loader.classList.add("is-leaving");
+        hideTimer = setTimeout(() => {
+          loader.classList.add("is-hidden");
+          loader.classList.remove("is-leaving");
+        }, 420);
+      }
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  // Initial load splash
+  playLoader(1550);
+
+  // Replay splash when clicking brand logo or "Trang chủ"
   document.querySelectorAll('.brand, #nav-links a[href="#dau-trang"], #nav-links a[href="#top"]').forEach((link) => {
     link.addEventListener("click", () => {
-      showLoader(680);
+      playLoader(1150);
     });
   });
 })();
-
 // Animated Vietnamese dot-separated count-up numbers when scrolled into view.
 (() => {
   const nums = [...document.querySelectorAll(".count-num[data-count]")];
