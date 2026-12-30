@@ -1500,3 +1500,38 @@
     if (e.key === "Escape" && !pop.hidden) setOpen(false);
   });
 })();
+// Sync mini 3D lion mascot along the header scroll-progress bar.
+(() => {
+  const el = document.getElementById("scroll-mascot");
+  if (!el) return;
+  let lastY = window.scrollY;
+  let stopTimer = 0;
+  let ticking = false;
+
+  function update() {
+    ticking = false;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const y = window.scrollY;
+    const ratio = Math.max(0, Math.min(1, y / maxScroll));
+    const maxX = Math.max(0, window.innerWidth - el.offsetWidth - 10);
+    const x = 6 + ratio * maxX;
+    el.style.transform = "translate3d(" + x.toFixed(1) + "px, 0, 0)";
+    el.classList.toggle("is-shown", y > 24);
+    el.classList.toggle("dir-up", y < lastY - 1);
+    if (Math.abs(y - lastY) > 1) {
+      el.classList.add("is-moving");
+      clearTimeout(stopTimer);
+      stopTimer = setTimeout(() => el.classList.remove("is-moving"), 180);
+    }
+    lastY = y;
+  }
+
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  }, { passive: true });
+  window.addEventListener("resize", () => requestAnimationFrame(update), { passive: true });
+  update();
+})();

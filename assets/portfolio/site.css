@@ -7170,3 +7170,50 @@ html {
   transform: scale(1.95) !important;
   transform-origin: center !important;
 }
+/* === Scroll-progress Mascot riding the header journey line === */
+.scroll-mascot {
+  position: absolute;
+  left: 0;
+  bottom: -22px;
+  width: 28px;
+  height: 36px;
+  pointer-events: none;
+  z-index: 40;
+  transform: translate3d(6px, 0, 0);
+  will-change: transform;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.scroll-mascot.is-shown {
+  opacity: 1;
+}
+.scroll-mascot img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 4px 8px #09357e38);
+  transition: transform 0.18s ease;
+}
+.scroll-mascot.dir-up img {
+  transform: scaleX(-1);
+}
+.scroll-mascot.is-moving img {
+  animation: mini-hop 0.32s ease-in-out infinite;
+}
+@keyframes mini-hop {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -4px; }
+}
+@media (max-width: 600px) {
+  .scroll-mascot {
+    width: 24px;
+    height: 30px;
+    bottom: -18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-mascot.is-moving img {
+    animation: none !important;
+  }
+}
