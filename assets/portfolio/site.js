@@ -1199,3 +1199,74 @@
     }, { once: true });
   }
 })();
+
+// Dedicated lightbox for Ads / GA4 / PageSpeed proof screenshots inside project dossiers.
+(() => {
+  const dlg = document.querySelector(".proof-viewer");
+  if (!dlg || typeof dlg.showModal !== "function") return;
+  const titleEl = dlg.querySelector("#proof-viewer-title");
+  const capEl = dlg.querySelector(".proof-viewer-caption");
+  const stage = dlg.querySelector(".proof-stage");
+  const img = stage.querySelector("img");
+  const zoomBtn = dlg.querySelector(".proof-zoom-btn");
+  const closeBtn = dlg.querySelector(".proof-close-btn");
+  const controls = dlg.querySelector(".proof-controls");
+  const prevBtn = dlg.querySelector(".proof-prev-btn");
+  const nextBtn = dlg.querySelector(".proof-next-btn");
+  const numEl = dlg.querySelector(".proof-number");
+  let list = [];
+  let idx = 0;
+
+  function setZoom(on) {
+    stage.classList.toggle("zoomed", on);
+    zoomBtn.setAttribute("aria-pressed", String(on));
+    zoomBtn.setAttribute("aria-label", on ? "Thu nhỏ ảnh" : "Phóng to ảnh");
+    if (!on) {
+      stage.scrollLeft = 0;
+      stage.scrollTop = 0;
+    }
+  }
+
+  function render(i) {
+    if (!list.length) return;
+    idx = (i + list.length) % list.length;
+    const item = list[idx];
+    titleEl.textContent = item.dataset.proofTitle || "";
+    capEl.textContent = item.dataset.proofCaption || "";
+    img.src = item.dataset.proof;
+    img.alt = item.querySelector("img")?.alt || item.dataset.proofTitle || "";
+    controls.hidden = list.length < 2;
+    numEl.textContent = String(idx + 1).padStart(2, "0") + " / " + String(list.length).padStart(2, "0");
+    setZoom(false);
+  }
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-proof]");
+    if (!btn) return;
+    e.preventDefault();
+    const scope = btn.closest(".case-proof") || btn.parentElement;
+    list = [...scope.querySelectorAll("[data-proof]")];
+    const start = Math.max(0, list.indexOf(btn));
+    dlg.showModal();
+    render(start);
+  });
+
+  closeBtn.addEventListener("click", () => dlg.close());
+  prevBtn.addEventListener("click", () => render(idx - 1));
+  nextBtn.addEventListener("click", () => render(idx + 1));
+  zoomBtn.addEventListener("click", () => setZoom(!stage.classList.contains("zoomed")));
+  img.addEventListener("click", () => setZoom(!stage.classList.contains("zoomed")));
+  dlg.addEventListener("click", (e) => {
+    if (e.target === dlg || e.target === stage) dlg.close();
+  });
+  dlg.addEventListener("keydown", (e) => {
+    if (list.length < 2) return;
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      render(idx - 1);
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      render(idx + 1);
+    }
+  });
+})();
