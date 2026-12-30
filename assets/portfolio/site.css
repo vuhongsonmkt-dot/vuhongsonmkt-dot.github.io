@@ -885,7 +885,7 @@ h1 em {
   object-position: left 53%;
 }
 #pr-asoft .cover:after {
-  background: linear-gradient(0deg, #061c41 18%, #041d43 44%, #031c4099 60%, transparent 70%);
+  background: linear-gradient(0deg, #041531 22%, #051c3ff7 52%, #041b3ed9 70%, #03173640 86%);
 }
 [data-project="asoft"] .cover {
   aspect-ratio: 1200 / 630;
@@ -5818,7 +5818,7 @@ html:has(#specialty[open]) {
 
 .case-kpis {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
   margin: 14px 0 12px;
 }
@@ -6021,4 +6021,38 @@ html:has(#specialty[open]) {
   font-size: 13.5px !important;
   line-height: 1.55 !important;
   color: #466186;
+}
+/* Live QA polish fixes */
+@media (min-width: 711px) {
+  .work[data-view="all"] #pr-core .case-metric {
+    order: 3;
+  }
+}
+@media (min-width: 560px) {
+  .case-kpis:has(> :nth-child(5)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.proof-viewer .photo-tools {
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+.proof-viewer .photo-tools > div:first-child {
+  min-width: 0;
+  flex: 1;
+}
+.proof-viewer .photo-tools h2 {
+  position: static;
+  left: auto;
+  transform: none;
+  margin: 0;
+  text-align: left;
+  font-size: clamp(16px, 1.8vw, 22px);
+}
+.proof-viewer .proof-viewer-caption {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #c7ddff;
 }
