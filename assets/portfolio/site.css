@@ -7253,3 +7253,15 @@ html {
   from { opacity: 0; transform: translateY(10px); }
   to   { opacity: 1; transform: translateY(0); }
 }
+/* Keep all 7 top-nav items crisp on one single line on desktop */
+#nav-links a {
+  white-space: nowrap;
+}
+@media (min-width: 851px) and (max-width: 1180px) {
+  header .links {
+    gap: 16px !important;
+  }
+  header .links a {
+    font-size: 14px !important;
+  }
+}
