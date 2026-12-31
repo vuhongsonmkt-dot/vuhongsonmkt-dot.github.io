@@ -1574,9 +1574,9 @@
     });
   }
 })();
-// Collaborative Figma-style AUTO-BUILD tour (30s smooth uniform showcase right after #brand-loader):
-// covers EVERY major section & card (including AI & Software), zero forced-reflow jank,
-// constant linear scroll speed, then smoothly glides back to top & permanently unlocks.
+// Collaborative Figma-style CHAPTER-BY-CHAPTER AUTO-BUILD tour:
+// glides smoothly to each section, pauses cleanly while cursors drag & drop every block in that section,
+// then moves calmly to the next section, finishes all sections, and smoothly returns to the top.
 (() => {
   const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduced) return;
@@ -1597,6 +1597,19 @@
 
   const blocks = [...document.querySelectorAll(TARGET_SELECTOR)];
   if (!blocks.length) return;
+
+  const CHAPTERS = [
+    { sel: ".hero",                label: "Phần mở đầu",              holdMs: 1850, scrollOffset: 0 },
+    { sel: "#du-an",               label: "Hồ sơ dự án",              holdMs: 1750, scrollOffset: 80 },
+    { sel: "#dich-vu",             label: "Dịch vụ trọn gói",         holdMs: 1450, scrollOffset: 80 },
+    { sel: "#dat-dich-vu",         label: "Triển khai từng nền tảng", holdMs: 1350, scrollOffset: 80 },
+    { sel: "#gioi-thieu",          label: "Về tôi",                   holdMs: 1450, scrollOffset: 80 },
+    { sel: "#phan-hoi",            label: "Phản hồi khách hàng",      holdMs: 1350, scrollOffset: 80 },
+    { sel: "#tuong-tac",           label: "Tăng tương tác đa nền tảng", holdMs: 1550, scrollOffset: 80 },
+    { sel: "#san-pham-ai",         label: "AI & phần mềm",            holdMs: 1650, scrollOffset: 80 },
+    { sel: "#hop-tac",             label: "Quy trình hợp tác",        holdMs: 1350, scrollOffset: 80 },
+    { sel: "#lien-he",             label: "Liên hệ",                  holdMs: 1250, scrollOffset: 80 }
+  ];
 
   let started = false;
   let finished = false;
@@ -1619,6 +1632,35 @@
     document.body.scrollTop = y;
   }
 
+  function easeInOutCubic(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  function smoothScrollTo(targetY, durationMs) {
+    return new Promise((resolve) => {
+      const startY = window.scrollY;
+      const dist = targetY - startY;
+      if (Math.abs(dist) < 4 || durationMs <= 0) {
+        jumpY(targetY);
+        resolve();
+        return;
+      }
+      const t0 = performance.now();
+      function step(now) {
+        if (finished) { resolve(); return; }
+        const p = Math.min(1, (now - t0) / durationMs);
+        jumpY(startY + dist * easeInOutCubic(p));
+        if (p < 1) requestAnimationFrame(step);
+        else resolve();
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
+  function wait(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
+
   // Prep clean blank canvas immediately behind #brand-loader
   document.documentElement.classList.add("swarm-prep", "swarm-locking");
   jumpY(0);
@@ -1627,12 +1669,12 @@
     const isHero = !!el.closest(".hero");
     const isRight = el.classList.contains("hero-art") || (idx % 2 === 1);
     const sx = isHero
-      ? (el.classList.contains("hero-art") ? (isMobile ? 110 : 210) : (isMobile ? -85 : -170))
-      : ((isRight ? 1 : -1) * (isMobile ? 65 : 125 + (idx % 3) * 24));
+      ? (el.classList.contains("hero-art") ? (isMobile ? 110 : 200) : (isMobile ? -80 : -160))
+      : ((isRight ? 1 : -1) * (isMobile ? 60 : 120 + (idx % 3) * 20));
     const sy = isHero
-      ? (el.matches(".intro > p, .actions") ? 72 : (el.matches(".eyeline") ? -50 : 32))
-      : (34 + (idx % 3) * 18);
-    const sr = ((idx % 2 === 0 ? -1 : 1) * (isHero ? 2.6 : 1.8));
+      ? (el.matches(".intro > p, .actions") ? 65 : (el.matches(".eyeline") ? -45 : 30))
+      : (32 + (idx % 3) * 16);
+    const sr = ((idx % 2 === 0 ? -1 : 1) * (isHero ? 2.4 : 1.6));
     el.style.setProperty("--sx", sx + "px");
     el.style.setProperty("--sy", sy + "px");
     el.style.setProperty("--sr", sr + "deg");
@@ -1700,27 +1742,27 @@
       const h = helpers[Math.floor(Math.random() * helpers.length)];
       clearTimeout(h.timer);
       const fromX = Math.random() < 0.5 ? -36 : vw + 36;
-      const fromY = Math.max(20, Math.min(vh - 20, vpRect.top + (Math.random() - 0.5) * 200));
+      const fromY = Math.max(20, Math.min(vh - 20, vpRect.top + (Math.random() - 0.5) * 180));
       const tx = Math.max(10, Math.min(vw - 26, vpRect.left + Math.random() * Math.max(40, vpRect.width)));
       const ty = Math.max(16, Math.min(vh - 26, vpRect.top + Math.random() * Math.max(30, vpRect.height)));
-      const snapX = tx + (Math.random() - 0.5) * 22;
-      const snapY = ty + (Math.random() - 0.5) * 16;
+      const snapX = tx + (Math.random() - 0.5) * 20;
+      const snapY = ty + (Math.random() - 0.5) * 14;
 
       h.el.style.transition = "none";
       h.el.style.transform = "translate3d(" + fromX.toFixed(0) + "px," + fromY.toFixed(0) + "px,0)";
       h.el.style.opacity = "0";
 
-      const delay = 20 + k * 28;
+      const delay = 18 + k * 28;
       h.timer = setTimeout(() => {
         if (finished) return;
         requestAnimationFrame(() => {
           if (finished) return;
-          h.el.style.transition = "transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease";
+          h.el.style.transition = "transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease";
           h.el.style.opacity = "0.95";
           h.el.style.transform = "translate3d(" + tx.toFixed(0) + "px," + ty.toFixed(0) + "px,0)";
           h.timer = setTimeout(() => {
             if (finished) return;
-            h.el.style.transition = "transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease";
+            h.el.style.transition = "transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease";
             h.el.style.transform = "translate3d(" + snapX.toFixed(0) + "px," + snapY.toFixed(0) + "px,0)";
             h.timer = setTimeout(() => {
               h.el.style.opacity = "0";
@@ -1731,24 +1773,23 @@
     }
   }
 
-  function buildElementWithRect(el, idxHint, r) {
+  function buildElementWithRect(el, idxHint, r, showGhost) {
     if (finished || built.has(el)) return;
     built.add(el);
 
-    const sx = parseFloat(el.style.getPropertyValue("--sx")) || 0;
-    const sy = parseFloat(el.style.getPropertyValue("--sy")) || 0;
-    const sr = el.style.getPropertyValue("--sr") || "0deg";
-    const w = Math.max(40, Math.round(r.width));
-    const h = Math.max(24, Math.round(r.height));
-    const vpLeft = r.left - sx;
-    const vpTop = r.top - sy;
-    const docLeft = vpLeft + window.scrollX;
-    const docTop = vpTop + window.scrollY;
-    const color = COLORS[(idxHint || 0) % COLORS.length];
-    const tag = TAGS[(idxHint || 0) % TAGS.length];
+    if (showGhost && ghostLayer) {
+      const sx = parseFloat(el.style.getPropertyValue("--sx")) || 0;
+      const sy = parseFloat(el.style.getPropertyValue("--sy")) || 0;
+      const sr = el.style.getPropertyValue("--sr") || "0deg";
+      const w = Math.max(40, Math.round(r.width));
+      const h = Math.max(24, Math.round(r.height));
+      const vpLeft = r.left - sx;
+      const vpTop = r.top - sy;
+      const docLeft = vpLeft + window.scrollX;
+      const docTop = vpTop + window.scrollY;
+      const color = COLORS[(idxHint || 0) % COLORS.length];
+      const tag = TAGS[(idxHint || 0) % TAGS.length];
 
-    const onScreen = vpTop < window.innerHeight + 180 && (vpTop + h) > -220;
-    if (onScreen && ghostLayer) {
       const ghost = document.createElement("div");
       ghost.className = "swarm-ghost-box";
       ghost.style.left = docLeft.toFixed(1) + "px";
@@ -1765,10 +1806,9 @@
         "</svg></span>";
       ghostLayer.appendChild(ghost);
 
-      // Double rAF eliminates forced synchronous reflow for silky-smooth 60fps animation
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
-          ghost.style.transition = "transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease";
+          ghost.style.transition = "transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease";
           ghost.style.opacity = "1";
           ghost.style.transform = "translate3d(0,0,0) rotate(0deg) scale(1)";
         });
@@ -1776,10 +1816,10 @@
 
       sendHelperCursors({ left: vpLeft, top: vpTop, width: w, height: h }, isMobile ? 1 : 2);
       setTimeout(() => {
-        ghost.style.transition = "opacity 0.28s ease";
+        ghost.style.transition = "opacity 0.26s ease";
         ghost.style.opacity = "0";
-        setTimeout(() => ghost.remove(), 300);
-      }, 940);
+        setTimeout(() => ghost.remove(), 280);
+      }, 860);
     }
 
     el.classList.remove("swarm-block-ready");
@@ -1787,26 +1827,7 @@
     setTimeout(() => {
       el.classList.remove("swarm-block-dragging");
       el.classList.add("swarm-block-placed");
-    }, 960);
-  }
-
-  function sweepVisibleBlocks() {
-    const vh = window.innerHeight;
-    // Batch ALL layout reads first to prevent read-after-write layout thrashing
-    const toBuild = [];
-    for (let i = 0; i < blocks.length; i++) {
-      const el = blocks[i];
-      if (built.has(el)) continue;
-      const r = el.getBoundingClientRect();
-      const sy = parseFloat(el.style.getPropertyValue("--sy")) || 0;
-      const vpTop = r.top - sy;
-      if (vpTop < vh * 0.96 && (vpTop + r.height) > -260) {
-        toBuild.push([el, i, r]);
-      }
-    }
-    for (let j = 0; j < toBuild.length; j++) {
-      buildElementWithRect(toBuild[j][0], toBuild[j][1], toBuild[j][2]);
-    }
+    }, 920);
   }
 
   function finishTour() {
@@ -1837,64 +1858,83 @@
     }, 450);
   }
 
-  function startTour() {
+  async function startTour() {
     if (started || finished) return;
     started = true;
     setupOverlays();
     jumpY(0);
 
-    const HERO_MS = 2200;
-    const DOWN_MS = 24800;
-    const RETURN_MS = 3000;
-    const TOTAL_MS = HERO_MS + DOWN_MS + RETURN_MS; // 30.0s total smooth tour
+    const activeChapters = CHAPTERS
+      .map((ch) => ({ ...ch, node: document.querySelector(ch.sel) }))
+      .filter((ch) => !!ch.node);
 
-    const heroBlocks = blocks.filter((el) => !!el.closest(".hero"));
-    heroBlocks.forEach((el, idx) => {
-      setTimeout(() => {
-        if (!finished && !built.has(el)) {
-          buildElementWithRect(el, idx, el.getBoundingClientRect());
-        }
-      }, 80 + idx * 240);
-    });
+    // Safety net so the page can NEVER remain locked
+    const safety = setTimeout(finishTour, 32000);
 
-    const t0 = performance.now();
-    function easeInOutQuad(t) {
-      return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-    }
-
-    function frame(now) {
-      if (finished) return;
-      const elapsed = now - t0;
-      const pct = Math.min(100, Math.round((elapsed / TOTAL_MS) * 100));
-      if (hudPct) hudPct.textContent = pct + "%";
-
+    for (let c = 0; c < activeChapters.length; c++) {
+      if (finished) break;
+      const ch = activeChapters[c];
       const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const targetY = c === 0
+        ? 0
+        : Math.max(0, Math.min(maxScroll, ch.node.getBoundingClientRect().top + window.scrollY - ch.scrollOffset));
 
-      if (elapsed < HERO_MS) {
-        jumpY(0);
-        if (hudLabel) hudLabel.textContent = "Đang sắp xếp phần mở đầu...";
-      } else if (elapsed < HERO_MS + DOWN_MS) {
-        const p = (elapsed - HERO_MS) / DOWN_MS;
-        // Uniform linear scroll speed across the entire page for silky consistency
-        jumpY(maxScroll * p);
-        sweepVisibleBlocks();
-        if (hudLabel) hudLabel.textContent = "Đang kéo thả & dựng toàn bộ website...";
-      } else if (elapsed < TOTAL_MS) {
-        blocks.forEach((el, idx) => {
-          if (!built.has(el)) buildElementWithRect(el, idx, el.getBoundingClientRect());
-        });
-        const p = (elapsed - HERO_MS - DOWN_MS) / RETURN_MS;
-        jumpY(maxScroll * (1 - easeInOutQuad(p)));
-        if (hudLabel) hudLabel.textContent = "Đang hoàn thiện & quay về đầu trang...";
-      } else {
-        finishTour();
-        return;
+      if (hudPct) hudPct.textContent = Math.round(((c) / (activeChapters.length + 1)) * 100) + "%";
+      if (hudLabel) hudLabel.textContent = "Đang dựng (" + (c + 1) + "/" + activeChapters.length + "): " + ch.label;
+
+      // 1. Glide smoothly to this chapter
+      if (c > 0) {
+        const dist = Math.abs(targetY - window.scrollY);
+        const glideMs = Math.max(480, Math.min(780, dist * 0.65));
+        await smoothScrollTo(targetY, glideMs);
       }
-      requestAnimationFrame(frame);
+      if (finished) break;
+
+      // 2. Camera stops completely steady -> build all visible blocks inside this chapter in a crisp wave!
+      const chapterBlocks = blocks
+        .map((el, idx) => ({ el, idx, rect: el.getBoundingClientRect() }))
+        .filter((item) => {
+          if (built.has(item.el)) return false;
+          if (!ch.node.contains(item.el)) return false;
+          const sy = parseFloat(item.el.style.getPropertyValue("--sy")) || 0;
+          const vpTop = item.rect.top - sy;
+          return vpTop < window.innerHeight + 60 && (vpTop + item.rect.height) > -100;
+        });
+
+      const stagger = chapterBlocks.length > 6 ? 70 : 120;
+      chapterBlocks.forEach((item, k) => {
+        setTimeout(() => {
+          if (!finished && !built.has(item.el)) {
+            buildElementWithRect(item.el, item.idx, item.rect, true);
+          }
+        }, k * stagger);
+      });
+
+      // Quietly assemble any remaining off-screen cards inside a tall chapter (e.g. lower project cards)
+      const hiddenInChapter = blocks.filter((el) => !built.has(el) && ch.node.contains(el));
+      if (hiddenInChapter.length) {
+        setTimeout(() => {
+          hiddenInChapter.forEach((el, idx) => {
+            if (!built.has(el)) buildElementWithRect(el, idx, el.getBoundingClientRect(), false);
+          });
+        }, ch.holdMs - 150);
+      }
+
+      await wait(Math.max(ch.holdMs, chapterBlocks.length * stagger + 720));
     }
 
-    requestAnimationFrame(frame);
-    setTimeout(finishTour, TOTAL_MS + 2500);
+    if (!finished) {
+      if (hudLabel) hudLabel.textContent = "Hoàn tất & quay về đầu trang...";
+      if (hudPct) hudPct.textContent = "96%";
+      // Ensure every single block anywhere on the page is completed
+      blocks.forEach((el, idx) => {
+        if (!built.has(el)) buildElementWithRect(el, idx, el.getBoundingClientRect(), false);
+      });
+      await smoothScrollTo(0, 1200);
+    }
+
+    clearTimeout(safety);
+    finishTour();
   }
 
   const loader = document.getElementById("brand-loader");
