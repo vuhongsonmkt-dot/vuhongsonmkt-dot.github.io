@@ -1709,45 +1709,62 @@
     });
   }
 
+  function getMascotOrigin() {
+    const btn = document.querySelector("#mascot-widget .mascot-buddy");
+    if (btn) {
+      const r = btn.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) {
+        return { x: r.left + r.width * 0.5, y: r.top + r.height * 0.42 };
+      }
+    }
+    return { x: window.innerWidth - 48, y: window.innerHeight - 62 };
+  }
+
   function sendHelperCursors(vpRect, count) {
     if (finished || !layer) return;
     const vw = window.innerWidth;
     const vh = window.innerHeight;
+    const origin = getMascotOrigin();
+
     for (let k = 0; k < count; k++) {
       const h = helpers[Math.floor(Math.random() * helpers.length)];
       clearTimeout(h.timer);
-      const fromX = Math.random() < 0.5 ? -36 : vw + 36;
-      const fromY = Math.max(20, Math.min(vh - 20, vpRect.top + (Math.random() - 0.5) * 180));
       const tx = Math.max(10, Math.min(vw - 26, vpRect.left + Math.random() * Math.max(40, vpRect.width)));
       const ty = Math.max(16, Math.min(vh - 26, vpRect.top + Math.random() * Math.max(30, vpRect.height)));
       const snapX = tx + (Math.random() - 0.5) * 20;
       const snapY = ty + (Math.random() - 0.5) * 14;
 
+      // Launch straight out of the bottom-right lion mascot!
       h.el.style.transition = "none";
-      h.el.style.transform = "translate3d(" + fromX.toFixed(0) + "px," + fromY.toFixed(0) + "px,0)";
+      h.el.style.transform = "translate3d(" + origin.x.toFixed(0) + "px," + origin.y.toFixed(0) + "px,0) scale(0.35)";
       h.el.style.opacity = "0";
 
-      const delay = 20 + k * 28;
+      const delay = 18 + k * 28;
       h.timer = setTimeout(() => {
         if (finished) return;
         requestAnimationFrame(() => {
           if (finished) return;
-          h.el.style.transition = "transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease";
-          h.el.style.opacity = "0.95";
-          h.el.style.transform = "translate3d(" + tx.toFixed(0) + "px," + ty.toFixed(0) + "px,0)";
+          h.el.style.transition = "transform 0.58s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease";
+          h.el.style.opacity = "0.96";
+          h.el.style.transform = "translate3d(" + tx.toFixed(0) + "px," + ty.toFixed(0) + "px,0) scale(1)";
           h.timer = setTimeout(() => {
             if (finished) return;
-            h.el.style.transition = "transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease";
-            h.el.style.transform = "translate3d(" + snapX.toFixed(0) + "px," + snapY.toFixed(0) + "px,0)";
+            // Small snap/adjust click at the block
+            h.el.style.transition = "transform 0.28s cubic-bezier(0.22, 1, 0.36, 1)";
+            h.el.style.transform = "translate3d(" + snapX.toFixed(0) + "px," + snapY.toFixed(0) + "px,0) scale(1)";
             h.timer = setTimeout(() => {
+              if (finished) return;
+              // Recall straight back INTO the mascot!
+              const back = getMascotOrigin();
+              h.el.style.transition = "transform 0.52s cubic-bezier(0.55, 0, 0.85, 0.35), opacity 0.42s ease";
+              h.el.style.transform = "translate3d(" + back.x.toFixed(0) + "px," + back.y.toFixed(0) + "px,0) scale(0.28)";
               h.el.style.opacity = "0";
-            }, 200);
-          }, 420);
+            }, 300);
+          }, 560);
         });
       }, delay);
     }
   }
-
   function buildElementWithRect(el, idxHint, r) {
     if (finished || built.has(el)) return;
     built.add(el);
@@ -1841,6 +1858,13 @@
 
     if (hudPct) hudPct.textContent = "100%";
     if (hudLabel) hudLabel.textContent = "Hoàn tất!";
+    const home = getMascotOrigin();
+    helpers.forEach((h) => {
+      clearTimeout(h.timer);
+      h.el.style.transition = "transform 0.45s cubic-bezier(0.55, 0, 0.85, 0.35), opacity 0.42s ease";
+      h.el.style.transform = "translate3d(" + home.x.toFixed(0) + "px," + home.y.toFixed(0) + "px,0) scale(0.2)";
+      h.el.style.opacity = "0";
+    });
     if (layer) layer.classList.add("is-done");
     if (ghostLayer) ghostLayer.classList.add("is-done");
     if (hudEl) hudEl.classList.add("is-done");
