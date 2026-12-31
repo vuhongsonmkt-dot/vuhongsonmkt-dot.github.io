@@ -1535,3 +1535,31 @@
   window.addEventListener("resize", () => requestAnimationFrame(update), { passive: true });
   update();
 })();
+// Keep #dat-dich-vu detail panels collapsed until the user picks a platform/goal or searches.
+(() => {
+  const sec = document.getElementById("dat-dich-vu");
+  if (!sec) return;
+  let lastKey = null;
+
+  sec.addEventListener("click", (e) => {
+    const pick = e.target.closest(".channel-bar button, .choice");
+    if (!pick) return;
+    const key = pick.id || pick.getAttribute("aria-controls") || pick.textContent.trim();
+    if (!sec.classList.contains("is-collapsed") && lastKey === key) {
+      sec.classList.add("is-collapsed");
+      lastKey = null;
+    } else {
+      sec.classList.remove("is-collapsed");
+      lastKey = key;
+    }
+  });
+
+  const search = sec.querySelector('input[type="search"], .finder input');
+  if (search) {
+    search.addEventListener("input", () => {
+      if (search.value.trim().length > 0) {
+        sec.classList.remove("is-collapsed");
+      }
+    });
+  }
+})();

@@ -7219,3 +7219,37 @@ html {
 }
 .scroll-mascot { bottom: 0px !important; width: 26px !important; height: 34px !important; }
 @media (max-width: 600px) { .scroll-mascot { bottom: 0px !important; width: 22px !important; height: 28px !important; } }
+
+/* === Collapse #dat-dich-vu .booking-body until user clicks a platform/goal or searches === */
+.booking-hint {
+  display: none;
+  margin: 14px 0 4px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 1px dashed #b9d2f5;
+  background: #f5f9ff;
+  color: #45628a;
+  font-size: 14.5px;
+  text-align: center;
+}
+.booking.is-collapsed .booking-hint {
+  display: block;
+}
+.booking.is-collapsed .booking-body {
+  display: none !important;
+}
+.booking.is-collapsed .channel-bar button[aria-pressed="true"] {
+  border-color: #dbe7f8 !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+}
+.booking.is-collapsed .channel-bar button[aria-pressed="true"] span {
+  color: #16335b !important;
+}
+.booking:not(.is-collapsed) .booking-body {
+  animation: booking-reveal 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes booking-reveal {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
