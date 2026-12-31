@@ -1545,7 +1545,7 @@
   let lastKey = null;
 
   sec.addEventListener("click", (e) => {
-    const pick = e.target.closest(".channel-bar button, .choice");
+    const pick = e.target.closest(".channel-row button, .goal-list button, .choice");
     if (!pick) return;
     const key = pick.id || pick.getAttribute("aria-controls") || pick.textContent.trim();
     if (sec.classList.contains("is-collapsed")) {
