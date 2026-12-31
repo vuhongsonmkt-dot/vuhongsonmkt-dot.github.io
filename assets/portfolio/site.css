@@ -7833,7 +7833,7 @@ html:not(.swarm-locking) .mascot-widget .mascot-buddy[aria-expanded="false"] .ma
   content: "";
   position: absolute;
   inset: 0;
-  padding: 1.75px;
+  padding: 2.2px;
   border-radius: inherit;
   background: conic-gradient(
     from var(--led-angle),
@@ -7841,7 +7841,7 @@ html:not(.swarm-locking) .mascot-widget .mascot-buddy[aria-expanded="false"] .ma
     transparent 245deg,
     rgba(13, 91, 225, 0.22) 280deg,
     #2563eb 322deg,
-    #38bdf8 346deg,
+    #00c2ff 342deg,
     rgba(56, 189, 248, 0.2) 356deg,
     transparent 360deg
   );
@@ -7873,6 +7873,53 @@ html:not(.swarm-locking) .mascot-widget .mascot-buddy[aria-expanded="false"] .ma
   .networks .network > summary::before,
   .products .product > summary::before,
   .roadmap-steps article::before {
+    animation: none !important;
+    display: none !important;
+  }
+}
+
+
+/* Extend synced running LED border beam to phase accordions & mascot speech bubbles */
+.phases details {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.phases details::before,
+.mascot-bubble::before,
+.mascot-tour-bubble::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  padding: 2.2px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--led-angle),
+    transparent 0deg,
+    transparent 230deg,
+    rgba(13, 91, 225, 0.3) 275deg,
+    #2563eb 318deg,
+    #00c2ff 342deg,
+    rgba(0, 194, 255, 0.25) 355deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 3;
+  animation: led-border-spin 3.4s linear infinite;
+}
+.phases details:nth-child(2)::before { animation-delay: -0.55s; }
+.phases details:nth-child(3)::before { animation-delay: -1.1s; }
+.phases details:nth-child(4)::before { animation-delay: -1.65s; }
+.phases details:nth-child(5)::before { animation-delay: -2.2s; }
+.phases details:nth-child(6)::before { animation-delay: -2.75s; }
+@media (prefers-reduced-motion: reduce) {
+  .phases details::before,
+  .mascot-bubble::before,
+  .mascot-tour-bubble::before {
     animation: none !important;
     display: none !important;
   }
