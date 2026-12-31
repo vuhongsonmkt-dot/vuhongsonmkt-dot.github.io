@@ -7955,3 +7955,36 @@ html:not(.swarm-locking) .mascot-widget .mascot-buddy[aria-expanded="false"] .ma
 }
 
 #du-an .project { cursor: pointer; }
+
+
+/* === Performance polish: skip off-screen paint/LED compositing & keep scrolling locked at 60/120fps === */
+html:not(.swarm-prep) #du-an .project,
+html:not(.swarm-prep) .networks .network,
+html:not(.swarm-prep) .products .product {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 280px;
+}
+html:not(.swarm-prep) .proof-stat,
+html:not(.swarm-prep) .phases details,
+html:not(.swarm-prep) .roadmap-steps article {
+  contain: layout style;
+}
+/* Pause heavy continuous sheen/LED animations during the initial 30s auto-build tour
+   so GPU stays 100% focused on butter-smooth scroll & Figma cursor drag-and-drop! */
+html.swarm-locking .proof-stat::before,
+html.swarm-locking .channel-row button::before,
+html.swarm-locking .networks .network::before,
+html.swarm-locking .products .product::before,
+html.swarm-locking .roadmap-steps article::before,
+html.swarm-locking .phases details::before,
+html.swarm-locking .case-metric span::before,
+html.swarm-locking .btn.primary::before,
+html.swarm-locking .work[data-view="all"] #pr-core .project-button::before,
+html.swarm-locking .filters button[aria-pressed="true"]::before,
+html.swarm-locking .step-dot::before,
+html.swarm-locking .dial .hub::before,
+html.swarm-locking .modes button[aria-pressed="true"]::before,
+html.swarm-locking .consult .textlink::before {
+  animation-play-state: paused !important;
+  opacity: 0 !important;
+}

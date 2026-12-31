@@ -37,7 +37,8 @@
       imagesrcset="assets/portfolio/fast/son-600.webp 600w, assets/portfolio/fast/son-960.webp 960w"
       imagesizes="(max-width: 710px) min(73vw, 350px), min(33vw, 470px)"
     />
-    <link rel="stylesheet" href="assets/portfolio/site.css?v=led69" />
+        <link rel="preload" as="image" href="assets/portfolio/fast/mascot-lion.png" fetchpriority="high" />
+<link rel="stylesheet" href="assets/portfolio/site.css?v=perf70" />
     <script src="assets/portfolio/site.js?v=goals68" defer></script>
     <script type="application/ld+json">
       {
@@ -133,7 +134,7 @@
           <span class="loader-glow"></span>
           <span class="loader-ring"></span>
           <span class="loader-ring-inner"></span>
-          <img class="loader-mascot" src="assets/portfolio/fast/mascot-lion.png" alt="Mascot Vũ Hồng Sơn" width="405" height="540" />
+          <img class="loader-mascot" src="assets/portfolio/fast/mascot-lion.png" alt="Mascot Vũ Hồng Sơn" width="405" height="540" decoding="async" />
         </div>
         <div class="loader-progress-wrap">
           <div class="loader-percent" id="loader-percent">0%</div>
@@ -185,7 +186,7 @@
                 src="assets/portfolio/fast/son-960.webp"
                 srcset="assets/portfolio/fast/son-600.webp 600w, assets/portfolio/fast/son-960.webp 960w"
                 sizes="(max-width: 710px) min(73vw, 350px), min(33vw, 470px)"
-                alt="Vũ Hồng Sơn"
+                alt="Vũ Hồng Sơn" decoding="async"
               />
               <span class="sign" aria-hidden="true"
                 >Vũ Hồng Sơn<svg viewBox="0 0 255 32"><path d="M6 25Q70 4 194 4 T178 14" /></svg
@@ -272,9 +273,9 @@
               >
                 <span class="emblem"
                   ><span class="core-mark"
-                    ><img src="assets/portfolio/fast/marks/coretech.webp" alt="3D CORETECH" /><img
+                    ><img src="assets/portfolio/fast/marks/coretech.webp" alt="3D CORETECH" decoding="async" /><img
                       src="assets/portfolio/fast/marks/coretech.webp"
-                      alt="" /></span
+                      alt="" decoding="async" /></span
                 ></span></button
               ><button
                 type="button"
@@ -477,9 +478,9 @@
               <div class="project-top">
                 <span class="stamp core" aria-hidden="true"
                   ><span class="core-mark"
-                    ><img src="assets/portfolio/fast/marks/coretech.webp" alt="3D CORETECH" /><img
+                    ><img src="assets/portfolio/fast/marks/coretech.webp" alt="3D CORETECH" decoding="async" loading="lazy" /><img
                       src="assets/portfolio/fast/marks/coretech.webp"
-                      alt="" /></span
+                      alt="" decoding="async" loading="lazy" /></span
                 ></span>
                 <div>
                   <p>In &amp; quét 3D</p>
@@ -1520,9 +1521,9 @@
         <div class="detail-top">
           <span class="stamp core" aria-hidden="true"
             ><span class="core-mark"
-              ><img src="assets/portfolio/fast/marks/coretech.webp" alt="3D CORETECH" /><img
+              ><img src="assets/portfolio/fast/marks/coretech.webp" alt="3D CORETECH" decoding="async" loading="lazy" /><img
                 src="assets/portfolio/fast/marks/coretech.webp"
-                alt="" /></span
+                alt="" decoding="async" loading="lazy" /></span
           ></span>
           <div>
             <p>In &amp; quét 3D</p>
@@ -3121,7 +3122,7 @@
                   ><span>Shopee</span></button
                 ><button aria-controls="jobs-lazada" aria-expanded="false" id="pick-lazada" type="button">
                   <i aria-hidden="true" class="logo-lazada">
-                      <img src="assets/portfolio/fast/platforms/lazada.png" width="40" height="40" alt="" />
+                      <img src="assets/portfolio/fast/platforms/lazada.png" width="40" height="40" alt="" decoding="async" loading="lazy" />
                     </i>
                   <span>Lazada</span></button
                 ><button aria-controls="jobs-shop" aria-expanded="false" id="pick-shop" type="button">
@@ -3142,7 +3143,7 @@
                   type="button"
                 >
                   <i aria-hidden="true" class="logo-googlemaps">
-                      <img src="assets/portfolio/fast/platforms/google-maps.svg" width="40" height="40" alt="" />
+                      <img src="assets/portfolio/fast/platforms/google-maps.svg" width="40" height="40" alt="" decoding="async" loading="lazy" />
                     </i><span>Google Maps</span></button
                 ><button id="pick-pinterest" type="button" aria-controls="jobs-pinterest" aria-expanded="false">
                   <i aria-hidden="true" class="logo-pinterest"
@@ -3153,7 +3154,7 @@
                   ><span>Pinterest</span></button
                 ><button aria-controls="jobs-telegram" aria-expanded="false" id="pick-telegram" type="button">
                   <i aria-hidden="true" class="logo-telegram">
-                      <img src="assets/portfolio/fast/platforms/telegram.svg" width="40" height="40" alt="" />
+                      <img src="assets/portfolio/fast/platforms/telegram.svg" width="40" height="40" alt="" decoding="async" loading="lazy" />
                     </i>
                   <span>Telegram</span></button
                 ><button aria-controls="jobs-threads" aria-expanded="false" id="pick-threads" type="button">
@@ -4904,7 +4905,7 @@
             </button>
           </div>
         </div>
-        <div class="photo-stage"><img alt="" width="1184" height="2560" draggable="false" /></div>
+        <div class="photo-stage"><img alt="" width="1184" height="2560" draggable="false" decoding="async" loading="lazy" /></div>
         <div class="photo-controls">
           <button type="button" class="photo-prev" aria-label="Ảnh trước">
             <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M20 12H4m7-7-7 7 7 7" /></svg>
@@ -5094,7 +5095,7 @@
               <details class="network n6">
                 <summary>
                   <i aria-hidden="true" class="logo-googlemaps">
-                      <img src="assets/portfolio/fast/platforms/google-maps.svg" width="40" height="40" alt="" />
+                      <img src="assets/portfolio/fast/platforms/google-maps.svg" width="40" height="40" alt="" decoding="async" loading="lazy" />
                     </i>
                   <span>Google Maps<small>Hồ sơ doanh nghiệp, chỉ đường &amp; đánh giá</small></span>
                 </summary>
@@ -5118,7 +5119,7 @@
               <details class="network n7">
                 <summary>
                   <i aria-hidden="true" class="logo-telegram">
-                      <img src="assets/portfolio/fast/platforms/telegram.svg" width="40" height="40" alt="" />
+                      <img src="assets/portfolio/fast/platforms/telegram.svg" width="40" height="40" alt="" decoding="async" loading="lazy" />
                     </i>
                   <span>Telegram<small>Kênh thông báo, nhóm &amp; cộng đồng</small></span>
                 </summary>
@@ -5168,7 +5169,7 @@
               <details class="network n9">
                 <summary>
                   <i aria-hidden="true" class="logo-lazada">
-                      <img src="assets/portfolio/fast/platforms/lazada.png" width="40" height="40" alt="" />
+                      <img src="assets/portfolio/fast/platforms/lazada.png" width="40" height="40" alt="" decoding="async" loading="lazy" />
                     </i>
                   <span>Lazada<small>Theo dõi gian hàng, sản phẩm &amp; ưu đãi</small></span>
                 </summary>
@@ -5237,7 +5238,7 @@
                       width="40"
                       height="40"
                       loading="lazy"
-                      alt=""
+                      alt="" decoding="async"
                   /></span>
                   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 19 19 5M6 5h13v13" />
@@ -5278,7 +5279,7 @@
                       width="40"
                       height="40"
                       loading="lazy"
-                      alt=""
+                      alt="" decoding="async"
                   /></span>
                   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 19 19 5M6 5h13v13" />
@@ -5319,7 +5320,7 @@
                       width="40"
                       height="40"
                       loading="lazy"
-                      alt=""
+                      alt="" decoding="async"
                   /></span>
                   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 19 19 5M6 5h13v13" />
@@ -5361,7 +5362,7 @@
                       width="40"
                       height="40"
                       loading="lazy"
-                      alt=""
+                      alt="" decoding="async"
                   /></span>
                   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 19 19 5M6 5h13v13" />
@@ -5403,7 +5404,7 @@
                       width="40"
                       height="40"
                       loading="lazy"
-                      alt="" /></span
+                      alt="" decoding="async" /></span
                   ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 19 19 5M6 5h13v13" />
                   </svg>
@@ -5443,7 +5444,7 @@
                       width="40"
                       height="40"
                       loading="lazy"
-                      alt="" /></span
+                      alt="" decoding="async" /></span
                   ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 19 19 5M6 5h13v13" />
                   </svg>
@@ -5559,7 +5560,7 @@
                       width="40"
                       height="40"
                       loading="lazy"
-                      alt="" /></span
+                      alt="" decoding="async" /></span
                   ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 19 19 5M6 5h13v13" />
                   </svg>
@@ -5730,7 +5731,7 @@
             </button>
           </div>
         </div>
-        <div class="proof-stage"><img alt="" draggable="false" /></div>
+        <div class="proof-stage"><img alt="" draggable="false" decoding="async" loading="lazy" /></div>
         <div class="photo-controls proof-controls">
           <button type="button" class="proof-prev-btn" aria-label="Ảnh trước">
             <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M20 12H4m7-7-7 7 7 7" /></svg>
