@@ -7762,13 +7762,52 @@ html.swarm-locking .mascot-buddy {
 }
 
 
-/* Show persistent friendly contact tag beside the mascot once the tour ends */
-html:not(.swarm-locking) .mascot-bubble {
+/* Speech-bubble style contact tag right above the lion mascot (collapses when popover opens, reappears when closed) */
+.mascot-widget .mascot-buddy {
+  position: relative !important;
+}
+html:not(.swarm-locking) .mascot-widget .mascot-buddy[aria-expanded="false"] .mascot-bubble {
+  position: absolute !important;
+  right: 2px !important;
+  bottom: calc(100% + 10px) !important;
+  margin: 0 !important;
+  padding: 10px 15px !important;
+  border-radius: 16px !important;
+  background: #ffffff !important;
+  color: #0b2559 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+  white-space: nowrap !important;
+  border: 1.5px solid #cfe0fb !important;
+  box-shadow: 0 12px 30px -8px rgba(8, 37, 81, 0.28) !important;
   opacity: 1 !important;
-  transform: translateX(0) !important;
+  visibility: visible !important;
+  transform: translateY(0) scale(1) !important;
+  transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  pointer-events: auto;
+}
+html:not(.swarm-locking) .mascot-widget .mascot-buddy[aria-expanded="false"] .mascot-bubble::after {
+  content: "";
+  position: absolute;
+  right: 22px;
+  bottom: -8px;
+  width: 14px;
+  height: 14px;
   background: #ffffff;
-  color: #0b2559;
-  border: 1.5px solid #cfe0fb;
-  box-shadow: 0 8px 22px -6px rgba(8, 37, 81, 0.25);
-  margin-bottom: 24px;
+  border-right: 1.5px solid #cfe0fb;
+  border-bottom: 1.5px solid #cfe0fb;
+  transform: rotate(45deg);
+}
+/* Collapse smoothly when the contact popover is opened */
+.mascot-widget .mascot-buddy[aria-expanded="true"] .mascot-bubble {
+  position: absolute !important;
+  right: 2px !important;
+  bottom: calc(100% + 10px) !important;
+  margin: 0 !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transform: translateY(8px) scale(0.92) !important;
+  pointer-events: none !important;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease !important;
 }
