@@ -7760,3 +7760,15 @@ html.swarm-locking .mascot-buddy {
   bottom: 118px !important;
   right: 20px !important;
 }
+
+
+/* Show persistent friendly contact tag beside the mascot once the tour ends */
+html:not(.swarm-locking) .mascot-bubble {
+  opacity: 1 !important;
+  transform: translateX(0) !important;
+  background: #ffffff;
+  color: #0b2559;
+  border: 1.5px solid #cfe0fb;
+  box-shadow: 0 8px 22px -6px rgba(8, 37, 81, 0.25);
+  margin-bottom: 24px;
+}
