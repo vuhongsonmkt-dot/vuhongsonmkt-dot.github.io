@@ -1548,14 +1548,22 @@
     const pick = e.target.closest(".channel-bar button, .choice");
     if (!pick) return;
     const key = pick.id || pick.getAttribute("aria-controls") || pick.textContent.trim();
-    if (!sec.classList.contains("is-collapsed") && lastKey === key) {
+    if (sec.classList.contains("is-collapsed")) {
+      sec.classList.remove("is-collapsed");
+      lastKey = key;
+      if (pick.getAttribute("aria-expanded") === "true") {
+        e.stopImmediatePropagation();
+        e.stopPropagation();
+      }
+      return;
+    }
+    if (lastKey === key) {
       sec.classList.add("is-collapsed");
       lastKey = null;
     } else {
-      sec.classList.remove("is-collapsed");
       lastKey = key;
     }
-  });
+  }, true);
 
   const search = sec.querySelector('input[type="search"], .finder input');
   if (search) {
