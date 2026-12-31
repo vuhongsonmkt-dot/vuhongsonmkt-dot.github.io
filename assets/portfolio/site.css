@@ -7265,14 +7265,25 @@ html {
     font-size: 14px !important;
   }
 }
-/* === Collaborative Cursor Build Swarm (first pass only) === */
+/* === Collaborative Cursor Drag-and-Drop Builder (first pass only) === */
+html.swarm-prep .hero,
+html.swarm-prep #du-an,
+html.swarm-prep #dich-vu,
+html.swarm-prep #gioi-thieu,
+html.swarm-prep #phan-hoi,
+html.swarm-prep #san-pham-kinh-doanh,
+html.swarm-prep #hop-tac,
+html.swarm-prep #lien-he {
+  background-image: radial-gradient(rgba(13, 91, 225, 0.08) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
 .cursor-swarm-layer {
   position: fixed;
   inset: 0;
-  z-index: 52;
+  z-index: 54;
   pointer-events: none;
   overflow: hidden;
-  transition: opacity 0.4s ease;
+  transition: opacity 0.45s ease;
 }
 .cursor-swarm-layer.is-done {
   opacity: 0;
@@ -7288,8 +7299,8 @@ html {
   margin-top: -2px;
   will-change: transform, opacity;
   opacity: 0;
-  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
-  filter: drop-shadow(0 3px 6px #061f4d3d);
+  pointer-events: none;
+  filter: drop-shadow(0 4px 8px rgba(6, 31, 77, 0.28));
 }
 .swarm-cursor svg {
   width: 100%;
@@ -7301,39 +7312,108 @@ html {
   position: absolute;
   left: 16px;
   top: 15px;
-  padding: 2px 6px;
+  padding: 2px 7px;
   border-radius: 5px;
-  font-size: 9.5px;
+  font-size: 10px;
   font-weight: 700;
   line-height: 1.25;
   color: #fff;
   background: var(--c, #0d5be1);
   white-space: nowrap;
-  box-shadow: 0 3px 8px #04183833;
+  box-shadow: 0 3px 10px rgba(4, 24, 56, 0.25);
+}
+/* Live Figma selection frame that moves in lockstep with the block being dragged */
+.swarm-ghost-box {
+  position: fixed;
+  left: 0;
+  top: 0;
+  border: 1.5px solid #2563eb;
+  background: rgba(37, 99, 235, 0.05);
+  border-radius: 6px;
+  pointer-events: none;
+  will-change: transform, opacity;
+  opacity: 0;
+  box-sizing: border-box;
+  box-shadow: 0 18px 46px -18px rgba(13, 91, 225, 0.35);
+}
+.swarm-ghost-box i {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #ffffff;
+  border: 1.5px solid #2563eb;
+  border-radius: 1.5px;
+}
+.swarm-ghost-box i.tl { left: -4px; top: -4px; }
+.swarm-ghost-box i.tr { right: -4px; top: -4px; }
+.swarm-ghost-box i.bl { left: -4px; bottom: -4px; }
+.swarm-ghost-box i.br { right: -4px; bottom: -4px; }
+.swarm-ghost-box .dim {
+  position: absolute;
+  left: 50%;
+  bottom: -22px;
+  transform: translateX(-50%);
+  background: #2563eb;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 3px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+.swarm-ghost-box .grab-cursor {
+  position: absolute;
+  left: 16px;
+  top: -10px;
+  width: 24px;
+  height: 24px;
+  filter: drop-shadow(0 4px 10px rgba(6, 31, 77, 0.35));
+}
+.swarm-ghost-box .grab-cursor::after {
+  content: attr(data-tag);
+  position: absolute;
+  left: 17px;
+  top: 15px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #fff;
+  background: var(--c, #2563eb);
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(4, 24, 56, 0.28);
 }
 
-/* Temporary Figma drag-snap outline on blocks being arranged */
+/* Blocks start hidden & displaced far from final slot (blank canvas feel!) */
 .swarm-block-ready {
-  transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1), outline-color 0.35s ease, box-shadow 0.4s ease !important;
-  transform: translate3d(var(--sx, 0px), var(--sy, 22px), 0) scale(0.975);
-  outline: 1.5px dashed transparent;
-  outline-offset: 4px;
+  opacity: 0 !important;
+  transform: translate3d(var(--sx, -120px), var(--sy, 64px), 0) rotate(var(--sr, -2deg)) scale(0.9) !important;
+  pointer-events: none !important;
+  will-change: transform, opacity;
 }
 .swarm-block-dragging {
-  outline: 1.5px dashed #2f7df6cc !important;
-  box-shadow: 0 18px 42px -20px #0d5be144 !important;
+  opacity: 1 !important;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease !important;
+  transform: translate3d(0, 0, 0) rotate(0deg) scale(1) !important;
+  pointer-events: auto !important;
 }
 .swarm-block-placed {
-  transform: translate3d(0, 0, 0) scale(1) !important;
-  outline-color: transparent !important;
+  opacity: 1 !important;
+  transform: none !important;
+  pointer-events: auto !important;
+  will-change: auto;
 }
 @media (prefers-reduced-motion: reduce) {
   .cursor-swarm-layer {
     display: none !important;
   }
   .swarm-block-ready {
+    opacity: 1 !important;
     transform: none !important;
-    outline: none !important;
+    pointer-events: auto !important;
   }
 }
 /* === Premium diagonal light-sweep shimmer on colored pills & primary CTAs === */
