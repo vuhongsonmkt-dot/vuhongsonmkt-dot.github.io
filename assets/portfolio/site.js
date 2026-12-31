@@ -982,6 +982,8 @@
         });
       });
     }
+    const _mg = document.getElementById("model-grid");
+    if (_mg) {
     // Keep the full filtered list available to the reader even when the grid is collapsed.
     const modelGrid = document.getElementById("model-grid");
     const models = [...modelGrid.querySelectorAll(".model")];
@@ -1026,6 +1028,7 @@
     });
     showModels(false);
     bindDetails(".model-grid .model", "model", () => matching);
+    }
     bindDetails(".toy-shelf details", "toys");
     bindDetails(".skills-grid details", "specialty");
     bindDetails(".networks .network", "network");
