@@ -1893,16 +1893,32 @@
     if (!paused) {
       paused = true;
       pausedAt = performance.now();
+      // Unlock the whole website so the visitor can scroll, click cards, and read normally!
+      if (lockEl) lockEl.style.pointerEvents = "none";
+      document.documentElement.classList.remove("swarm-locking");
+      window.removeEventListener("wheel", blockScroll);
+      window.removeEventListener("touchmove", blockScroll);
+      window.removeEventListener("keydown", blockKeys);
+      blocks.forEach((el) => {
+        if (el.classList.contains("swarm-block-ready")) {
+          el.classList.remove("swarm-block-ready");
+          el.classList.add("swarm-block-placed");
+        }
+      });
       if (hudEl) hudEl.classList.add("is-paused");
-      if (hudLabel) hudLabel.textContent = "Đã tạm dừng · Bấm để chạy tiếp";
-      if (mascotBubble) mascotBubble.textContent = TOUR_BUBBLE_PAUSED;
-      if (lockEl) lockEl.style.cursor = "pointer";
+      if (hudLabel) hudLabel.textContent = "Đã tạm dừng · Bấm vào đây để chạy tiếp";
+      if (mascotBubble) mascotBubble.textContent = "Anh/chị xem tự nhiên ạ · Bấm thanh xanh để chạy tiếp";
     } else {
       paused = false;
       totalPausedMs += (performance.now() - pausedAt);
+      // Re-engage smooth auto-build tour lock from current progress
+      if (lockEl) lockEl.style.pointerEvents = "all";
+      document.documentElement.classList.add("swarm-locking");
+      window.addEventListener("wheel", blockScroll, { passive: false });
+      window.addEventListener("touchmove", blockScroll, { passive: false });
+      window.addEventListener("keydown", blockKeys, { passive: false });
       if (hudEl) hudEl.classList.remove("is-paused");
       if (mascotBubble) mascotBubble.textContent = TOUR_BUBBLE_DEFAULT;
-      if (lockEl) lockEl.style.cursor = "progress";
     }
   }
 
@@ -1935,7 +1951,7 @@
         window.removeEventListener("keydown", onPauseKey);
         return;
       }
-      if (e.key === " " || e.code === "Space") {
+      if ((e.key === " " || e.code === "Space") && !e.target.closest("input, textarea, select, [contenteditable]")) {
         e.preventDefault();
         togglePause();
       }
