@@ -7689,3 +7689,51 @@ html.swarm-prep #lien-he {
   from { opacity: 0; transform: translateY(6px); }
   to   { opacity: 0.92; transform: translateY(0); }
 }
+
+
+/* Floating mascot speech bubble displayed strictly during the auto-build tour */
+.mascot-tour-bubble {
+  position: fixed;
+  right: 22px;
+  bottom: 112px;
+  z-index: 60;
+  max-width: min(290px, calc(100vw - 44px));
+  padding: 11px 15px;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #0b2559;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  border: 1.5px solid #cfe0fb;
+  box-shadow: 0 14px 36px -8px rgba(8, 37, 81, 0.28);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(10px) scale(0.94);
+  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mascot-tour-bubble.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.mascot-tour-bubble.is-done {
+  opacity: 0;
+  transform: translateY(8px) scale(0.95);
+}
+.mascot-tour-bubble::after {
+  content: "";
+  position: absolute;
+  right: 24px;
+  bottom: -8px;
+  width: 14px;
+  height: 14px;
+  background: #ffffff;
+  border-right: 1.5px solid #cfe0fb;
+  border-bottom: 1.5px solid #cfe0fb;
+  transform: rotate(45deg);
+}
+/* Hide default small hover bubble while the tour speech bubble is talking */
+html.swarm-locking .mascot-bubble {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}

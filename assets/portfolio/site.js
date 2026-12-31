@@ -1574,9 +1574,10 @@
     });
   }
 })();
-// Collaborative Figma-style CHAPTER-BY-CHAPTER AUTO-BUILD tour:
-// glides smoothly to each section, pauses cleanly while cursors drag & drop every block in that section,
-// then moves calmly to the next section, finishes all sections, and smoothly returns to the top.
+// Collaborative Figma-style CONTINUOUS ULTRA-SMOOTH AUTO-BUILD tour:
+// glides at one constant uniform speed from top to bottom while cursors drag & drop every section,
+// displays a friendly speech bubble above the floating bottom-right lion mascot,
+// then smoothly glides back to top, removes the bubble, unlocks interaction, and never repeats.
 (() => {
   const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduced) return;
@@ -1598,19 +1599,6 @@
   const blocks = [...document.querySelectorAll(TARGET_SELECTOR)];
   if (!blocks.length) return;
 
-  const CHAPTERS = [
-    { sel: ".hero",                label: "Phần mở đầu",              holdMs: 1850, scrollOffset: 0 },
-    { sel: "#du-an",               label: "Hồ sơ dự án",              holdMs: 1750, scrollOffset: 80 },
-    { sel: "#dich-vu",             label: "Dịch vụ trọn gói",         holdMs: 1450, scrollOffset: 80 },
-    { sel: "#dat-dich-vu",         label: "Triển khai từng nền tảng", holdMs: 1350, scrollOffset: 80 },
-    { sel: "#gioi-thieu",          label: "Về tôi",                   holdMs: 1450, scrollOffset: 80 },
-    { sel: "#phan-hoi",            label: "Phản hồi khách hàng",      holdMs: 1350, scrollOffset: 80 },
-    { sel: "#tuong-tac",           label: "Tăng tương tác đa nền tảng", holdMs: 1550, scrollOffset: 80 },
-    { sel: "#san-pham-ai",         label: "AI & phần mềm",            holdMs: 1650, scrollOffset: 80 },
-    { sel: "#hop-tac",             label: "Quy trình hợp tác",        holdMs: 1350, scrollOffset: 80 },
-    { sel: "#lien-he",             label: "Liên hệ",                  holdMs: 1250, scrollOffset: 80 }
-  ];
-
   let started = false;
   let finished = false;
   const built = new WeakSet();
@@ -1620,48 +1608,18 @@
   let hudEl = null;
   let hudPct = null;
   let hudLabel = null;
+  let mascotBubble = null;
   const helpers = [];
 
+  // Single clean scroll call per frame avoids triple-write micro-stutter on Chrome/Edge
   function jumpY(y) {
     try {
       window.scrollTo({ top: y, left: 0, behavior: "instant" });
     } catch (e) {
       window.scrollTo(0, y);
     }
-    document.documentElement.scrollTop = y;
-    document.body.scrollTop = y;
   }
 
-  function easeInOutCubic(t) {
-    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  }
-
-  function smoothScrollTo(targetY, durationMs) {
-    return new Promise((resolve) => {
-      const startY = window.scrollY;
-      const dist = targetY - startY;
-      if (Math.abs(dist) < 4 || durationMs <= 0) {
-        jumpY(targetY);
-        resolve();
-        return;
-      }
-      const t0 = performance.now();
-      function step(now) {
-        if (finished) { resolve(); return; }
-        const p = Math.min(1, (now - t0) / durationMs);
-        jumpY(startY + dist * easeInOutCubic(p));
-        if (p < 1) requestAnimationFrame(step);
-        else resolve();
-      }
-      requestAnimationFrame(step);
-    });
-  }
-
-  function wait(ms) {
-    return new Promise((resolve) => setTimeout(resolve, ms));
-  }
-
-  // Prep clean blank canvas immediately behind #brand-loader
   document.documentElement.classList.add("swarm-prep", "swarm-locking");
   jumpY(0);
 
@@ -1669,12 +1627,12 @@
     const isHero = !!el.closest(".hero");
     const isRight = el.classList.contains("hero-art") || (idx % 2 === 1);
     const sx = isHero
-      ? (el.classList.contains("hero-art") ? (isMobile ? 110 : 200) : (isMobile ? -80 : -160))
-      : ((isRight ? 1 : -1) * (isMobile ? 60 : 120 + (idx % 3) * 20));
+      ? (el.classList.contains("hero-art") ? (isMobile ? 100 : 190) : (isMobile ? -80 : -160))
+      : ((isRight ? 1 : -1) * (isMobile ? 55 : 115 + (idx % 3) * 20));
     const sy = isHero
       ? (el.matches(".intro > p, .actions") ? 65 : (el.matches(".eyeline") ? -45 : 30))
-      : (32 + (idx % 3) * 16);
-    const sr = ((idx % 2 === 0 ? -1 : 1) * (isHero ? 2.4 : 1.6));
+      : (30 + (idx % 3) * 16);
+    const sr = ((idx % 2 === 0 ? -1 : 1) * (isHero ? 2.4 : 1.5));
     el.style.setProperty("--sx", sx + "px");
     el.style.setProperty("--sy", sy + "px");
     el.style.setProperty("--sr", sr + "deg");
@@ -1732,6 +1690,18 @@
     hudLabel = hudEl.querySelector(".lbl");
     hudPct = hudEl.querySelector("b");
     document.body.appendChild(hudEl);
+
+    // Friendly speech bubble right above the bottom-right floating lion mascot
+    mascotBubble = document.createElement("div");
+    mascotBubble.className = "mascot-tour-bubble";
+    mascotBubble.setAttribute("aria-hidden", "true");
+    mascotBubble.textContent = "Em Hồng Sơn xin mời mọi người xem qua sơ bộ Portfolio trước ạ";
+    document.body.appendChild(mascotBubble);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        if (mascotBubble && !finished) mascotBubble.classList.add("is-visible");
+      });
+    });
   }
 
   function sendHelperCursors(vpRect, count) {
@@ -1752,44 +1722,45 @@
       h.el.style.transform = "translate3d(" + fromX.toFixed(0) + "px," + fromY.toFixed(0) + "px,0)";
       h.el.style.opacity = "0";
 
-      const delay = 18 + k * 28;
+      const delay = 20 + k * 28;
       h.timer = setTimeout(() => {
         if (finished) return;
         requestAnimationFrame(() => {
           if (finished) return;
-          h.el.style.transition = "transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease";
+          h.el.style.transition = "transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease";
           h.el.style.opacity = "0.95";
           h.el.style.transform = "translate3d(" + tx.toFixed(0) + "px," + ty.toFixed(0) + "px,0)";
           h.timer = setTimeout(() => {
             if (finished) return;
-            h.el.style.transition = "transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease";
+            h.el.style.transition = "transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease";
             h.el.style.transform = "translate3d(" + snapX.toFixed(0) + "px," + snapY.toFixed(0) + "px,0)";
             h.timer = setTimeout(() => {
               h.el.style.opacity = "0";
-            }, 220);
+            }, 200);
           }, 420);
         });
       }, delay);
     }
   }
 
-  function buildElementWithRect(el, idxHint, r, showGhost) {
+  function buildElementWithRect(el, idxHint, r) {
     if (finished || built.has(el)) return;
     built.add(el);
 
-    if (showGhost && ghostLayer) {
-      const sx = parseFloat(el.style.getPropertyValue("--sx")) || 0;
-      const sy = parseFloat(el.style.getPropertyValue("--sy")) || 0;
-      const sr = el.style.getPropertyValue("--sr") || "0deg";
-      const w = Math.max(40, Math.round(r.width));
-      const h = Math.max(24, Math.round(r.height));
-      const vpLeft = r.left - sx;
-      const vpTop = r.top - sy;
-      const docLeft = vpLeft + window.scrollX;
-      const docTop = vpTop + window.scrollY;
-      const color = COLORS[(idxHint || 0) % COLORS.length];
-      const tag = TAGS[(idxHint || 0) % TAGS.length];
+    const sx = parseFloat(el.style.getPropertyValue("--sx")) || 0;
+    const sy = parseFloat(el.style.getPropertyValue("--sy")) || 0;
+    const sr = el.style.getPropertyValue("--sr") || "0deg";
+    const w = Math.max(40, Math.round(r.width));
+    const h = Math.max(24, Math.round(r.height));
+    const vpLeft = r.left - sx;
+    const vpTop = r.top - sy;
+    const docLeft = vpLeft + window.scrollX;
+    const docTop = vpTop + window.scrollY;
+    const color = COLORS[(idxHint || 0) % COLORS.length];
+    const tag = TAGS[(idxHint || 0) % TAGS.length];
 
+    const onScreen = vpTop < window.innerHeight + 180 && (vpTop + h) > -220;
+    if (onScreen && ghostLayer) {
       const ghost = document.createElement("div");
       ghost.className = "swarm-ghost-box";
       ghost.style.left = docLeft.toFixed(1) + "px";
@@ -1808,7 +1779,7 @@
 
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
-          ghost.style.transition = "transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease";
+          ghost.style.transition = "transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease";
           ghost.style.opacity = "1";
           ghost.style.transform = "translate3d(0,0,0) rotate(0deg) scale(1)";
         });
@@ -1819,7 +1790,7 @@
         ghost.style.transition = "opacity 0.26s ease";
         ghost.style.opacity = "0";
         setTimeout(() => ghost.remove(), 280);
-      }, 860);
+      }, 940);
     }
 
     el.classList.remove("swarm-block-ready");
@@ -1827,7 +1798,25 @@
     setTimeout(() => {
       el.classList.remove("swarm-block-dragging");
       el.classList.add("swarm-block-placed");
-    }, 920);
+    }, 960);
+  }
+
+  function sweepVisibleBlocks() {
+    const vh = window.innerHeight;
+    const toBuild = [];
+    for (let i = 0; i < blocks.length; i++) {
+      const el = blocks[i];
+      if (built.has(el)) continue;
+      const r = el.getBoundingClientRect();
+      const sy = parseFloat(el.style.getPropertyValue("--sy")) || 0;
+      const vpTop = r.top - sy;
+      if (vpTop < vh * 0.96 && (vpTop + r.height) > -260) {
+        toBuild.push([el, i, r]);
+      }
+    }
+    for (let j = 0; j < toBuild.length; j++) {
+      buildElementWithRect(toBuild[j][0], toBuild[j][1], toBuild[j][2]);
+    }
   }
 
   function finishTour() {
@@ -1850,91 +1839,84 @@
     if (layer) layer.classList.add("is-done");
     if (ghostLayer) ghostLayer.classList.add("is-done");
     if (hudEl) hudEl.classList.add("is-done");
+    if (mascotBubble) {
+      mascotBubble.classList.remove("is-visible");
+      mascotBubble.classList.add("is-done");
+    }
     if (lockEl) lockEl.remove();
     setTimeout(() => {
       if (layer) layer.remove();
       if (ghostLayer) ghostLayer.remove();
       if (hudEl) hudEl.remove();
+      if (mascotBubble) mascotBubble.remove();
     }, 450);
   }
 
-  async function startTour() {
+  function startTour() {
     if (started || finished) return;
     started = true;
     setupOverlays();
     jumpY(0);
 
-    const activeChapters = CHAPTERS
-      .map((ch) => ({ ...ch, node: document.querySelector(ch.sel) }))
-      .filter((ch) => !!ch.node);
+    const HERO_MS = 2000;
+    const DOWN_MS = 22000;
+    const RETURN_MS = 2200;
+    const TOTAL_MS = HERO_MS + DOWN_MS + RETURN_MS; // ~26.2s total butter-smooth tour
 
-    // Safety net so the page can NEVER remain locked
-    const safety = setTimeout(finishTour, 32000);
+    const heroBlocks = blocks.filter((el) => !!el.closest(".hero"));
+    heroBlocks.forEach((el, idx) => {
+      setTimeout(() => {
+        if (!finished && !built.has(el)) {
+          buildElementWithRect(el, idx, el.getBoundingClientRect());
+        }
+      }, 80 + idx * 220);
+    });
 
-    for (let c = 0; c < activeChapters.length; c++) {
-      if (finished) break;
-      const ch = activeChapters[c];
+    const t0 = performance.now();
+    let lastSweep = 0;
+    let lastPct = -1;
+    function easeInOutQuad(t) {
+      return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    }
+
+    function frame(now) {
+      if (finished) return;
+      const elapsed = now - t0;
+      const pct = Math.min(100, Math.round((elapsed / TOTAL_MS) * 100));
+      if (pct !== lastPct && hudPct) {
+        lastPct = pct;
+        hudPct.textContent = pct + "%";
+      }
+
       const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      const targetY = c === 0
-        ? 0
-        : Math.max(0, Math.min(maxScroll, ch.node.getBoundingClientRect().top + window.scrollY - ch.scrollOffset));
 
-      if (hudPct) hudPct.textContent = Math.round(((c) / (activeChapters.length + 1)) * 100) + "%";
-      if (hudLabel) hudLabel.textContent = "Đang dựng (" + (c + 1) + "/" + activeChapters.length + "): " + ch.label;
-
-      // 1. Glide smoothly to this chapter
-      if (c > 0) {
-        const dist = Math.abs(targetY - window.scrollY);
-        const glideMs = Math.max(480, Math.min(780, dist * 0.65));
-        await smoothScrollTo(targetY, glideMs);
-      }
-      if (finished) break;
-
-      // 2. Camera stops completely steady -> build all visible blocks inside this chapter in a crisp wave!
-      const chapterBlocks = blocks
-        .map((el, idx) => ({ el, idx, rect: el.getBoundingClientRect() }))
-        .filter((item) => {
-          if (built.has(item.el)) return false;
-          if (!ch.node.contains(item.el)) return false;
-          const sy = parseFloat(item.el.style.getPropertyValue("--sy")) || 0;
-          const vpTop = item.rect.top - sy;
-          return vpTop < window.innerHeight + 60 && (vpTop + item.rect.height) > -100;
+      if (elapsed < HERO_MS) {
+        if (hudLabel) hudLabel.textContent = "Đang sắp xếp phần mở đầu...";
+      } else if (elapsed < HERO_MS + DOWN_MS) {
+        const p = (elapsed - HERO_MS) / DOWN_MS;
+        jumpY(maxScroll * p);
+        // Throttle DOM sweep to every ~90ms so scroll frames stay locked at 60/120fps
+        if (now - lastSweep > 90) {
+          lastSweep = now;
+          sweepVisibleBlocks();
+        }
+        if (hudLabel) hudLabel.textContent = "Đang kéo thả & dựng toàn bộ website...";
+      } else if (elapsed < TOTAL_MS) {
+        blocks.forEach((el, idx) => {
+          if (!built.has(el)) buildElementWithRect(el, idx, el.getBoundingClientRect());
         });
-
-      const stagger = chapterBlocks.length > 6 ? 70 : 120;
-      chapterBlocks.forEach((item, k) => {
-        setTimeout(() => {
-          if (!finished && !built.has(item.el)) {
-            buildElementWithRect(item.el, item.idx, item.rect, true);
-          }
-        }, k * stagger);
-      });
-
-      // Quietly assemble any remaining off-screen cards inside a tall chapter (e.g. lower project cards)
-      const hiddenInChapter = blocks.filter((el) => !built.has(el) && ch.node.contains(el));
-      if (hiddenInChapter.length) {
-        setTimeout(() => {
-          hiddenInChapter.forEach((el, idx) => {
-            if (!built.has(el)) buildElementWithRect(el, idx, el.getBoundingClientRect(), false);
-          });
-        }, ch.holdMs - 150);
+        const p = (elapsed - HERO_MS - DOWN_MS) / RETURN_MS;
+        jumpY(maxScroll * (1 - easeInOutQuad(p)));
+        if (hudLabel) hudLabel.textContent = "Đang hoàn thiện & quay về đầu trang...";
+      } else {
+        finishTour();
+        return;
       }
-
-      await wait(Math.max(ch.holdMs, chapterBlocks.length * stagger + 720));
+      requestAnimationFrame(frame);
     }
 
-    if (!finished) {
-      if (hudLabel) hudLabel.textContent = "Hoàn tất & quay về đầu trang...";
-      if (hudPct) hudPct.textContent = "96%";
-      // Ensure every single block anywhere on the page is completed
-      blocks.forEach((el, idx) => {
-        if (!built.has(el)) buildElementWithRect(el, idx, el.getBoundingClientRect(), false);
-      });
-      await smoothScrollTo(0, 1200);
-    }
-
-    clearTimeout(safety);
-    finishTour();
+    requestAnimationFrame(frame);
+    setTimeout(finishTour, TOTAL_MS + 2500);
   }
 
   const loader = document.getElementById("brand-loader");
