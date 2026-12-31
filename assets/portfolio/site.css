@@ -7336,3 +7336,79 @@ html {
     outline: none !important;
   }
 }
+/* === Premium diagonal light-sweep shimmer on colored pills & primary CTAs === */
+.case-metric span,
+.btn.primary,
+.work[data-view="all"] #pr-core .project-button,
+.filters button[aria-pressed="true"],
+.step-dot,
+.mp-btn.mp-primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.case-metric span::before,
+.btn.primary::before,
+.filters button[aria-pressed="true"]::before,
+.step-dot::before,
+.mp-btn.mp-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 65%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 30%,
+    rgba(255, 255, 255, 0.48) 50%,
+    rgba(255, 255, 255, 0.08) 70%,
+    transparent 100%
+  );
+  transform: translateX(-160%) skewX(-18deg);
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform;
+  animation: btn-sheen 2.1s cubic-bezier(0.35, 0, 0.25, 1) infinite;
+}
+/* White "Xem dự án" pill uses soft blue-white sheen so it stays clearly visible */
+.work[data-view="all"] #pr-core .project-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 65%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(13, 91, 225, 0.04) 30%,
+    rgba(13, 91, 225, 0.22) 50%,
+    rgba(13, 91, 225, 0.04) 70%,
+    transparent 100%
+  );
+  transform: translateX(-160%) skewX(-18deg);
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform;
+  animation: btn-sheen 2.1s cubic-bezier(0.35, 0, 0.25, 1) infinite;
+}
+.case-metric span:nth-child(2)::before { animation-delay: 0.28s; }
+.case-metric span:nth-child(3)::before { animation-delay: 0.56s; }
+.step-dot:nth-of-type(1)::before { animation-delay: 0.1s; }
+.step-dot:nth-of-type(2)::before { animation-delay: 0.4s; }
+.step-dot:nth-of-type(3)::before { animation-delay: 0.7s; }
+
+@keyframes btn-sheen {
+  0%   { transform: translateX(-160%) skewX(-18deg); }
+  45%  { transform: translateX(260%) skewX(-18deg); }
+  100% { transform: translateX(260%) skewX(-18deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .case-metric span::before,
+  .btn.primary::before,
+  .work[data-view="all"] #pr-core .project-button::before,
+  .filters button[aria-pressed="true"]::before,
+  .step-dot::before,
+  .mp-btn.mp-primary::before {
+    animation: none !important;
+    display: none !important;
+  }
+}
