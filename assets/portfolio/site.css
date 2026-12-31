@@ -6880,7 +6880,7 @@ html:has(#specialty[open]) {
     animation: none !important;
   }
 }
-.roadmap-v2 .roadmap-steps article::before { content: none !important; display: none !important; }
+/* old ::before override removed so LED border renders cleanly */
 
 /* === Smooth 60fps preloader (NO outro word scatter) === */
 .brand-loader.is-leaving .loader-welcome .w {
@@ -7827,8 +7827,8 @@ html:not(.swarm-locking) .mascot-widget .mascot-buddy[aria-expanded="false"] .ma
 }
 .proof-stat::before,
 .channel-row button::before,
-.networks .network > summary::before,
-.products .product > summary::before,
+.networks .network::before,
+.products .product::before,
 .roadmap-steps article::before {
   content: "";
   position: absolute;
@@ -7858,9 +7858,9 @@ html:not(.swarm-locking) .mascot-widget .mascot-buddy[aria-expanded="false"] .ma
 .proof-stat:nth-child(4)::before { animation-delay: -2.85s; }
 .channel-row button:nth-child(2n)::before { animation-delay: -1.2s; }
 .channel-row button:nth-child(3n)::before { animation-delay: -2.4s; }
-.networks .network:nth-child(2n) > summary::before { animation-delay: -1.5s; }
-.products .product:nth-child(2n) > summary::before { animation-delay: -1.1s; }
-.products .product:nth-child(3n) > summary::before { animation-delay: -2.2s; }
+.networks .network:nth-child(2n)::before { animation-delay: -1.5s; }
+.products .product:nth-child(2n)::before { animation-delay: -1.1s; }
+.products .product:nth-child(3n)::before { animation-delay: -2.2s; }
 .roadmap-steps article:nth-of-type(2)::before { animation-delay: -1.25s; }
 .roadmap-steps article:nth-of-type(3)::before { animation-delay: -2.5s; }
 
@@ -7870,8 +7870,8 @@ html:not(.swarm-locking) .mascot-widget .mascot-buddy[aria-expanded="false"] .ma
 @media (prefers-reduced-motion: reduce) {
   .proof-stat::before,
   .channel-row button::before,
-  .networks .network > summary::before,
-  .products .product > summary::before,
+  .networks .network::before,
+  .products .product::before,
   .roadmap-steps article::before {
     animation: none !important;
     display: none !important;
@@ -7923,4 +7923,22 @@ html:not(.swarm-locking) .mascot-widget .mascot-buddy[aria-expanded="false"] .ma
     animation: none !important;
     display: none !important;
   }
+}
+
+
+/* Ensure rounded corners clip perfectly on .network, .product, and their summary hover sheen */
+.networks .network,
+.products .product {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.networks .network > summary,
+.products .product > summary {
+  border-radius: inherit;
+}
+/* Ensure .roadmap-v2 .roadmap-steps article LED beam displays cleanly */
+.roadmap-v2 .roadmap-steps article::before {
+  content: "" !important;
+  display: block !important;
 }
