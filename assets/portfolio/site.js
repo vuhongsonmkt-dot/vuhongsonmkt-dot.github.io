@@ -1691,6 +1691,11 @@
     hudPct = hudEl.querySelector("b");
     document.body.appendChild(hudEl);
 
+    // Guarantee the floating bottom-right mascot widget sits directly under <body> so no block transform can hide it
+    const mw = document.getElementById("mascot-widget");
+    if (mw && mw.parentElement !== document.body) {
+      document.body.appendChild(mw);
+    }
     // Friendly speech bubble right above the bottom-right floating lion mascot
     mascotBubble = document.createElement("div");
     mascotBubble.className = "mascot-tour-bubble";
