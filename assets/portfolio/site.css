@@ -7737,3 +7737,26 @@ html.swarm-locking .mascot-bubble {
   opacity: 0 !important;
   visibility: hidden !important;
 }
+
+
+/* Ensure floating bottom-right mascot is always visible & crisp under the tour speech bubble */
+.mascot-widget {
+  z-index: 92 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+html.swarm-locking .mascot-widget,
+html.swarm-locking .mascot-buddy,
+html.swarm-locking .mascot-buddy img {
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: block !important;
+}
+html.swarm-locking .mascot-buddy {
+  display: flex !important;
+}
+.mascot-tour-bubble {
+  z-index: 95 !important;
+  bottom: 118px !important;
+  right: 20px !important;
+}
