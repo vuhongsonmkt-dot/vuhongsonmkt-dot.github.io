@@ -1961,3 +1961,13 @@
     setTimeout(() => { clearInterval(check); startTour(); }, 6500);
   }
 })();
+
+
+// Allow clicking anywhere on a project card (including its photo/title/pills) to open its dossier modal
+document.addEventListener("click", (e) => {
+  if (e.target.closest("[data-open], a, button")) return;
+  const card = e.target.closest("#du-an .project");
+  if (!card) return;
+  const btn = card.querySelector("[data-open]");
+  if (btn) btn.click();
+});

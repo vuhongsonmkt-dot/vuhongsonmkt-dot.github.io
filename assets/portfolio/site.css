@@ -7942,3 +7942,5 @@ html:not(.swarm-locking) .mascot-widget .mascot-buddy[aria-expanded="false"] .ma
   content: "" !important;
   display: block !important;
 }
+
+#du-an .project { cursor: pointer; }
