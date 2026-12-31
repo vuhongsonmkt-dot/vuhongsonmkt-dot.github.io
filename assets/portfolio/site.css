@@ -4982,8 +4982,17 @@ html:has(#specialty[open]) {
   .work[data-view="all"] #pr-core .cover {
     left: 39%;
   }
+  .work[data-view="all"] #pr-core .cover {
+    left: 39%;
+    box-shadow: -3px 0 0 #082551;
+    background: #082551;
+  }
   .work[data-view="all"] #pr-core .cover:after {
-    background: linear-gradient(90deg, #082551 0%, #082551d6 19%, #08255136 51%, transparent 76%);
+    left: -3px;
+    right: -1px;
+    top: -1px;
+    bottom: -1px;
+    background: linear-gradient(90deg, #082551 0%, #082551 6%, #082551d6 22%, #08255136 52%, transparent 78%);
   }
   .work[data-view="all"] #pr-core .cardbody {
     width: 55%;
@@ -7265,7 +7274,12 @@ html {
     font-size: 14px !important;
   }
 }
-/* === Collaborative Cursor Drag-and-Drop Builder (first pass only) === */
+/* === Automated Figma Cursor Build Tour (~6.5s locked showcase, once after loader) === */
+html.swarm-locking,
+html.swarm-locking body {
+  overflow: hidden !important;
+  touch-action: none !important;
+}
 html.swarm-prep .hero,
 html.swarm-prep #du-an,
 html.swarm-prep #dich-vu,
@@ -7276,6 +7290,14 @@ html.swarm-prep #hop-tac,
 html.swarm-prep #lien-he {
   background-image: radial-gradient(rgba(13, 91, 225, 0.08) 1px, transparent 1px);
   background-size: 26px 26px;
+}
+.swarm-input-lock {
+  position: fixed;
+  inset: 0;
+  z-index: 53;
+  background: transparent;
+  pointer-events: all;
+  cursor: progress;
 }
 .cursor-swarm-layer {
   position: fixed;
@@ -7288,6 +7310,50 @@ html.swarm-prep #lien-he {
 .cursor-swarm-layer.is-done {
   opacity: 0;
   visibility: hidden;
+}
+.swarm-hud {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 56;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(6, 26, 62, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: 0 12px 32px rgba(4, 18, 44, 0.34);
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.swarm-hud.is-done {
+  opacity: 0;
+  transform: translate(-50%, 10px);
+}
+.swarm-hud i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35);
+  animation: swarm-pulse 0.9s ease-in-out infinite alternate;
+}
+@keyframes swarm-pulse {
+  from { transform: scale(0.85); opacity: 0.7; }
+  to   { transform: scale(1.2); opacity: 1; }
+}
+.swarm-hud b {
+  font-variant-numeric: tabular-nums;
+  color: #93c5fd;
+  min-width: 34px;
+  text-align: right;
 }
 .swarm-cursor {
   position: fixed;
@@ -7322,7 +7388,6 @@ html.swarm-prep #lien-he {
   white-space: nowrap;
   box-shadow: 0 3px 10px rgba(4, 24, 56, 0.25);
 }
-/* Live Figma selection frame that moves in lockstep with the block being dragged */
 .swarm-ghost-box {
   position: fixed;
   left: 0;
@@ -7386,17 +7451,15 @@ html.swarm-prep #lien-he {
   white-space: nowrap;
   box-shadow: 0 3px 10px rgba(4, 24, 56, 0.28);
 }
-
-/* Blocks start hidden & displaced far from final slot (blank canvas feel!) */
 .swarm-block-ready {
   opacity: 0 !important;
-  transform: translate3d(var(--sx, -120px), var(--sy, 64px), 0) rotate(var(--sr, -2deg)) scale(0.9) !important;
+  transform: translate3d(var(--sx, -120px), var(--sy, 56px), 0) rotate(var(--sr, -2deg)) scale(0.9) !important;
   pointer-events: none !important;
   will-change: transform, opacity;
 }
 .swarm-block-dragging {
   opacity: 1 !important;
-  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease !important;
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease !important;
   transform: translate3d(0, 0, 0) rotate(0deg) scale(1) !important;
   pointer-events: auto !important;
 }
@@ -7407,7 +7470,9 @@ html.swarm-prep #lien-he {
   will-change: auto;
 }
 @media (prefers-reduced-motion: reduce) {
-  .cursor-swarm-layer {
+  .cursor-swarm-layer,
+  .swarm-input-lock,
+  .swarm-hud {
     display: none !important;
   }
   .swarm-block-ready {

@@ -1574,15 +1574,15 @@
     });
   }
 })();
-// Collaborative Figma-style cursor drag-and-drop builder (blank canvas -> dragged blocks).
-// Strictly waits until #brand-loader finishes fading, assembles blocks on the first scroll pass,
-// then permanently retires once the visitor reaches the bottom and returns to the top.
+// Collaborative Figma-style AUTO-BUILD tour (~6.6s locked showcase right after #brand-loader):
+// locks user scroll/clicks while dozens of cursors visibly drag & drop the entire page from blank canvas,
+// then smoothly scrolls back to top, unlocks interaction, and permanently retires.
 (() => {
   const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduced) return;
 
   const isMobile = window.innerWidth < 720;
-  const HELPER_COUNT = isMobile ? 12 : 24;
+  const HELPER_COUNT = isMobile ? 16 : 30;
   const COLORS = ["#0d5be1", "#2f89ff", "#00a6d6", "#5856d6", "#0b2c63", "#16a34a", "#f59e0b", "#ec4899"];
   const TAGS = ["Layout", "Ads", "Grid", "UI", "SEO", "Copy", "Data", "Align", "Snap", "Flow", "CTA", "Card"];
 
@@ -1593,34 +1593,48 @@
   if (!blocks.length) return;
 
   let started = false;
-  let reachedBottom = false;
-  let retired = false;
+  let finished = false;
   const built = new WeakSet();
-  let io = null;
   let layer = null;
+  let lockEl = null;
+  let hudEl = null;
+  let hudPct = null;
+  let hudLabel = null;
   const helpers = [];
 
-  // Hide all target blocks IMMEDIATELY (behind the splash loader) so after the loader fades out
-  // the user sees a clean blank white artboard ready to be assembled by cursors!
-  document.documentElement.classList.add("swarm-prep");
+  // Prep clean blank canvas immediately behind #brand-loader
+  document.documentElement.classList.add("swarm-prep", "swarm-locking");
+  window.scrollTo(0, 0);
+
   blocks.forEach((el, idx) => {
     const isHero = !!el.closest(".hero");
     const isRight = el.classList.contains("hero-art") || (idx % 2 === 1);
     const sx = isHero
-      ? (el.classList.contains("hero-art") ? (isMobile ? 120 : 220) : (isMobile ? -90 : -180))
-      : ((isRight ? 1 : -1) * (isMobile ? 80 : 150 + (idx % 3) * 35));
+      ? (el.classList.contains("hero-art") ? (isMobile ? 110 : 210) : (isMobile ? -85 : -170))
+      : ((isRight ? 1 : -1) * (isMobile ? 75 : 140 + (idx % 3) * 30));
     const sy = isHero
-      ? (el.matches(".intro > p, .actions") ? 90 : (el.matches(".eyeline") ? -60 : 40))
-      : (45 + (idx % 3) * 28);
-    const sr = ((idx % 2 === 0 ? -1 : 1) * (isHero ? 3 : 2.2));
+      ? (el.matches(".intro > p, .actions") ? 80 : (el.matches(".eyeline") ? -55 : 35))
+      : (40 + (idx % 3) * 24);
+    const sr = ((idx % 2 === 0 ? -1 : 1) * (isHero ? 2.8 : 2));
     el.style.setProperty("--sx", sx + "px");
     el.style.setProperty("--sy", sy + "px");
     el.style.setProperty("--sr", sr + "deg");
     el.classList.add("swarm-block-ready");
   });
 
-  function ensureLayer() {
-    if (layer) return;
+  function blockWheelKeys(e) {
+    if (finished) return;
+    e.preventDefault();
+  }
+  window.addEventListener("wheel", blockWheelKeys, { passive: false });
+  window.addEventListener("touchmove", blockWheelKeys, { passive: false });
+
+  function setupOverlays() {
+    lockEl = document.createElement("div");
+    lockEl.className = "swarm-input-lock";
+    lockEl.setAttribute("aria-hidden", "true");
+    document.body.appendChild(lockEl);
+
     layer = document.createElement("div");
     layer.className = "cursor-swarm-layer";
     layer.setAttribute("aria-hidden", "true");
@@ -1638,49 +1652,56 @@
       helpers.push({ el, timer: 0 });
     }
     document.body.appendChild(layer);
+
+    hudEl = document.createElement("div");
+    hudEl.className = "swarm-hud";
+    hudEl.setAttribute("aria-hidden", "true");
+    hudEl.innerHTML = '<i></i><span class="lbl">Đang dựng giao diện Portfolio...</span><b>0%</b>';
+    hudLabel = hudEl.querySelector(".lbl");
+    hudPct = hudEl.querySelector("b");
+    document.body.appendChild(hudEl);
   }
 
   function sendHelperCursors(rect, count) {
-    if (retired || !layer) return;
+    if (finished || !layer) return;
     const vw = window.innerWidth;
     const vh = window.innerHeight;
     for (let k = 0; k < count; k++) {
       const h = helpers[Math.floor(Math.random() * helpers.length)];
       clearTimeout(h.timer);
       const fromX = Math.random() < 0.5 ? -36 : vw + 36;
-      const fromY = Math.max(20, Math.min(vh - 20, rect.top + (Math.random() - 0.5) * 260));
+      const fromY = Math.max(20, Math.min(vh - 20, rect.top + (Math.random() - 0.5) * 240));
       const tx = Math.max(10, Math.min(vw - 26, rect.left + Math.random() * Math.max(40, rect.width)));
       const ty = Math.max(16, Math.min(vh - 26, rect.top + Math.random() * Math.max(30, rect.height)));
-      const snapX = tx + (Math.random() - 0.5) * 26;
-      const snapY = ty + (Math.random() - 0.5) * 20;
+      const snapX = tx + (Math.random() - 0.5) * 24;
+      const snapY = ty + (Math.random() - 0.5) * 18;
 
       h.el.style.transition = "none";
       h.el.style.transform = "translate3d(" + fromX.toFixed(0) + "px," + fromY.toFixed(0) + "px,0)";
       h.el.style.opacity = "0";
       void h.el.offsetWidth;
 
-      const delay = 40 + k * 42;
+      const delay = 20 + k * 26;
       h.timer = setTimeout(() => {
-        if (retired) return;
-        h.el.style.transition = "transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease";
+        if (finished) return;
+        h.el.style.transition = "transform 0.44s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease";
         h.el.style.opacity = "0.96";
         h.el.style.transform = "translate3d(" + tx.toFixed(0) + "px," + ty.toFixed(0) + "px,0)";
         h.timer = setTimeout(() => {
-          if (retired) return;
-          h.el.style.transition = "transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease";
+          if (finished) return;
+          h.el.style.transition = "transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease";
           h.el.style.transform = "translate3d(" + snapX.toFixed(0) + "px," + snapY.toFixed(0) + "px,0)";
           h.timer = setTimeout(() => {
             h.el.style.opacity = "0";
-          }, 260);
-        }, 440);
+          }, 220);
+        }, 380);
       }, delay);
     }
   }
 
   function buildElement(el, idxHint) {
-    if (retired || built.has(el)) return;
+    if (finished || built.has(el)) return;
     built.add(el);
-    ensureLayer();
 
     const r = el.getBoundingClientRect();
     const sx = parseFloat(el.style.getPropertyValue("--sx")) || 0;
@@ -1688,144 +1709,162 @@
     const sr = el.style.getPropertyValue("--sr") || "0deg";
     const w = Math.max(40, Math.round(r.width));
     const h = Math.max(24, Math.round(r.height));
+    const restLeft = r.left - sx;
+    const restTop = r.top - sy;
     const color = COLORS[(idxHint || 0) % COLORS.length];
     const tag = TAGS[(idxHint || 0) % TAGS.length];
 
-    // Calculate TRUE resting rect (before the transform offset)
-    const restLeft = r.left - sx;
-    const restTop = r.top - sy;
-
-    // Create a Figma selection frame + attached leader cursor that physically DRAGS the block into place
-    const ghost = document.createElement("div");
-    ghost.className = "swarm-ghost-box";
-    ghost.style.left = restLeft.toFixed(1) + "px";
-    ghost.style.top = restTop.toFixed(1) + "px";
-    ghost.style.width = w + "px";
-    ghost.style.height = h + "px";
-    ghost.style.transform = "translate3d(" + sx + "px," + sy + "px,0) rotate(" + sr + ") scale(0.9)";
-    ghost.innerHTML =
-      '<i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>' +
-      '<span class="dim">' + w + " × " + h + "</span>" +
-      '<span class="grab-cursor" style="--c:' + color + '" data-tag="' + tag + '">' +
-      '<svg viewBox="0 0 24 24" fill="none">' +
-      '<path d="M4 3l16 7-7 2-3 8L4 3z" fill="' + color + '" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>' +
-      "</svg></span>";
-    layer.appendChild(ghost);
-    void ghost.offsetWidth;
-
-    // Drag block + selection frame + leader cursor in PERFECT lockstep!
-    ghost.style.transition = "transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease";
-    ghost.style.opacity = "1";
-    ghost.style.transform = "translate3d(0,0,0) rotate(0deg) scale(1)";
+    // Only spawn ghost box if block is currently close to the viewport
+    const onScreen = restTop < window.innerHeight + 120 && (restTop + h) > -160;
+    if (onScreen && layer) {
+      const ghost = document.createElement("div");
+      ghost.className = "swarm-ghost-box";
+      ghost.style.left = restLeft.toFixed(1) + "px";
+      ghost.style.top = restTop.toFixed(1) + "px";
+      ghost.style.width = w + "px";
+      ghost.style.height = h + "px";
+      ghost.style.transform = "translate3d(" + sx + "px," + sy + "px,0) rotate(" + sr + ") scale(0.9)";
+      ghost.innerHTML =
+        '<i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>' +
+        '<span class="dim">' + w + " × " + h + "</span>" +
+        '<span class="grab-cursor" style="--c:' + color + '" data-tag="' + tag + '">' +
+        '<svg viewBox="0 0 24 24" fill="none">' +
+        '<path d="M4 3l16 7-7 2-3 8L4 3z" fill="' + color + '" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>' +
+        "</svg></span>";
+      layer.appendChild(ghost);
+      void ghost.offsetWidth;
+      ghost.style.transition = "transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease";
+      ghost.style.opacity = "1";
+      ghost.style.transform = "translate3d(0,0,0) rotate(0deg) scale(1)";
+      sendHelperCursors({ left: restLeft, top: restTop, width: w, height: h }, isMobile ? 2 : 4);
+      setTimeout(() => {
+        ghost.style.transition = "opacity 0.24s ease";
+        ghost.style.opacity = "0";
+        setTimeout(() => ghost.remove(), 260);
+      }, 640);
+    }
 
     el.classList.remove("swarm-block-ready");
     el.classList.add("swarm-block-dragging");
-
-    const isHero = !!el.closest(".hero");
-    sendHelperCursors({ left: restLeft, top: restTop, width: w, height: h }, isHero ? (isMobile ? 4 : 7) : (isMobile ? 2 : 4));
-
     setTimeout(() => {
-      ghost.style.transition = "opacity 0.28s ease";
-      ghost.style.opacity = "0";
       el.classList.remove("swarm-block-dragging");
       el.classList.add("swarm-block-placed");
-      setTimeout(() => ghost.remove(), 320);
-    }, 760);
-  }
-
-  function retireSwarm() {
-    if (retired) return;
-    retired = true;
-    document.documentElement.classList.remove("swarm-prep");
-    if (io) io.disconnect();
-    helpers.forEach((h) => {
-      clearTimeout(h.timer);
-      h.el.style.opacity = "0";
-    });
-    blocks.forEach((el) => {
-      el.classList.remove("swarm-block-ready", "swarm-block-dragging");
-      el.classList.add("swarm-block-placed");
-    });
-    if (layer) {
-      layer.classList.add("is-done");
-      setTimeout(() => layer.remove(), 500);
-    }
+    }, 640);
   }
 
   function sweepVisibleBlocks() {
-    if (!started || retired) return;
     const vh = window.innerHeight;
     blocks.forEach((el, idx) => {
       if (built.has(el)) return;
       const r = el.getBoundingClientRect();
       const sy = parseFloat(el.style.getPropertyValue("--sy")) || 0;
       const restTop = r.top - sy;
-      if (restTop < vh * 0.96 && (restTop + r.height) > -200) {
+      if (restTop < vh * 0.98 && (restTop + r.height) > -260) {
         buildElement(el, idx);
       }
     });
   }
 
-  function activate() {
-    if (started || retired) return;
-    started = true;
-    ensureLayer();
+  function finishTour() {
+    if (finished) return;
+    finished = true;
+    window.removeEventListener("wheel", blockWheelKeys);
+    window.removeEventListener("touchmove", blockWheelKeys);
+    document.documentElement.classList.remove("swarm-prep", "swarm-locking");
 
-    // First, assemble the Hero cleanly piece-by-piece from a blank white screen!
-    const heroBlocks = blocks.filter((el) => !!el.closest(".hero"));
-    heroBlocks.forEach((el, idx) => {
-      setTimeout(() => buildElement(el, idx), 120 + idx * 145);
+    // Ensure every single block is visible & settled cleanly
+    blocks.forEach((el) => {
+      el.classList.remove("swarm-block-ready", "swarm-block-dragging");
+      el.classList.add("swarm-block-placed");
     });
 
-    // Attach IntersectionObserver for every block below the fold
-    if ("IntersectionObserver" in window) {
-      io = new IntersectionObserver((entries) => {
-        if (retired) return;
-        let stagger = 0;
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const el = entry.target;
-          if (built.has(el)) return;
-          io.unobserve(el);
-          const idx = blocks.indexOf(el);
-          setTimeout(() => buildElement(el, idx), stagger * 70);
-          stagger++;
-        });
-      }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
-      blocks.forEach((el) => {
-        if (!el.closest(".hero")) io.observe(el);
-      });
-    }
+    window.scrollTo(0, 0);
 
-    // Also build anything already visible in the initial viewport below hero (e.g., tall monitors)
-    setTimeout(sweepVisibleBlocks, 680);
+    if (hudPct) hudPct.textContent = "100%";
+    if (hudLabel) hudLabel.textContent = "Hoàn tất!";
+    if (layer) layer.classList.add("is-done");
+    if (hudEl) hudEl.classList.add("is-done");
+    if (lockEl) lockEl.remove();
+    setTimeout(() => {
+      if (layer) layer.remove();
+      if (hudEl) hudEl.remove();
+    }, 450);
   }
 
-  // Track scroll: build any missed visible blocks + detect full scroll -> return to top -> retire!
-  window.addEventListener("scroll", () => {
-    if (!started || retired) return;
-    sweepVisibleBlocks();
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const ratio = window.scrollY / maxScroll;
-    if (ratio >= 0.88) reachedBottom = true;
-    if (reachedBottom && window.scrollY < 180) {
-      retireSwarm();
-    }
-  }, { passive: true });
+  function startTour() {
+    if (started || finished) return;
+    started = true;
+    setupOverlays();
 
-  // STRICTLY wait until #brand-loader finishes completely (is-hidden + fade-out buffer)
+    // Force top position right as the tour begins
+    window.scrollTo(0, 0);
+
+    const HERO_MS = 1150;
+    const DOWN_MS = 4500;
+    const RETURN_MS = 900;
+    const TOTAL_MS = HERO_MS + DOWN_MS + RETURN_MS; // ~6.55s total!
+
+    // Stage 1: build Hero piece-by-piece on the clean blank canvas
+    const heroBlocks = blocks.filter((el) => !!el.closest(".hero"));
+    heroBlocks.forEach((el, idx) => {
+      setTimeout(() => buildElement(el, idx), 60 + idx * 140);
+    });
+
+    const t0 = performance.now();
+    function easeInOutQuad(t) {
+      return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    }
+    function easeOutCubic(t) {
+      return 1 - Math.pow(1 - t, 3);
+    }
+
+    function frame(now) {
+      if (finished) return;
+      const elapsed = now - t0;
+      const pct = Math.min(100, Math.round((elapsed / TOTAL_MS) * 100));
+      if (hudPct) hudPct.textContent = pct + "%";
+
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+      if (elapsed < HERO_MS) {
+        window.scrollTo(0, 0);
+        if (hudLabel) hudLabel.textContent = "Đang sắp xếp phần mở đầu...";
+      } else if (elapsed < HERO_MS + DOWN_MS) {
+        const p = (elapsed - HERO_MS) / DOWN_MS;
+        const y = maxScroll * easeInOutQuad(p);
+        window.scrollTo(0, y);
+        sweepVisibleBlocks();
+        if (hudLabel) hudLabel.textContent = "Đang kéo thả & dựng các khối...";
+      } else if (elapsed < TOTAL_MS) {
+        // Ensure any remaining off-screen blocks are completed before returning to top
+        blocks.forEach((el, idx) => buildElement(el, idx));
+        const p = (elapsed - HERO_MS - DOWN_MS) / RETURN_MS;
+        const y = maxScroll * (1 - easeOutCubic(p));
+        window.scrollTo(0, y);
+        if (hudLabel) hudLabel.textContent = "Đang hoàn thiện & về đầu trang...";
+      } else {
+        finishTour();
+        return;
+      }
+      requestAnimationFrame(frame);
+    }
+
+    requestAnimationFrame(frame);
+    // Hard safety net so page can NEVER remain locked
+    setTimeout(finishTour, TOTAL_MS + 1800);
+  }
+
+  // Strictly wait for #brand-loader to finish fading out before starting the ~6.5s build show
   const loader = document.getElementById("brand-loader");
   if (!loader) {
-    setTimeout(activate, 180);
+    setTimeout(startTour, 180);
   } else {
     const check = setInterval(() => {
       if (loader.classList.contains("is-hidden")) {
         clearInterval(check);
-        // Wait 420ms so the loader fade-out finishes and the user sees the clean blank canvas first
-        setTimeout(activate, 420);
+        setTimeout(startTour, 380);
       }
     }, 100);
-    // Hard safety net (only after 6.5s if loader somehow didn't close)
-    setTimeout(() => { clearInterval(check); activate(); }, 6500);
+    setTimeout(() => { clearInterval(check); startTour(); }, 6500);
   }
 })();
