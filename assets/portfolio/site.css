@@ -7811,3 +7811,69 @@ html:not(.swarm-locking) .mascot-widget .mascot-buddy[aria-expanded="false"] .ma
   pointer-events: none !important;
   transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease !important;
 }
+
+
+/* === Synced Running LED Border Beam across cards/tiles === */
+@property --led-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.proof-stat,
+.roadmap-steps article {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.proof-stat::before,
+.channel-row button::before,
+.networks .network > summary::before,
+.products .product > summary::before,
+.roadmap-steps article::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.75px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--led-angle),
+    transparent 0deg,
+    transparent 245deg,
+    rgba(13, 91, 225, 0.22) 280deg,
+    #2563eb 322deg,
+    #38bdf8 346deg,
+    rgba(56, 189, 248, 0.2) 356deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 3;
+  animation: led-border-spin 3.8s linear infinite;
+}
+.proof-stat:nth-child(2)::before { animation-delay: -0.95s; }
+.proof-stat:nth-child(3)::before { animation-delay: -1.9s; }
+.proof-stat:nth-child(4)::before { animation-delay: -2.85s; }
+.channel-row button:nth-child(2n)::before { animation-delay: -1.2s; }
+.channel-row button:nth-child(3n)::before { animation-delay: -2.4s; }
+.networks .network:nth-child(2n) > summary::before { animation-delay: -1.5s; }
+.products .product:nth-child(2n) > summary::before { animation-delay: -1.1s; }
+.products .product:nth-child(3n) > summary::before { animation-delay: -2.2s; }
+.roadmap-steps article:nth-of-type(2)::before { animation-delay: -1.25s; }
+.roadmap-steps article:nth-of-type(3)::before { animation-delay: -2.5s; }
+
+@keyframes led-border-spin {
+  to { --led-angle: 360deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .proof-stat::before,
+  .channel-row button::before,
+  .networks .network > summary::before,
+  .products .product > summary::before,
+  .roadmap-steps article::before {
+    animation: none !important;
+    display: none !important;
+  }
+}
