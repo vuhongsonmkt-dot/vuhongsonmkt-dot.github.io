@@ -7670,3 +7670,22 @@ html.swarm-prep #lien-he {
     display: none !important;
   }
 }
+
+
+/* Subtitle line beneath #loader-status on splash screen */
+.loader-sub {
+  margin: 12px auto 0;
+  max-width: 380px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #4f6b94;
+  letter-spacing: 0.005em;
+  text-align: center;
+  opacity: 0;
+  animation: loader-sub-in 0.7s ease 0.55s forwards;
+}
+@keyframes loader-sub-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 0.92; transform: translateY(0); }
+}
