@@ -1827,7 +1827,7 @@
 
     const HERO_MS = 1800;
     const DOWN_MS = 14200;
-    const RETURN_MS = 2000;
+    const RETURN_MS = 2200;
     const TOTAL_MS = HERO_MS + DOWN_MS + RETURN_MS; // ~6.95s total
 
     const heroBlocks = blocks.filter((el) => !!el.closest(".hero"));
@@ -1856,13 +1856,13 @@
         if (hudLabel) hudLabel.textContent = "Đang sắp xếp phần mở đầu...";
       } else if (elapsed < HERO_MS + DOWN_MS) {
         const p = (elapsed - HERO_MS) / DOWN_MS;
-        jumpY(maxScroll * easeInOutQuad(p));
+        jumpY(maxScroll * p);
         sweepVisibleBlocks();
         if (hudLabel) hudLabel.textContent = "Đang kéo thả & dựng toàn bộ website...";
       } else if (elapsed < TOTAL_MS) {
         blocks.forEach((el, idx) => buildElement(el, idx));
         const p = (elapsed - HERO_MS - DOWN_MS) / RETURN_MS;
-        jumpY(maxScroll * (1 - easeOutCubic(p)));
+        jumpY(maxScroll * (1 - easeInOutQuad(p)));
         if (hudLabel) hudLabel.textContent = "Đang hoàn thiện & quay về đầu trang...";
       } else {
         finishTour();
