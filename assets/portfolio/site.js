@@ -1759,7 +1759,7 @@
         "</svg></span>";
       ghostLayer.appendChild(ghost);
       void ghost.offsetWidth;
-      ghost.style.transition = "transform 0.56s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease";
+      ghost.style.transition = "transform 0.86s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease";
       ghost.style.opacity = "1";
       ghost.style.transform = "translate3d(0,0,0) rotate(0deg) scale(1)";
       sendHelperCursors({ left: vpLeft, top: vpTop, width: w, height: h }, isMobile ? 2 : 3);
@@ -1767,7 +1767,7 @@
         ghost.style.transition = "opacity 0.24s ease";
         ghost.style.opacity = "0";
         setTimeout(() => ghost.remove(), 260);
-      }, 580);
+      }, 900);
     }
 
     el.classList.remove("swarm-block-ready");
@@ -1775,7 +1775,7 @@
     setTimeout(() => {
       el.classList.remove("swarm-block-dragging");
       el.classList.add("swarm-block-placed");
-    }, 620);
+    }, 900);
   }
 
   function sweepVisibleBlocks() {
@@ -1825,9 +1825,9 @@
     setupOverlays();
     jumpY(0);
 
-    const HERO_MS = 1050;
-    const DOWN_MS = 4800;
-    const RETURN_MS = 1100;
+    const HERO_MS = 1800;
+    const DOWN_MS = 14200;
+    const RETURN_MS = 2000;
     const TOTAL_MS = HERO_MS + DOWN_MS + RETURN_MS; // ~6.95s total
 
     const heroBlocks = blocks.filter((el) => !!el.closest(".hero"));
@@ -1872,7 +1872,7 @@
     }
 
     requestAnimationFrame(frame);
-    setTimeout(finishTour, TOTAL_MS + 1800);
+    setTimeout(finishTour, TOTAL_MS + 2500);
   }
 
   // Strictly wait for #brand-loader to finish fading out before starting the ~7s build show
