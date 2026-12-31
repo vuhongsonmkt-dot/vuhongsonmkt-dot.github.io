@@ -7265,3 +7265,74 @@ html {
     font-size: 14px !important;
   }
 }
+/* === Collaborative Cursor Build Swarm (first pass only) === */
+.cursor-swarm-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 52;
+  pointer-events: none;
+  overflow: hidden;
+  transition: opacity 0.4s ease;
+}
+.cursor-swarm-layer.is-done {
+  opacity: 0;
+  visibility: hidden;
+}
+.swarm-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 22px;
+  height: 22px;
+  margin-left: -3px;
+  margin-top: -2px;
+  will-change: transform, opacity;
+  opacity: 0;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+  filter: drop-shadow(0 3px 6px #061f4d3d);
+}
+.swarm-cursor svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.swarm-cursor.has-tag::after {
+  content: attr(data-tag);
+  position: absolute;
+  left: 16px;
+  top: 15px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #fff;
+  background: var(--c, #0d5be1);
+  white-space: nowrap;
+  box-shadow: 0 3px 8px #04183833;
+}
+
+/* Temporary Figma drag-snap outline on blocks being arranged */
+.swarm-block-ready {
+  transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1), outline-color 0.35s ease, box-shadow 0.4s ease !important;
+  transform: translate3d(var(--sx, 0px), var(--sy, 22px), 0) scale(0.975);
+  outline: 1.5px dashed transparent;
+  outline-offset: 4px;
+}
+.swarm-block-dragging {
+  outline: 1.5px dashed #2f7df6cc !important;
+  box-shadow: 0 18px 42px -20px #0d5be144 !important;
+}
+.swarm-block-placed {
+  transform: translate3d(0, 0, 0) scale(1) !important;
+  outline-color: transparent !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cursor-swarm-layer {
+    display: none !important;
+  }
+  .swarm-block-ready {
+    transform: none !important;
+    outline: none !important;
+  }
+}
