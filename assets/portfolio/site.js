@@ -1574,9 +1574,9 @@
     });
   }
 })();
-// Collaborative Figma-style AUTO-BUILD tour (~7.0s locked showcase right after #brand-loader):
-// locks user scroll/clicks while dozens of cursors visibly drag & drop the entire page from blank canvas,
-// auto-scrolls smoothly top-to-bottom to show every section being built, then scrolls back to top & unlocks.
+// Collaborative Figma-style AUTO-BUILD tour (30s smooth uniform showcase right after #brand-loader):
+// covers EVERY major section & card (including AI & Software), zero forced-reflow jank,
+// constant linear scroll speed, then smoothly glides back to top & permanently unlocks.
 (() => {
   const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduced) return;
@@ -1587,7 +1587,13 @@
   const TAGS = ["Layout", "Ads", "Grid", "UI", "SEO", "Copy", "Data", "Align", "Snap", "Flow", "CTA", "Card"];
 
   const TARGET_SELECTOR =
-    ".hero .eyeline, .hero h1, .hero .intro > p, .hero .actions, .hero .hero-art, .proof-stat, #du-an .filters, #du-an .project, .service-stage, .booking .finder, .booking .channel-bar, .about .about-photo, .about .story, .voice-rail, .business-head, .network, .roadmap-steps article, .contact .wrap";
+    ".hero .eyeline, .hero h1, .hero .intro > p, .hero .actions, .hero .hero-art, " +
+    ".proof-stat, #du-an .filters, #du-an .project, " +
+    ".service-map, .service-stage, .booking .finder, .booking .channel-bar, " +
+    ".about .about-photo, .about .story, .voice-rail, " +
+    ".business-head, #tuong-tac .sector-heading, .network, .consult, " +
+    "#san-pham-ai .sector-heading, #san-pham-ai .product-filters, #san-pham-ai .product, " +
+    ".roadmap-steps article, .contact .wrap";
 
   const blocks = [...document.querySelectorAll(TARGET_SELECTOR)];
   if (!blocks.length) return;
@@ -1613,7 +1619,7 @@
     document.body.scrollTop = y;
   }
 
-  // Prep clean blank canvas immediately behind #brand-loader (NO overflow:hidden so programmatic scroll works!)
+  // Prep clean blank canvas immediately behind #brand-loader
   document.documentElement.classList.add("swarm-prep", "swarm-locking");
   jumpY(0);
 
@@ -1622,11 +1628,11 @@
     const isRight = el.classList.contains("hero-art") || (idx % 2 === 1);
     const sx = isHero
       ? (el.classList.contains("hero-art") ? (isMobile ? 110 : 210) : (isMobile ? -85 : -170))
-      : ((isRight ? 1 : -1) * (isMobile ? 75 : 140 + (idx % 3) * 30));
+      : ((isRight ? 1 : -1) * (isMobile ? 65 : 125 + (idx % 3) * 24));
     const sy = isHero
-      ? (el.matches(".intro > p, .actions") ? 80 : (el.matches(".eyeline") ? -55 : 35))
-      : (40 + (idx % 3) * 24);
-    const sr = ((idx % 2 === 0 ? -1 : 1) * (isHero ? 2.8 : 2));
+      ? (el.matches(".intro > p, .actions") ? 72 : (el.matches(".eyeline") ? -50 : 32))
+      : (34 + (idx % 3) * 18);
+    const sr = ((idx % 2 === 0 ? -1 : 1) * (isHero ? 2.6 : 1.8));
     el.style.setProperty("--sx", sx + "px");
     el.style.setProperty("--sy", sy + "px");
     el.style.setProperty("--sr", sr + "deg");
@@ -1694,40 +1700,41 @@
       const h = helpers[Math.floor(Math.random() * helpers.length)];
       clearTimeout(h.timer);
       const fromX = Math.random() < 0.5 ? -36 : vw + 36;
-      const fromY = Math.max(20, Math.min(vh - 20, vpRect.top + (Math.random() - 0.5) * 220));
+      const fromY = Math.max(20, Math.min(vh - 20, vpRect.top + (Math.random() - 0.5) * 200));
       const tx = Math.max(10, Math.min(vw - 26, vpRect.left + Math.random() * Math.max(40, vpRect.width)));
       const ty = Math.max(16, Math.min(vh - 26, vpRect.top + Math.random() * Math.max(30, vpRect.height)));
-      const snapX = tx + (Math.random() - 0.5) * 24;
-      const snapY = ty + (Math.random() - 0.5) * 18;
+      const snapX = tx + (Math.random() - 0.5) * 22;
+      const snapY = ty + (Math.random() - 0.5) * 16;
 
       h.el.style.transition = "none";
       h.el.style.transform = "translate3d(" + fromX.toFixed(0) + "px," + fromY.toFixed(0) + "px,0)";
       h.el.style.opacity = "0";
-      void h.el.offsetWidth;
 
-      const delay = 16 + k * 24;
+      const delay = 20 + k * 28;
       h.timer = setTimeout(() => {
         if (finished) return;
-        h.el.style.transition = "transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.14s ease";
-        h.el.style.opacity = "0.96";
-        h.el.style.transform = "translate3d(" + tx.toFixed(0) + "px," + ty.toFixed(0) + "px,0)";
-        h.timer = setTimeout(() => {
+        requestAnimationFrame(() => {
           if (finished) return;
-          h.el.style.transition = "transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease";
-          h.el.style.transform = "translate3d(" + snapX.toFixed(0) + "px," + snapY.toFixed(0) + "px,0)";
+          h.el.style.transition = "transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease";
+          h.el.style.opacity = "0.95";
+          h.el.style.transform = "translate3d(" + tx.toFixed(0) + "px," + ty.toFixed(0) + "px,0)";
           h.timer = setTimeout(() => {
-            h.el.style.opacity = "0";
-          }, 190);
-        }, 350);
+            if (finished) return;
+            h.el.style.transition = "transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease";
+            h.el.style.transform = "translate3d(" + snapX.toFixed(0) + "px," + snapY.toFixed(0) + "px,0)";
+            h.timer = setTimeout(() => {
+              h.el.style.opacity = "0";
+            }, 220);
+          }, 420);
+        });
       }, delay);
     }
   }
 
-  function buildElement(el, idxHint) {
+  function buildElementWithRect(el, idxHint, r) {
     if (finished || built.has(el)) return;
     built.add(el);
 
-    const r = el.getBoundingClientRect();
     const sx = parseFloat(el.style.getPropertyValue("--sx")) || 0;
     const sy = parseFloat(el.style.getPropertyValue("--sy")) || 0;
     const sr = el.style.getPropertyValue("--sr") || "0deg";
@@ -1740,8 +1747,7 @@
     const color = COLORS[(idxHint || 0) % COLORS.length];
     const tag = TAGS[(idxHint || 0) % TAGS.length];
 
-    // Anchor Figma selection box in DOCUMENT coordinates so it stays locked to its block while scrolling!
-    const onScreen = vpTop < window.innerHeight + 160 && (vpTop + h) > -200;
+    const onScreen = vpTop < window.innerHeight + 180 && (vpTop + h) > -220;
     if (onScreen && ghostLayer) {
       const ghost = document.createElement("div");
       ghost.className = "swarm-ghost-box";
@@ -1758,16 +1764,22 @@
         '<path d="M4 3l16 7-7 2-3 8L4 3z" fill="' + color + '" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>' +
         "</svg></span>";
       ghostLayer.appendChild(ghost);
-      void ghost.offsetWidth;
-      ghost.style.transition = "transform 0.86s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease";
-      ghost.style.opacity = "1";
-      ghost.style.transform = "translate3d(0,0,0) rotate(0deg) scale(1)";
-      sendHelperCursors({ left: vpLeft, top: vpTop, width: w, height: h }, isMobile ? 2 : 3);
+
+      // Double rAF eliminates forced synchronous reflow for silky-smooth 60fps animation
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          ghost.style.transition = "transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease";
+          ghost.style.opacity = "1";
+          ghost.style.transform = "translate3d(0,0,0) rotate(0deg) scale(1)";
+        });
+      });
+
+      sendHelperCursors({ left: vpLeft, top: vpTop, width: w, height: h }, isMobile ? 1 : 2);
       setTimeout(() => {
-        ghost.style.transition = "opacity 0.24s ease";
+        ghost.style.transition = "opacity 0.28s ease";
         ghost.style.opacity = "0";
-        setTimeout(() => ghost.remove(), 260);
-      }, 900);
+        setTimeout(() => ghost.remove(), 300);
+      }, 940);
     }
 
     el.classList.remove("swarm-block-ready");
@@ -1775,20 +1787,26 @@
     setTimeout(() => {
       el.classList.remove("swarm-block-dragging");
       el.classList.add("swarm-block-placed");
-    }, 900);
+    }, 960);
   }
 
   function sweepVisibleBlocks() {
     const vh = window.innerHeight;
-    blocks.forEach((el, idx) => {
-      if (built.has(el)) return;
+    // Batch ALL layout reads first to prevent read-after-write layout thrashing
+    const toBuild = [];
+    for (let i = 0; i < blocks.length; i++) {
+      const el = blocks[i];
+      if (built.has(el)) continue;
       const r = el.getBoundingClientRect();
       const sy = parseFloat(el.style.getPropertyValue("--sy")) || 0;
       const vpTop = r.top - sy;
       if (vpTop < vh * 0.96 && (vpTop + r.height) > -260) {
-        buildElement(el, idx);
+        toBuild.push([el, i, r]);
       }
-    });
+    }
+    for (let j = 0; j < toBuild.length; j++) {
+      buildElementWithRect(toBuild[j][0], toBuild[j][1], toBuild[j][2]);
+    }
   }
 
   function finishTour() {
@@ -1825,22 +1843,23 @@
     setupOverlays();
     jumpY(0);
 
-    const HERO_MS = 1800;
-    const DOWN_MS = 14200;
-    const RETURN_MS = 2200;
-    const TOTAL_MS = HERO_MS + DOWN_MS + RETURN_MS; // ~6.95s total
+    const HERO_MS = 2200;
+    const DOWN_MS = 24800;
+    const RETURN_MS = 3000;
+    const TOTAL_MS = HERO_MS + DOWN_MS + RETURN_MS; // 30.0s total smooth tour
 
     const heroBlocks = blocks.filter((el) => !!el.closest(".hero"));
     heroBlocks.forEach((el, idx) => {
-      setTimeout(() => buildElement(el, idx), 50 + idx * 125);
+      setTimeout(() => {
+        if (!finished && !built.has(el)) {
+          buildElementWithRect(el, idx, el.getBoundingClientRect());
+        }
+      }, 80 + idx * 240);
     });
 
     const t0 = performance.now();
     function easeInOutQuad(t) {
       return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-    }
-    function easeOutCubic(t) {
-      return 1 - Math.pow(1 - t, 3);
     }
 
     function frame(now) {
@@ -1856,11 +1875,14 @@
         if (hudLabel) hudLabel.textContent = "Đang sắp xếp phần mở đầu...";
       } else if (elapsed < HERO_MS + DOWN_MS) {
         const p = (elapsed - HERO_MS) / DOWN_MS;
+        // Uniform linear scroll speed across the entire page for silky consistency
         jumpY(maxScroll * p);
         sweepVisibleBlocks();
         if (hudLabel) hudLabel.textContent = "Đang kéo thả & dựng toàn bộ website...";
       } else if (elapsed < TOTAL_MS) {
-        blocks.forEach((el, idx) => buildElement(el, idx));
+        blocks.forEach((el, idx) => {
+          if (!built.has(el)) buildElementWithRect(el, idx, el.getBoundingClientRect());
+        });
         const p = (elapsed - HERO_MS - DOWN_MS) / RETURN_MS;
         jumpY(maxScroll * (1 - easeInOutQuad(p)));
         if (hudLabel) hudLabel.textContent = "Đang hoàn thiện & quay về đầu trang...";
@@ -1875,7 +1897,6 @@
     setTimeout(finishTour, TOTAL_MS + 2500);
   }
 
-  // Strictly wait for #brand-loader to finish fading out before starting the ~7s build show
   const loader = document.getElementById("brand-loader");
   if (!loader) {
     setTimeout(startTour, 180);

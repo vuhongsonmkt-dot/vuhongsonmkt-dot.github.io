@@ -7469,7 +7469,7 @@ html.swarm-prep #lien-he {
 }
 .swarm-block-dragging {
   opacity: 1 !important;
-  transition: transform 0.86s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease !important;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease !important;
   transform: translate3d(0, 0, 0) rotate(0deg) scale(1) !important;
   pointer-events: auto !important;
 }
