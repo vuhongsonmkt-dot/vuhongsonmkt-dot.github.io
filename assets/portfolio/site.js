@@ -1881,11 +1881,65 @@
     }, 450);
   }
 
+  let paused = false;
+  let pausedAt = 0;
+  let totalPausedMs = 0;
+  let tourT0 = 0;
+  const TOUR_BUBBLE_DEFAULT = "Em Hồng Sơn xin mời mọi người xem qua sơ bộ Portfolio trước ạ";
+  const TOUR_BUBBLE_PAUSED  = "Đang tạm dừng — bấm lại để tiếp tục ạ";
+
+  function togglePause() {
+    if (!started || finished) return;
+    if (!paused) {
+      paused = true;
+      pausedAt = performance.now();
+      if (hudEl) hudEl.classList.add("is-paused");
+      if (hudLabel) hudLabel.textContent = "Đã tạm dừng · Bấm để chạy tiếp";
+      if (mascotBubble) mascotBubble.textContent = TOUR_BUBBLE_PAUSED;
+      if (lockEl) lockEl.style.cursor = "pointer";
+    } else {
+      paused = false;
+      totalPausedMs += (performance.now() - pausedAt);
+      if (hudEl) hudEl.classList.remove("is-paused");
+      if (mascotBubble) mascotBubble.textContent = TOUR_BUBBLE_DEFAULT;
+      if (lockEl) lockEl.style.cursor = "progress";
+    }
+  }
+
   function startTour() {
     if (started || finished) return;
     started = true;
     setupOverlays();
     jumpY(0);
+
+    // Click anywhere on the transparent shield or HUD pill (or press Space) to Pause / Resume
+    if (lockEl) {
+      lockEl.title = "Bấm để tạm dừng / tiếp tục";
+      lockEl.addEventListener("click", (e) => {
+        e.preventDefault();
+        togglePause();
+      });
+    }
+    if (hudEl) {
+      hudEl.style.pointerEvents = "auto";
+      hudEl.style.cursor = "pointer";
+      hudEl.title = "Bấm để tạm dừng / tiếp tục";
+      hudEl.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        togglePause();
+      });
+    }
+    window.addEventListener("keydown", function onPauseKey(e) {
+      if (finished) {
+        window.removeEventListener("keydown", onPauseKey);
+        return;
+      }
+      if (e.key === " " || e.code === "Space") {
+        e.preventDefault();
+        togglePause();
+      }
+    });
 
     const HERO_MS = 2000;
     const DOWN_MS = 22000;
@@ -1901,7 +1955,7 @@
       }, 80 + idx * 220);
     });
 
-    const t0 = performance.now();
+    tourT0 = performance.now();
     let lastSweep = 0;
     let lastPct = -1;
     function easeInOutQuad(t) {
@@ -1910,7 +1964,11 @@
 
     function frame(now) {
       if (finished) return;
-      const elapsed = now - t0;
+      if (paused) {
+        requestAnimationFrame(frame);
+        return;
+      }
+      const elapsed = now - tourT0 - totalPausedMs;
       const pct = Math.min(100, Math.round((elapsed / TOTAL_MS) * 100));
       if (pct !== lastPct && hudPct) {
         lastPct = pct;
@@ -1920,23 +1978,22 @@
       const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
 
       if (elapsed < HERO_MS) {
-        if (hudLabel) hudLabel.textContent = "Đang sắp xếp phần mở đầu...";
+        if (hudLabel) hudLabel.textContent = "Đang dựng mở đầu · Bấm để dừng";
       } else if (elapsed < HERO_MS + DOWN_MS) {
         const p = (elapsed - HERO_MS) / DOWN_MS;
         jumpY(maxScroll * p);
-        // Throttle DOM sweep to every ~90ms so scroll frames stay locked at 60/120fps
         if (now - lastSweep > 90) {
           lastSweep = now;
           sweepVisibleBlocks();
         }
-        if (hudLabel) hudLabel.textContent = "Đang kéo thả & dựng toàn bộ website...";
+        if (hudLabel) hudLabel.textContent = "Đang dựng website · Bấm để dừng";
       } else if (elapsed < TOTAL_MS) {
         blocks.forEach((el, idx) => {
           if (!built.has(el)) buildElementWithRect(el, idx, el.getBoundingClientRect());
         });
         const p = (elapsed - HERO_MS - DOWN_MS) / RETURN_MS;
         jumpY(maxScroll * (1 - easeInOutQuad(p)));
-        if (hudLabel) hudLabel.textContent = "Đang hoàn thiện & quay về đầu trang...";
+        if (hudLabel) hudLabel.textContent = "Hoàn thiện & về đầu trang...";
       } else {
         finishTour();
         return;
@@ -1945,9 +2002,7 @@
     }
 
     requestAnimationFrame(frame);
-    setTimeout(finishTour, TOTAL_MS + 2500);
   }
-
   const loader = document.getElementById("brand-loader");
   if (!loader) {
     setTimeout(startTour, 180);

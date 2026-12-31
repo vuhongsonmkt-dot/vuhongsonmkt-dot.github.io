@@ -7988,3 +7988,15 @@ html.swarm-locking .consult .textlink::before {
   animation-play-state: paused !important;
   opacity: 0 !important;
 }
+
+
+/* Visual state when visitor clicks to pause the auto-build tour */
+.swarm-hud.is-paused {
+  background: rgba(13, 91, 225, 0.94);
+  box-shadow: 0 12px 32px rgba(13, 91, 225, 0.42);
+}
+.swarm-hud.is-paused i {
+  background: #fde047;
+  box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.35);
+  animation: none;
+}
