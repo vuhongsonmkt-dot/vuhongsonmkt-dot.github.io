@@ -7274,11 +7274,9 @@ html {
     font-size: 14px !important;
   }
 }
-/* === Automated Figma Cursor Build Tour (~6.5s locked showcase, once after loader) === */
-html.swarm-locking,
-html.swarm-locking body {
-  overflow: hidden !important;
-  touch-action: none !important;
+/* === Automated Figma Cursor Build Tour (~7.0s locked showcase, once after loader) === */
+html.swarm-locking {
+  scroll-behavior: auto !important;
 }
 html.swarm-prep .hero,
 html.swarm-prep #du-an,
@@ -7299,15 +7297,27 @@ html.swarm-prep #lien-he {
   pointer-events: all;
   cursor: progress;
 }
+.swarm-ghost-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 54;
+  pointer-events: none;
+  overflow: hidden;
+  transition: opacity 0.4s ease;
+}
 .cursor-swarm-layer {
   position: fixed;
   inset: 0;
-  z-index: 54;
+  z-index: 55;
   pointer-events: none;
   overflow: hidden;
   transition: opacity 0.45s ease;
 }
-.cursor-swarm-layer.is-done {
+.cursor-swarm-layer.is-done,
+.swarm-ghost-layer.is-done {
   opacity: 0;
   visibility: hidden;
 }
@@ -7322,14 +7332,14 @@ html.swarm-prep #lien-he {
   gap: 10px;
   padding: 9px 16px;
   border-radius: 999px;
-  background: rgba(6, 26, 62, 0.88);
+  background: rgba(6, 26, 62, 0.9);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: #fff;
   font-size: 12.5px;
   font-weight: 600;
   letter-spacing: 0.01em;
-  box-shadow: 0 12px 32px rgba(4, 18, 44, 0.34);
+  box-shadow: 0 12px 32px rgba(4, 18, 44, 0.36);
   pointer-events: none;
   transition: opacity 0.35s ease, transform 0.35s ease;
 }
@@ -7389,7 +7399,7 @@ html.swarm-prep #lien-he {
   box-shadow: 0 3px 10px rgba(4, 24, 56, 0.25);
 }
 .swarm-ghost-box {
-  position: fixed;
+  position: absolute;
   left: 0;
   top: 0;
   border: 1.5px solid #2563eb;
@@ -7471,6 +7481,7 @@ html.swarm-prep #lien-he {
 }
 @media (prefers-reduced-motion: reduce) {
   .cursor-swarm-layer,
+  .swarm-ghost-layer,
   .swarm-input-lock,
   .swarm-hud {
     display: none !important;

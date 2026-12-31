@@ -1574,9 +1574,9 @@
     });
   }
 })();
-// Collaborative Figma-style AUTO-BUILD tour (~6.6s locked showcase right after #brand-loader):
+// Collaborative Figma-style AUTO-BUILD tour (~7.0s locked showcase right after #brand-loader):
 // locks user scroll/clicks while dozens of cursors visibly drag & drop the entire page from blank canvas,
-// then smoothly scrolls back to top, unlocks interaction, and permanently retires.
+// auto-scrolls smoothly top-to-bottom to show every section being built, then scrolls back to top & unlocks.
 (() => {
   const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduced) return;
@@ -1595,6 +1595,7 @@
   let started = false;
   let finished = false;
   const built = new WeakSet();
+  let ghostLayer = null;
   let layer = null;
   let lockEl = null;
   let hudEl = null;
@@ -1602,9 +1603,19 @@
   let hudLabel = null;
   const helpers = [];
 
-  // Prep clean blank canvas immediately behind #brand-loader
+  function jumpY(y) {
+    try {
+      window.scrollTo({ top: y, left: 0, behavior: "instant" });
+    } catch (e) {
+      window.scrollTo(0, y);
+    }
+    document.documentElement.scrollTop = y;
+    document.body.scrollTop = y;
+  }
+
+  // Prep clean blank canvas immediately behind #brand-loader (NO overflow:hidden so programmatic scroll works!)
   document.documentElement.classList.add("swarm-prep", "swarm-locking");
-  window.scrollTo(0, 0);
+  jumpY(0);
 
   blocks.forEach((el, idx) => {
     const isHero = !!el.closest(".hero");
@@ -1622,18 +1633,31 @@
     el.classList.add("swarm-block-ready");
   });
 
-  function blockWheelKeys(e) {
+  function blockScroll(e) {
     if (finished) return;
     e.preventDefault();
   }
-  window.addEventListener("wheel", blockWheelKeys, { passive: false });
-  window.addEventListener("touchmove", blockWheelKeys, { passive: false });
+  function blockKeys(e) {
+    if (finished) return;
+    if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Space", " ", "Home", "End"].includes(e.key)) {
+      e.preventDefault();
+    }
+  }
+  window.addEventListener("wheel", blockScroll, { passive: false });
+  window.addEventListener("touchmove", blockScroll, { passive: false });
+  window.addEventListener("keydown", blockKeys, { passive: false });
 
   function setupOverlays() {
     lockEl = document.createElement("div");
     lockEl.className = "swarm-input-lock";
     lockEl.setAttribute("aria-hidden", "true");
     document.body.appendChild(lockEl);
+
+    ghostLayer = document.createElement("div");
+    ghostLayer.className = "swarm-ghost-layer";
+    ghostLayer.setAttribute("aria-hidden", "true");
+    ghostLayer.style.height = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) + "px";
+    document.body.appendChild(ghostLayer);
 
     layer = document.createElement("div");
     layer.className = "cursor-swarm-layer";
@@ -1662,7 +1686,7 @@
     document.body.appendChild(hudEl);
   }
 
-  function sendHelperCursors(rect, count) {
+  function sendHelperCursors(vpRect, count) {
     if (finished || !layer) return;
     const vw = window.innerWidth;
     const vh = window.innerHeight;
@@ -1670,9 +1694,9 @@
       const h = helpers[Math.floor(Math.random() * helpers.length)];
       clearTimeout(h.timer);
       const fromX = Math.random() < 0.5 ? -36 : vw + 36;
-      const fromY = Math.max(20, Math.min(vh - 20, rect.top + (Math.random() - 0.5) * 240));
-      const tx = Math.max(10, Math.min(vw - 26, rect.left + Math.random() * Math.max(40, rect.width)));
-      const ty = Math.max(16, Math.min(vh - 26, rect.top + Math.random() * Math.max(30, rect.height)));
+      const fromY = Math.max(20, Math.min(vh - 20, vpRect.top + (Math.random() - 0.5) * 220));
+      const tx = Math.max(10, Math.min(vw - 26, vpRect.left + Math.random() * Math.max(40, vpRect.width)));
+      const ty = Math.max(16, Math.min(vh - 26, vpRect.top + Math.random() * Math.max(30, vpRect.height)));
       const snapX = tx + (Math.random() - 0.5) * 24;
       const snapY = ty + (Math.random() - 0.5) * 18;
 
@@ -1681,20 +1705,20 @@
       h.el.style.opacity = "0";
       void h.el.offsetWidth;
 
-      const delay = 20 + k * 26;
+      const delay = 16 + k * 24;
       h.timer = setTimeout(() => {
         if (finished) return;
-        h.el.style.transition = "transform 0.44s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease";
+        h.el.style.transition = "transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.14s ease";
         h.el.style.opacity = "0.96";
         h.el.style.transform = "translate3d(" + tx.toFixed(0) + "px," + ty.toFixed(0) + "px,0)";
         h.timer = setTimeout(() => {
           if (finished) return;
-          h.el.style.transition = "transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease";
+          h.el.style.transition = "transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease";
           h.el.style.transform = "translate3d(" + snapX.toFixed(0) + "px," + snapY.toFixed(0) + "px,0)";
           h.timer = setTimeout(() => {
             h.el.style.opacity = "0";
-          }, 220);
-        }, 380);
+          }, 190);
+        }, 350);
       }, delay);
     }
   }
@@ -1709,18 +1733,20 @@
     const sr = el.style.getPropertyValue("--sr") || "0deg";
     const w = Math.max(40, Math.round(r.width));
     const h = Math.max(24, Math.round(r.height));
-    const restLeft = r.left - sx;
-    const restTop = r.top - sy;
+    const vpLeft = r.left - sx;
+    const vpTop = r.top - sy;
+    const docLeft = vpLeft + window.scrollX;
+    const docTop = vpTop + window.scrollY;
     const color = COLORS[(idxHint || 0) % COLORS.length];
     const tag = TAGS[(idxHint || 0) % TAGS.length];
 
-    // Only spawn ghost box if block is currently close to the viewport
-    const onScreen = restTop < window.innerHeight + 120 && (restTop + h) > -160;
-    if (onScreen && layer) {
+    // Anchor Figma selection box in DOCUMENT coordinates so it stays locked to its block while scrolling!
+    const onScreen = vpTop < window.innerHeight + 160 && (vpTop + h) > -200;
+    if (onScreen && ghostLayer) {
       const ghost = document.createElement("div");
       ghost.className = "swarm-ghost-box";
-      ghost.style.left = restLeft.toFixed(1) + "px";
-      ghost.style.top = restTop.toFixed(1) + "px";
+      ghost.style.left = docLeft.toFixed(1) + "px";
+      ghost.style.top = docTop.toFixed(1) + "px";
       ghost.style.width = w + "px";
       ghost.style.height = h + "px";
       ghost.style.transform = "translate3d(" + sx + "px," + sy + "px,0) rotate(" + sr + ") scale(0.9)";
@@ -1731,17 +1757,17 @@
         '<svg viewBox="0 0 24 24" fill="none">' +
         '<path d="M4 3l16 7-7 2-3 8L4 3z" fill="' + color + '" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>' +
         "</svg></span>";
-      layer.appendChild(ghost);
+      ghostLayer.appendChild(ghost);
       void ghost.offsetWidth;
-      ghost.style.transition = "transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease";
+      ghost.style.transition = "transform 0.56s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease";
       ghost.style.opacity = "1";
       ghost.style.transform = "translate3d(0,0,0) rotate(0deg) scale(1)";
-      sendHelperCursors({ left: restLeft, top: restTop, width: w, height: h }, isMobile ? 2 : 4);
+      sendHelperCursors({ left: vpLeft, top: vpTop, width: w, height: h }, isMobile ? 2 : 3);
       setTimeout(() => {
         ghost.style.transition = "opacity 0.24s ease";
         ghost.style.opacity = "0";
         setTimeout(() => ghost.remove(), 260);
-      }, 640);
+      }, 580);
     }
 
     el.classList.remove("swarm-block-ready");
@@ -1749,7 +1775,7 @@
     setTimeout(() => {
       el.classList.remove("swarm-block-dragging");
       el.classList.add("swarm-block-placed");
-    }, 640);
+    }, 620);
   }
 
   function sweepVisibleBlocks() {
@@ -1758,8 +1784,8 @@
       if (built.has(el)) return;
       const r = el.getBoundingClientRect();
       const sy = parseFloat(el.style.getPropertyValue("--sy")) || 0;
-      const restTop = r.top - sy;
-      if (restTop < vh * 0.98 && (restTop + r.height) > -260) {
+      const vpTop = r.top - sy;
+      if (vpTop < vh * 0.96 && (vpTop + r.height) > -260) {
         buildElement(el, idx);
       }
     });
@@ -1768,25 +1794,27 @@
   function finishTour() {
     if (finished) return;
     finished = true;
-    window.removeEventListener("wheel", blockWheelKeys);
-    window.removeEventListener("touchmove", blockWheelKeys);
+    window.removeEventListener("wheel", blockScroll);
+    window.removeEventListener("touchmove", blockScroll);
+    window.removeEventListener("keydown", blockKeys);
     document.documentElement.classList.remove("swarm-prep", "swarm-locking");
 
-    // Ensure every single block is visible & settled cleanly
     blocks.forEach((el) => {
       el.classList.remove("swarm-block-ready", "swarm-block-dragging");
       el.classList.add("swarm-block-placed");
     });
 
-    window.scrollTo(0, 0);
+    jumpY(0);
 
     if (hudPct) hudPct.textContent = "100%";
     if (hudLabel) hudLabel.textContent = "Hoàn tất!";
     if (layer) layer.classList.add("is-done");
+    if (ghostLayer) ghostLayer.classList.add("is-done");
     if (hudEl) hudEl.classList.add("is-done");
     if (lockEl) lockEl.remove();
     setTimeout(() => {
       if (layer) layer.remove();
+      if (ghostLayer) ghostLayer.remove();
       if (hudEl) hudEl.remove();
     }, 450);
   }
@@ -1795,19 +1823,16 @@
     if (started || finished) return;
     started = true;
     setupOverlays();
+    jumpY(0);
 
-    // Force top position right as the tour begins
-    window.scrollTo(0, 0);
+    const HERO_MS = 1050;
+    const DOWN_MS = 4800;
+    const RETURN_MS = 1100;
+    const TOTAL_MS = HERO_MS + DOWN_MS + RETURN_MS; // ~6.95s total
 
-    const HERO_MS = 1150;
-    const DOWN_MS = 4500;
-    const RETURN_MS = 900;
-    const TOTAL_MS = HERO_MS + DOWN_MS + RETURN_MS; // ~6.55s total!
-
-    // Stage 1: build Hero piece-by-piece on the clean blank canvas
     const heroBlocks = blocks.filter((el) => !!el.closest(".hero"));
     heroBlocks.forEach((el, idx) => {
-      setTimeout(() => buildElement(el, idx), 60 + idx * 140);
+      setTimeout(() => buildElement(el, idx), 50 + idx * 125);
     });
 
     const t0 = performance.now();
@@ -1827,21 +1852,18 @@
       const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
 
       if (elapsed < HERO_MS) {
-        window.scrollTo(0, 0);
+        jumpY(0);
         if (hudLabel) hudLabel.textContent = "Đang sắp xếp phần mở đầu...";
       } else if (elapsed < HERO_MS + DOWN_MS) {
         const p = (elapsed - HERO_MS) / DOWN_MS;
-        const y = maxScroll * easeInOutQuad(p);
-        window.scrollTo(0, y);
+        jumpY(maxScroll * easeInOutQuad(p));
         sweepVisibleBlocks();
-        if (hudLabel) hudLabel.textContent = "Đang kéo thả & dựng các khối...";
+        if (hudLabel) hudLabel.textContent = "Đang kéo thả & dựng toàn bộ website...";
       } else if (elapsed < TOTAL_MS) {
-        // Ensure any remaining off-screen blocks are completed before returning to top
         blocks.forEach((el, idx) => buildElement(el, idx));
         const p = (elapsed - HERO_MS - DOWN_MS) / RETURN_MS;
-        const y = maxScroll * (1 - easeOutCubic(p));
-        window.scrollTo(0, y);
-        if (hudLabel) hudLabel.textContent = "Đang hoàn thiện & về đầu trang...";
+        jumpY(maxScroll * (1 - easeOutCubic(p)));
+        if (hudLabel) hudLabel.textContent = "Đang hoàn thiện & quay về đầu trang...";
       } else {
         finishTour();
         return;
@@ -1850,11 +1872,10 @@
     }
 
     requestAnimationFrame(frame);
-    // Hard safety net so page can NEVER remain locked
     setTimeout(finishTour, TOTAL_MS + 1800);
   }
 
-  // Strictly wait for #brand-loader to finish fading out before starting the ~6.5s build show
+  // Strictly wait for #brand-loader to finish fading out before starting the ~7s build show
   const loader = document.getElementById("brand-loader");
   if (!loader) {
     setTimeout(startTour, 180);
@@ -1862,7 +1883,7 @@
     const check = setInterval(() => {
       if (loader.classList.contains("is-hidden")) {
         clearInterval(check);
-        setTimeout(startTour, 380);
+        setTimeout(startTour, 360);
       }
     }, 100);
     setTimeout(() => { clearInterval(check); startTour(); }, 6500);
